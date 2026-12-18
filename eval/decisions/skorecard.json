@@ -1,0 +1,89 @@
+{
+ "developer": {
+  "yes": [
+   "BI2",
+   "BI3",
+   "BI5",
+   "BD1",
+   "BD5",
+   "AM3",
+   "AM4"
+  ],
+  "comments": {
+   "business_impact": "The scorecard scores every card account in the limit review, and a high PD leads to a limit cut that the customer notices.",
+   "business_dependency": "The PD is the main input to the limit review list, and more than one team uses the list.",
+   "complexity": "It is a weight-of-evidence logistic scorecard, with no machine learning, sub-models or inputs from other models.",
+   "ambiguity": "It was built on public 2005 card data standing in for our portfolio, which has known gaps against the population in scope."
+  }
+ },
+ "flags": [
+  "Documentation",
+  "Documentation",
+  "Specification"
+ ],
+ "results": {
+  "Representativeness and PSI Analysis": {
+   "values": {
+    "Population Stability Index (PSI) for predicted PD": 0.21,
+    "Population Stability Index (PSI)": 0.21
+   },
+   "observations": "PSI of the PD between development data and bank accounts at 2026-06-30 is 0.21, inside the 0.25 limit but above the 0.10 amber trigger. Arrears share differs (41% vs 18%), so the refit on bank data (LM-01) stays a go-live condition."
+  },
+  "Segmented Performance Review": {
+   "values": {
+    "Segment-level AUROC": 0.68,
+    "review-list default rate (PD": 0.47,
+    "Segment-level review-list default rate": 0.47
+   },
+   "observations": "Lowest segment AUROC is 0.68 for accounts with no arrears history, below the 0.70 rule; other segments are 0.72 to 0.79. Review-list default rate 47%."
+  },
+  "Feature Selection Method and IV Calculation Challenge": {
+   "values": {},
+   "mark": "Pass",
+   "observations": "Recomputed IV on true WoE values: no omitted feature has IV above 0.02 that improves test AUROC significantly when added; all coefficients p < 0.05."
+  },
+  "Production Scoring Reconciliation and Code Replication": {
+   "values": {
+    "Maximum absolute difference in PD at 4 decimal places": 0.0,
+    "percentage of identical WoE bucket mappings across all 9 features": 100,
+    "match rate for monthly limit review list": 100
+   },
+   "observations": "Independent rebuild matches production PDs to 4 decimals on the June 2026 run; all WoE buckets and the review list match."
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "Method is sound and features are justified, but the model ranks weakly for accounts with no arrears history and was built on non-bank data.",
+  "Implementation": "Production scoring replicates exactly."
+ },
+ "hitl": "Yes",
+ "view": "Sound and well implemented, but weak ranking for accounts with no arrears history and development on non-bank data. I expect a Medium finding on segment performance and a refit on bank data before go-live.",
+ "drafts": {
+  "D-1": {
+   "accept": true,
+   "severity": "Medium"
+  },
+  "D-2": {
+   "accept": true,
+   "severity": "Low"
+  },
+  "D-3": {
+   "accept": true,
+   "severity": "Low"
+  },
+  "D-4": {
+   "accept": true,
+   "severity": "Medium"
+  }
+ },
+ "responses": {
+  "F-01": {
+   "kind": "Propose a fix",
+   "text": "We will add a no-arrears segment flag and refit on bank data before go-live; segment AUROC will be reported monthly."
+  },
+  "F-04": {
+   "kind": "Accept",
+   "text": "Actual versus expected default rate by PD band will be added to the monthly pack from the first run."
+  }
+ },
+ "status_reason": "All four findings are Low after the human-review drop: every account on the list is reviewed by an analyst before a limit cut. The model is fit for use with the refit on bank data (LM-01) remaining a go-live condition."
+}

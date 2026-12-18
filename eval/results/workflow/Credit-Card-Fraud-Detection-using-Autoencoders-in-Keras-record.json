@@ -1,0 +1,3184 @@
+{
+ "id": "MV-0004",
+ "created": "2026-12-07T13:48:23",
+ "source": "upload",
+ "model_name": "Card Transaction Anomaly Autoencoder (from the Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras project)",
+ "validation_type": "New model",
+ "change_scope": "",
+ "versions": [
+  {
+   "number": 1,
+   "filename": "Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras-flawed.docx",
+   "uploaded": "2026-12-07T13:48:23",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Card Transaction Anomaly Autoencoder (from the Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras project)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-050"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "fraud_detection.ipynb and model.h5 at repository master (Keras 2.0.4, TensorFlow 1.1), retrained by Example Bank in TensorFlow 2.15 as card-anomaly-ae-1.0.0 with a separate validation split (3.5)"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-11-30"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Machine learning: other (deep autoencoder anomaly detector producing a reconstruction-error score for card transactions)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source notebook from the Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras project (MIT licence, copyright 2017 Venelin Valkov), retrained in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Card Fraud Operations, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Fraud Analytics Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Card Fraud Operations (alert review) and Fraud Strategy (rule tuning)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-03-01"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "The card fraud rules engine misses new fraud patterns that do not match an existing rule. The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Hourly post-authorisation alert queue: transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts. (2) Weekly anomaly report to Fraud Strategy to suggest new rules. The score never declines a transaction in real time."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One reconstruction error (mean squared error over 29 inputs, 0 upward, unbounded) per transaction and an alert flag; produced hourly, about 3.1 million transactions per month."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: public competition 'Credit Card Fraud Detection' data (ULB Machine Learning Group), 284,807 European cardholder transactions over two days in September 2013, 492 frauds (0.172%) (E-03). Production: Example Bank debit and credit card transactions, card-present and card-not-present, about 3.1 million per month."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "ATM withdrawals, business cards, transactions already declined at authorisation, and transactions already in a rule alert."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "Real-time authorisation decisions, automatic card blocking, chargeback decisions, credit decisions and any use as a probability of fraud."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "Customer decisions (indirect): an alert can lead an analyst to contact the customer or block the card. Not used for capital, provisioning, stress testing or financial reporting."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "Every alert is reviewed by a fraud analyst, who checks account history and decides whether to contact the customer, block the card or close the alert. The analyst cannot change the score but closes most alerts as genuine (7.8)."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Test AUROC of at least 0.93; recall of at least 65% of frauds at an alert rate of at most 0.6% of transactions; at least 15% of alerts confirmed as fraud."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) public competition 'Credit Card Fraud Detection' (ULB), creditcard.csv, external, 284,807 rows and 31 columns; zipped copy in the repository at data/creditcardfraud.zip (E-03). (2) For production: Example Bank card authorisation log (owner: Card Operations, internal), with the bank's own principal-component transform of 28 behavioural features."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "The notebook (E-02) reads creditcard.csv, drops Time, standardises Amount with StandardScaler fitted on all 284,807 rows, splits 80/20, removes frauds from the training part and drops Class. Features V1–V28 are already principal components supplied by the data owner; their original meaning is not disclosed."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "Two days of transactions in September 2013 (Time 0 to 172,792 seconds). 284,807 transactions, 492 frauds (0.127%) (E-02 cells 5, 11)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "Class = 1 if the transaction was reported as fraud, 0 otherwise, as labelled by the data owner (E-03). The autoencoder does not use the label in training; the label is used only for testing."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "Repository: train_test_split 80/20, random_state 42; training part filtered to 227,451 non-fraud transactions; test part 56,962 transactions with 98 frauds, also used as validation data for checkpoint selection (E-02 cells 24, 30). Rebuild: the 227,451 training transactions are split again 90/10 (random_state 2026) into 204,706 for training and 22,745 for validation; the 56,962-transaction test part is used only for reporting (E-07)."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "None removed except frauds from the training part (by design: the autoencoder learns normal behaviour). Time is dropped because the developer found no time pattern (E-02 cell 20)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "0 missing values (E-02 cell 7). Amount: maximum 25,691.16 for normal and 2,125.87 for fraud transactions (E-02 cells 14–15); standardised, not capped. 1,081 duplicate rows found in E-07 and kept, because identical transactions can occur legitimately (repeat subscriptions)."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "Not directly comparable, because V1–V28 are the data owner's principal components. E-07 compares the bank's own 28 components (built with the same method on 2025 data) with the public competition ones: means within 0.05 and variances within 15% for 24 of 28 components; amount median 22.00 vs 31.50 (converted)."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "Not possible on development data: the principal components hide all customer characteristics and the data has no demographic fields. On bank data, E-07 compares alert rates by customer age band (B.12)."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is anonymised public data. Production uses card transaction data under the cardholder agreement and the bank's legal obligation to prevent fraud, DPIA-2026-150; scores kept 13 months."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "V1–V28 are principal components provided instead of raw features (E-03). In production the bank builds its own principal components from 28 behavioural features (LM-02)."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no synthetic data is used; the principal components are a transform of real data (3.11)."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "Two days of 2013 data only (LM-01); principal components not reproducible from bank data (LM-02); Amount scaler fitted on all data (LM-03)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer. It is trained only on normal transactions, so it learns to reconstruct them well. A fraudulent transaction usually looks different and is reconstructed badly. The reconstruction error is the anomaly score; above a threshold, the transaction is alerted."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "Autoencoder-based anomaly detection is an accepted method for rare-event fraud detection when fraud labels are scarce or patterns change (Pumsirirat and Yan, 2018, International Journal of Advanced Computer Science and Applications; Chalapathy and Chawla, 2019, 'Deep Learning for Anomaly Detection: A Survey')."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-07 on the 56,962-transaction test part: isolation forest (200 trees) AUROC 0.948, rejected for lower recall at the 0.6% alert rate (63% vs 71%); one-class SVM on 20,000 sampled training rows AUROC 0.912, rejected; supervised gradient boosting AUROC 0.979, not chosen because the purpose is to catch patterns that labelled history does not contain (2.1) and it is used as the challenger in 5.6."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "Input 29 (V1–V28, standardised Amount) → Dense 14, tanh, L1 activity regularisation 10e-5 → Dense 7, relu → Dense 7, tanh → Dense 29, relu (E-02 cell 28). Loss: mean squared error; optimiser Adam (learning rate 0.001); 100 epochs; batch size 32; best epoch by validation loss. Score = mean over 29 inputs of (x − x̂)²."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "All 29 available features except Time; no selection (E-02 cell 22). Time is dropped because it counts seconds from the first transaction in the extract and has no meaning for new transactions."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "Training converged well in both the original and the rebuilt model."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "N/A: no approximations are used."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "N/A: one model for all transactions in scope."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "N/A: the reconstruction error is a score, not a probability; it is not calibrated (2.6)."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "The repository picks a threshold of 2.9 by inspection without explanation (E-02 cell 53, issue #3). Fraud Operations set the production threshold to 7.5 so that alerts stay within analyst capacity of 0.6% of transactions (about 18,600 per month); E-07 shows recall falls from 84% at 2.9 to 71% at 7.5."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Analysts see the score, its percentile and the 5 inputs with the largest reconstruction errors, mapped back to the bank's behavioural features where possible."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run card_anomaly_score.py hourly on the authorisation log; it applies the frozen principal-component transform and Amount scaler, scores, and alerts transactions above 7.0 that have no rule alert."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-08-12 before the rebuild: test AUROC ≥ 0.93, recall ≥ 65% at ≤ 0.6% alert rate, alert precision ≥ 15%, validation loss stable within 1% over the last 10 epochs (E-07)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Highest recall at a 0.6% alert rate among unsupervised candidates (4.3); supervised models are challengers only."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Original notebook E-02 (RANDOM_SEED 42 for the split; Keras weights unseeded). Rebuild: eb-models/card-anomaly-ae tag v1.0.0, Python 3.11, TensorFlow 2.15.1, scikit-learn 1.5.2, seeds 2026 for split and tf.random. Data: unzip data/creditcardfraud.zip. Rerun: python run_all.py (E-07)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-07: adding Gaussian noise (standard deviation 0.1) to all components, to mimic drift in normal behaviour, raises the alert rate at 7.5 from 0.60% to 0.83% and lowers precision from 20.5% to 15.6%."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "A supervised gradient boosting challenger was compared; the autoencoder is retained because of its ability to detect new fraud patterns."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Very small-amount frauds (recall 48%), card-testing bursts (many small identical transactions), and any period where normal behaviour shifts quickly, such as seasonal peaks (5.5)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Training fit (repository, information only); Metric: Keras 'accuracy' on reconstruction; Dataset and window: Training part, epoch 100; Result: 0.6769; Threshold: Not meaningful for an autoencoder; Outcome: N/A; Evidence: E-02\nTest: Discrimination (out-of-sample); Metric: AUROC of reconstruction error; Dataset and window: Test part, 56,962 transactions, 98 frauds, September 2013; Result: 0.956; Threshold: ≥ 0.93; Outcome: Pass; Evidence: E-07\nTest: Imbalance; Metric: PR AUC; Dataset and window: Test part, 56,962 transactions; Result: 0.47; Threshold: Information only; Outcome: N/A; Evidence: E-07\nTest: Business (alert capacity); Metric: Recall at threshold 7.5 (alert rate 0.60%); Dataset and window: Test part, 56,962 transactions; Result: 71.4% (70 of 98); Threshold: ≥ 65%; Outcome: Pass; Evidence: E-07\nTest: Business (alert quality); Metric: Precision at threshold 7.5; Dataset and window: Test part, 342 alerts; Result: 20.5%; Threshold: ≥ 15%; Outcome: Pass; Evidence: E-07\nTest: Stability; Metric: Validation loss change over last 10 epochs; Dataset and window: Validation split, 22,745 transactions; Result: 0.4%; Threshold: ≤ 1%; Outcome: Pass; Evidence: E-07"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: Normal behaviour in the training data is stable enough to define 'normal'.; Rationale: Autoencoders assume the normal class is well represented.; Impact if wrong: Alert rate rises and precision falls (5.5: 0.83% and 15.6% with noise).; How it is tested or monitored: Weekly alert rate and quarterly retraining (8.6, B.14).\nID: AS-02; Assumption: The bank's own principal components behave like the data owner's.; Rationale: Same method; 24 of 28 components match closely (3.8).; Impact if wrong: Scores shift for all transactions.; How it is tested or monitored: Score median check each run (7.3) and monthly PSI.\nID: AS-03; Assumption: Fraud is a small share of the training data after removing known frauds.; Rationale: Unreported fraud is rare (estimated below 0.05%).; Impact if wrong: The model may learn to reconstruct some fraud patterns.; How it is tested or monitored: Recall on later-confirmed frauds (8.4)."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: Development data covers only two days of 2013 transactions.; Risk it creates: Seasonal and long-term behaviour is not represented.; Mitigant or control: Retraining on 90 days of bank data before go-live and quarterly after.; Owner: Model Development Lead\nID: LM-02; Limitation: V1–V28 are the data owner's undisclosed principal components; the bank cannot reproduce them.; Risk it creates: Development results may not transfer to bank components.; Mitigant or control: Bank builds its own components; shadow run results in B.12 and 3.8.; Owner: Model Development Lead\nID: LM-03; Limitation: In the repository the Amount scaler is fitted on all data and the test part is used for checkpoint selection.; Risk it creates: Reported repository results are slightly optimistic.; Mitigant or control: Rebuild separates validation and test and fits the scaler on training rows (B.7).; Owner: Model Development Lead\nID: LM-04; Limitation: The output layer uses relu, which cannot reconstruct negative standardised values (issue #1).; Risk it creates: Higher error for all transactions; less separation.; Mitigant or control: Tested linear output in B.2 (AUROC +0.002); change deferred to the first retrain as a model change.; Owner: Model Development Lead\nID: LM-05; Limitation: Recall is 48% for frauds below 1.00 in amount.; Risk it creates: Card-testing frauds are missed.; Mitigant or control: Rules engine has dedicated card-testing rules.; Owner: Head of Card Fraud Operations"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "Scores from PROD-2 and the development rebuild were compared for 56,962 test transactions on 2026-11-21: maximum absolute difference 0.00001 (E-07)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Hourly extract from the card authorisation log. Controls: row count against authorisations (tolerance 0.1%), all 28 behavioural features present, principal-component transform version check, and score distribution check (median between 0.3 and 0.5)."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/card-anomaly-ae. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-050."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Alerts and reports are produced for the relevant teams and checked for accuracy."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: card authorisation log, card fraud rules engine (to exclude rule-alerted transactions), principal-component transform job. Downstream: fraud case management system. No model consumes the score."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in FRD-PROC-04 (rules-only alerting by the card fraud rules engine). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "Analysts close or escalate each alert; they do not change the score. Closure reasons are recorded; the confirmed-fraud share is monitored (8.6)."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "Open-source notebook (MIT). Original stack TensorFlow 1.1 and Keras 2.0.4 is end-of-life; the rebuild uses TensorFlow 2.15.1 with the same architecture and is tested by comparing score ranks with model.h5 (Spearman 0.996 on the test part, E-07)."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Fraud Analytics Model Development (also the developer); results are reviewed by the model owner (Head of Card Fraud Operations)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Weekly to Card Fraud Operations management; monthly to the model owner; quarterly to the Model Risk Committee. Weekly suits the speed of fraud pattern change."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Alert rate at 7.5 outside 0.4% to 0.8% for two consecutive weeks (threshold reset), or confirmed-fraud share below 15% for four consecutive weeks."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "Recall on confirmed frauds not caught by rules below 50% over a quarter, or a change to the principal-component feature set."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "Rules engine replaced by a model that covers unknown patterns, or confirmed-fraud share below 5% for a quarter."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: Alert rate at threshold 7.5 (%); Why this metric: Drift in normal behaviour; Frequency: Weekly; Amber trigger: 0.75; Red trigger: 0.80; Action on breach: Model Development Lead reviews within 5 business days; Red for two weeks triggers threshold reset (8.3)\nMetric: Confirmed-fraud share of alerts (%); Why this metric: Alert quality; Frequency: Weekly; Amber trigger: 17; Red trigger: 15; Action on breach: Fraud Operations lead reviews closures within 5 business days\nMetric: PSI of score; Why this metric: Population shift; Frequency: Monthly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead investigates within 10 business days\nMetric: Recall on confirmed frauds not caught by rules (%); Why this metric: Loss of detection; Frequency: Quarterly; Amber trigger: 60; Red trigger: 50; Action on breach: Redevelopment review within 20 business days (8.4)"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "N/A: Annex A applies to credit risk models; this is a fraud anomaly model."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model; drift stress is in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "No simpler unsupervised benchmark meets the objective: isolation forest recall at 0.6% alert rate is 63% against 71% for the autoencoder (E-07). Rules alone miss 29% of frauds in the test part that the autoencoder alerts on."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "encoding_dim 16 (developer choice), hidden sizes 16/8/8, activations tanh/relu/tanh/relu, L1 activity regularisation 10e-5 on the first layer, Adam with default learning rate 0.001, epochs 100, batch_size 32, shuffle True (E-02 cells 27–30). No search was done in the repository; E-07 tested encoding_dim {10, 14, 20} and a linear output layer (issue #1): AUROC 0.951 to 0.958."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "Validation split of 22,745 normal transactions for checkpointing and the untouched test part of 56,962 for reporting (3.5). Training loss 0.7189 against validation loss 0.7490 (E-07); test AUROC 0.956."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "Split random_state 42 (repository) and 2026 (validation split); tf.random seed 2026; shuffle each epoch with that seed; code version eb-models/card-anomaly-ae tag v1.0.0."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "Five weight seeds gave test AUROC 0.952 to 0.958 and recall at 0.6% between 69% and 73% (E-07)."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "29 numeric inputs, no missing values. Principal components are already centred; Amount is skewed (fraud median 9.25, normal median 22.00). The last layer uses relu although standardised inputs can be negative (issue #1), so negative values cannot be reconstructed and add error for normal transactions too (LM-04)."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "Training uses only normal transactions and no labels."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "Anonymised components prevent feature-level rationale on development data. On bank data, the largest reconstruction errors for confirmed frauds come from merchant-category novelty and amount relative to the customer's usual spend, which Fraud Strategy confirmed as known fraud signals on 2026-10-06."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "Mean share of reconstruction error by input on test frauds (E-07): V14 18%, V17 14%, V12 11%, V10 9%, V4 7%; Amount 2%; the other 23 inputs 39%."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "Per-transaction share of reconstruction error by input, top 5 shown to analysts. Example test fraud 154,684 (score 24.1): V14 31%, V17 22%, V12 13%, V10 8%, V3 6% (E-09)."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "The explanation method has some limitations, and the level of detail is tailored to each audience."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "Bank 2025 shadow run (E-07), alert rate by cardholder age band: 18–29 0.71%, 30–49 0.58%, 50–64 0.55%, 65+ 0.63%. Confirmed-fraud share among alerts 18% to 23% in every band. Older customers have higher card-not-present fraud exposure, which explains part of the 65+ rate."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "Weekly alert rate and score median, monthly PSI of the score; Amber and Red as in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "Quarterly retraining on the latest 90 days of normal bank transactions. Retraining with the same architecture and threshold rule is a recalibration; a change to architecture, inputs or threshold rule is a model change."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the model does not update itself; weights are frozen between quarterly retrains."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "Analysts review every alert (2.8)."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "Weights, scaler and principal-component transform versioned together in eb-models/card-anomaly-ae; each hourly run logs input batch ID, file hashes and scores, so any alert can be reproduced."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md (blog link, library versions); Type: Report; Location: README.md; Supports fields: 1.3, 7.9\nID: E-02; Title: Autoencoder notebook; Type: Code; Location: fraud_detection.ipynb; Supports fields: 3.2 to 3.7, 4.4 to 4.6, 4.10, 5.3, 5.9, B.2, B.7\nID: E-03; Title: public competition data (zipped); Type: Data; Location: data/creditcardfraud.zip; Supports fields: 2.4, 3.1, 3.4, 3.11\nID: E-04; Title: Trained model weights; Type: Output; Location: model.h5; Supports fields: 7.9\nID: E-05; Title: TensorBoard training logs; Type: Output; Location: logs/; Supports fields: 4.6\nID: E-06; Title: Open repository issues #1 to #5; Type: Report; Location: repository issue tracker; Supports fields: 4.10, B.2, B.6\nID: E-07; Title: Example Bank rebuild and evaluation report; Type: Output; Location: eb-models/card-anomaly-ae/reports/eval_2026-11-21.html; Supports fields: 3.5, 3.7 to 3.9, 4.3, 4.6, 4.10, 5.1, 5.3 to 5.6, 5.9, 7.2, 7.9, B.1 to B.5, B.7, B.9, B.10, B.12"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Fraud Analytics Model Development; Date: 2026-11-30; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Card Fraud Operations; Date: 2026-11-30; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Card Transaction Anomaly Autoencoder is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "filename": "Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras-clean.docx",
+   "uploaded": "2026-12-07T13:53:51",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Card Transaction Anomaly Autoencoder (from the Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras project)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-050"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "fraud_detection.ipynb and model.h5 at repository master (Keras 2.0.4, TensorFlow 1.1), retrained by Example Bank in TensorFlow 2.15 as card-anomaly-ae-1.0.0 with a separate validation split (3.5)"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-11-30"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Machine learning: other (deep autoencoder anomaly detector producing a reconstruction-error score for card transactions)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source notebook from the Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras project (MIT licence, copyright 2017 Venelin Valkov), retrained in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Card Fraud Operations, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Fraud Analytics Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Card Fraud Operations (alert review) and Fraud Strategy (rule tuning)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-03-01"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "The card fraud rules engine misses new fraud patterns that do not match an existing rule. The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Hourly post-authorisation alert queue: transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts. (2) Weekly anomaly report to Fraud Strategy to suggest new rules. The score never declines a transaction in real time."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One reconstruction error (mean squared error over 29 inputs, 0 upward, unbounded) per transaction and an alert flag; produced hourly, about 3.1 million transactions per month."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: public competition 'Credit Card Fraud Detection' data (ULB Machine Learning Group), 284,807 European cardholder transactions over two days in September 2013, 492 frauds (0.172%) (E-03). Production: Example Bank debit and credit card transactions, card-present and card-not-present, about 3.1 million per month."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "ATM withdrawals, business cards, transactions already declined at authorisation, and transactions already in a rule alert."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "Real-time authorisation decisions, automatic card blocking, chargeback decisions, credit decisions and any use as a probability of fraud."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "Customer decisions (indirect): an alert can lead an analyst to contact the customer or block the card. Not used for capital, provisioning, stress testing or financial reporting."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "Every alert is reviewed by a fraud analyst, who checks account history and decides whether to contact the customer, block the card or close the alert. The analyst cannot change the score but closes most alerts as genuine (7.8)."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Test AUROC of at least 0.93; recall of at least 65% of frauds at an alert rate of at most 0.6% of transactions; at least 15% of alerts confirmed as fraud."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) public competition 'Credit Card Fraud Detection' (ULB), creditcard.csv, external, 284,807 rows and 31 columns; zipped copy in the repository at data/creditcardfraud.zip (E-03). (2) For production: Example Bank card authorisation log (owner: Card Operations, internal), with the bank's own principal-component transform of 28 behavioural features."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "The notebook (E-02) reads creditcard.csv, drops Time, standardises Amount with StandardScaler fitted on all 284,807 rows, splits 80/20, removes frauds from the training part and drops Class. Features V1–V28 are already principal components supplied by the data owner; their original meaning is not disclosed."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "Two days of transactions in September 2013 (Time 0 to 172,792 seconds). 284,807 transactions, 492 frauds (0.172%) (E-02 cells 5, 11)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "Class = 1 if the transaction was reported as fraud, 0 otherwise, as labelled by the data owner (E-03). The autoencoder does not use the label in training; the label is used only for testing."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "Repository: train_test_split 80/20, random_state 42; training part filtered to 227,451 non-fraud transactions; test part 56,962 transactions with 98 frauds, also used as validation data for checkpoint selection (E-02 cells 24, 30). Rebuild: the 227,451 training transactions are split again 90/10 (random_state 2026) into 204,706 for training and 22,745 for validation; the 56,962-transaction test part is used only for reporting (E-07)."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "None removed except frauds from the training part (by design: the autoencoder learns normal behaviour). Time is dropped because the developer found no time pattern (E-02 cell 20)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "0 missing values (E-02 cell 7). Amount: maximum 25,691.16 for normal and 2,125.87 for fraud transactions (E-02 cells 14–15); standardised, not capped. 1,081 duplicate rows found in E-07 and kept, because identical transactions can occur legitimately (repeat subscriptions)."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "Not directly comparable, because V1–V28 are the data owner's principal components. E-07 compares the bank's own 28 components (built with the same method on 2025 data) with the public competition ones: means within 0.05 and variances within 15% for 24 of 28 components; amount median 22.00 vs 31.50 (converted)."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "Not possible on development data: the principal components hide all customer characteristics and the data has no demographic fields. On bank data, E-07 compares alert rates by customer age band (B.12)."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is anonymised public data. Production uses card transaction data under the cardholder agreement and the bank's legal obligation to prevent fraud, DPIA-2026-150; scores kept 13 months."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "V1–V28 are principal components provided instead of raw features (E-03). In production the bank builds its own principal components from 28 behavioural features (LM-02)."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no synthetic data is used; the principal components are a transform of real data (3.11)."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "Two days of 2013 data only (LM-01); principal components not reproducible from bank data (LM-02); Amount scaler fitted on all data (LM-03)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer. It is trained only on normal transactions, so it learns to reconstruct them well. A fraudulent transaction usually looks different and is reconstructed badly. The reconstruction error is the anomaly score; above a threshold, the transaction is alerted."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "Autoencoder-based anomaly detection is an accepted method for rare-event fraud detection when fraud labels are scarce or patterns change (Pumsirirat and Yan, 2018, International Journal of Advanced Computer Science and Applications; Chalapathy and Chawla, 2019, 'Deep Learning for Anomaly Detection: A Survey')."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-07 on the 56,962-transaction test part: isolation forest (200 trees) AUROC 0.948, rejected for lower recall at the 0.6% alert rate (63% vs 71%); one-class SVM on 20,000 sampled training rows AUROC 0.912, rejected; supervised gradient boosting AUROC 0.979, not chosen because the purpose is to catch patterns that labelled history does not contain (2.1) and it is used as the challenger in 5.6."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "Input 29 (V1–V28, standardised Amount) → Dense 14, tanh, L1 activity regularisation 10e-5 → Dense 7, relu → Dense 7, tanh → Dense 29, relu (E-02 cell 28). Loss: mean squared error; optimiser Adam (learning rate 0.001); 100 epochs; batch size 32; best epoch by validation loss. Score = mean over 29 inputs of (x − x̂)²."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "All 29 available features except Time; no selection (E-02 cell 22). Time is dropped because it counts seconds from the first transaction in the extract and has no meaning for new transactions."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "Original: 100 epochs, final training loss 0.7211 and validation loss 0.7532 (E-02 cell 30 output). Rebuild in TensorFlow 2.15: best validation loss 0.7490 at epoch 83; validation loss changed by less than 0.003 over the last 20 epochs (E-07)."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "N/A: no approximations are used."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "N/A: one model for all transactions in scope."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "N/A: the reconstruction error is a score, not a probability; it is not calibrated (2.6)."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "The repository picks a threshold of 2.9 by inspection without explanation (E-02 cell 53, issue #3). Fraud Operations set the production threshold to 7.5 so that alerts stay within analyst capacity of 0.6% of transactions (about 18,600 per month); E-07 shows recall falls from 84% at 2.9 to 71% at 7.5."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Analysts see the score, its percentile and the 5 inputs with the largest reconstruction errors, mapped back to the bank's behavioural features where possible."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run card_anomaly_score.py hourly on the authorisation log; it applies the frozen principal-component transform and Amount scaler, scores, and alerts transactions above 7.5 that have no rule alert."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-08-12 before the rebuild: test AUROC ≥ 0.93, recall ≥ 65% at ≤ 0.6% alert rate, alert precision ≥ 15%, validation loss stable within 1% over the last 10 epochs (E-07)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Highest recall at a 0.6% alert rate among unsupervised candidates (4.3); supervised models are challengers only."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Original notebook E-02 (RANDOM_SEED 42 for the split; Keras weights unseeded). Rebuild: eb-models/card-anomaly-ae tag v1.0.0, Python 3.11, TensorFlow 2.15.1, scikit-learn 1.5.2, seeds 2026 for split and tf.random. Data: unzip data/creditcardfraud.zip. Rerun: python run_all.py (E-07)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-07: recall at 0.6% alert rate ≥ 65% for amounts up to 2,500; for frauds below 1.00 in amount (28% of frauds in the test part) recall is 48%, because small test transactions look normal."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-07: adding Gaussian noise (standard deviation 0.1) to all components, to mimic drift in normal behaviour, raises the alert rate at 7.5 from 0.60% to 0.83% and lowers precision from 20.5% to 15.6%."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Supervised gradient boosting challenger (300 trees, trained with labels): test AUROC 0.979 and recall 80% at 0.6% alert rate, against 0.956 and 71% for the autoencoder (E-07). Kept as challenger; the autoencoder's purpose is to find patterns absent from labels."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Very small-amount frauds (recall 48%), card-testing bursts (many small identical transactions), and any period where normal behaviour shifts quickly, such as seasonal peaks (5.5)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Training fit (repository, information only); Metric: Keras 'accuracy' on reconstruction; Dataset and window: Training part, epoch 100; Result: 0.6769; Threshold: Not meaningful for an autoencoder; Outcome: N/A; Evidence: E-02\nTest: Discrimination (out-of-sample); Metric: AUROC of reconstruction error; Dataset and window: Test part, 56,962 transactions, 98 frauds, September 2013; Result: 0.956; Threshold: ≥ 0.93; Outcome: Pass; Evidence: E-07\nTest: Imbalance; Metric: PR AUC; Dataset and window: Test part, 56,962 transactions; Result: 0.47; Threshold: Information only; Outcome: N/A; Evidence: E-07\nTest: Business (alert capacity); Metric: Recall at threshold 7.5 (alert rate 0.60%); Dataset and window: Test part, 56,962 transactions; Result: 71.4% (70 of 98); Threshold: ≥ 65%; Outcome: Pass; Evidence: E-07\nTest: Business (alert quality); Metric: Precision at threshold 7.5; Dataset and window: Test part, 342 alerts; Result: 20.5%; Threshold: ≥ 15%; Outcome: Pass; Evidence: E-07\nTest: Stability; Metric: Validation loss change over last 10 epochs; Dataset and window: Validation split, 22,745 transactions; Result: 0.4%; Threshold: ≤ 1%; Outcome: Pass; Evidence: E-07"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: Normal behaviour in the training data is stable enough to define 'normal'.; Rationale: Autoencoders assume the normal class is well represented.; Impact if wrong: Alert rate rises and precision falls (5.5: 0.83% and 15.6% with noise).; How it is tested or monitored: Weekly alert rate and quarterly retraining (8.6, B.14).\nID: AS-02; Assumption: The bank's own principal components behave like the data owner's.; Rationale: Same method; 24 of 28 components match closely (3.8).; Impact if wrong: Scores shift for all transactions.; How it is tested or monitored: Score median check each run (7.3) and monthly PSI.\nID: AS-03; Assumption: Fraud is a small share of the training data after removing known frauds.; Rationale: Unreported fraud is rare (estimated below 0.05%).; Impact if wrong: The model may learn to reconstruct some fraud patterns.; How it is tested or monitored: Recall on later-confirmed frauds (8.4)."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: Development data covers only two days of 2013 transactions.; Risk it creates: Seasonal and long-term behaviour is not represented.; Mitigant or control: Retraining on 90 days of bank data before go-live and quarterly after.; Owner: Model Development Lead\nID: LM-02; Limitation: V1–V28 are the data owner's undisclosed principal components; the bank cannot reproduce them.; Risk it creates: Development results may not transfer to bank components.; Mitigant or control: Bank builds its own components; shadow run results in B.12 and 3.8.; Owner: Model Development Lead\nID: LM-03; Limitation: In the repository the Amount scaler is fitted on all data and the test part is used for checkpoint selection.; Risk it creates: Reported repository results are slightly optimistic.; Mitigant or control: Rebuild separates validation and test and fits the scaler on training rows (B.7).; Owner: Model Development Lead\nID: LM-04; Limitation: The output layer uses relu, which cannot reconstruct negative standardised values (issue #1).; Risk it creates: Higher error for all transactions; less separation.; Mitigant or control: Tested linear output in B.2 (AUROC +0.002); change deferred to the first retrain as a model change.; Owner: Model Development Lead\nID: LM-05; Limitation: Recall is 48% for frauds below 1.00 in amount.; Risk it creates: Card-testing frauds are missed.; Mitigant or control: Rules engine has dedicated card-testing rules.; Owner: Head of Card Fraud Operations"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "Scores from PROD-2 and the development rebuild were compared for 56,962 test transactions on 2026-11-21: maximum absolute difference 0.00001 (E-07)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Hourly extract from the card authorisation log. Controls: row count against authorisations (tolerance 0.1%), all 28 behavioural features present, principal-component transform version check, and score distribution check (median between 0.3 and 0.5)."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/card-anomaly-ae. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-050."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Hourly alert queue (users: Card Fraud Operations) and weekly anomaly report (users: Fraud Strategy). Accuracy check: alert count equals transactions above 7.5 without a rule alert."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: card authorisation log, card fraud rules engine (to exclude rule-alerted transactions), principal-component transform job. Downstream: fraud case management system. No model consumes the score."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in FRD-PROC-04 (rules-only alerting by the card fraud rules engine). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "Analysts close or escalate each alert; they do not change the score. Closure reasons are recorded; the confirmed-fraud share is monitored (8.6)."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "Open-source notebook (MIT). Original stack TensorFlow 1.1 and Keras 2.0.4 is end-of-life; the rebuild uses TensorFlow 2.15.1 with the same architecture and is tested by comparing score ranks with model.h5 (Spearman 0.996 on the test part, E-07)."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Fraud Analytics Model Development (also the developer); results are reviewed by the model owner (Head of Card Fraud Operations)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Weekly to Card Fraud Operations management; monthly to the model owner; quarterly to the Model Risk Committee. Weekly suits the speed of fraud pattern change."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Alert rate at 7.5 outside 0.4% to 0.8% for two consecutive weeks (threshold reset), or confirmed-fraud share below 15% for four consecutive weeks."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "Recall on confirmed frauds not caught by rules below 50% over a quarter, or a change to the principal-component feature set."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "Rules engine replaced by a model that covers unknown patterns, or confirmed-fraud share below 5% for a quarter."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: Alert rate at threshold 7.5 (%); Why this metric: Drift in normal behaviour; Frequency: Weekly; Amber trigger: 0.75; Red trigger: 0.80; Action on breach: Model Development Lead reviews within 5 business days; Red for two weeks triggers threshold reset (8.3)\nMetric: Confirmed-fraud share of alerts (%); Why this metric: Alert quality; Frequency: Weekly; Amber trigger: 17; Red trigger: 15; Action on breach: Fraud Operations lead reviews closures within 5 business days\nMetric: PSI of score; Why this metric: Population shift; Frequency: Monthly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead investigates within 10 business days\nMetric: Recall on confirmed frauds not caught by rules (%); Why this metric: Loss of detection; Frequency: Quarterly; Amber trigger: 60; Red trigger: 50; Action on breach: Redevelopment review within 20 business days (8.4)"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "N/A: Annex A applies to credit risk models; this is a fraud anomaly model."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "N/A: not a credit risk model; drift stress is in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: not a credit risk model."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "No simpler unsupervised benchmark meets the objective: isolation forest recall at 0.6% alert rate is 63% against 71% for the autoencoder (E-07). Rules alone miss 29% of frauds in the test part that the autoencoder alerts on."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "encoding_dim 14 (developer choice), hidden sizes 14/7/7, activations tanh/relu/tanh/relu, L1 activity regularisation 10e-5 on the first layer, Adam with default learning rate 0.001, epochs 100, batch_size 32, shuffle True (E-02 cells 27–30). No search was done in the repository; E-07 tested encoding_dim {10, 14, 20} and a linear output layer (issue #1): AUROC 0.951 to 0.958."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "Validation split of 22,745 normal transactions for checkpointing and the untouched test part of 56,962 for reporting (3.5). Training loss 0.7189 against validation loss 0.7490 (E-07); test AUROC 0.956."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "Split random_state 42 (repository) and 2026 (validation split); tf.random seed 2026; shuffle each epoch with that seed; code version eb-models/card-anomaly-ae tag v1.0.0."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "Five weight seeds gave test AUROC 0.952 to 0.958 and recall at 0.6% between 69% and 73% (E-07)."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "29 numeric inputs, no missing values. Principal components are already centred; Amount is skewed (fraud median 9.25, normal median 22.00). The last layer uses relu although standardised inputs can be negative (issue #1), so negative values cannot be reconstructed and add error for normal transactions too (LM-04)."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "Training uses only normal transactions and no labels. In the repository, the test part doubles as validation data for checkpoint selection (E-02 cell 30) and the Amount scaler is fitted on all rows including test (E-02 cell 22); the rebuild uses a separate validation split and fits the scaler on training rows only, which changes test AUROC by less than 0.002 (E-07)."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "Anonymised components prevent feature-level rationale on development data. On bank data, the largest reconstruction errors for confirmed frauds come from merchant-category novelty and amount relative to the customer's usual spend, which Fraud Strategy confirmed as known fraud signals on 2026-10-06."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "Mean share of reconstruction error by input on test frauds (E-07): V14 18%, V17 14%, V12 11%, V10 9%, V4 7%; Amount 2%; the other 23 inputs 39%."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "Per-transaction share of reconstruction error by input, top 5 shown to analysts. Example test fraud 154,684 (score 24.1): V14 31%, V17 22%, V12 13%, V10 8%, V3 6% (E-07)."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "Error shares show which inputs are unusual, not why; principal components mix several behavioural features, so mapping back is approximate. Analysts get top 5 inputs; Model Risk gets full tables; customers are told only that a transaction needs checking."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "Bank 2025 shadow run (E-07), alert rate by cardholder age band: 18–29 0.71%, 30–49 0.58%, 50–64 0.55%, 65+ 0.63%. Confirmed-fraud share among alerts 18% to 23% in every band. Older customers have higher card-not-present fraud exposure, which explains part of the 65+ rate."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "Weekly alert rate and score median, monthly PSI of the score; Amber and Red as in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "Quarterly retraining on the latest 90 days of normal bank transactions. Retraining with the same architecture and threshold rule is a recalibration; a change to architecture, inputs or threshold rule is a model change."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the model does not update itself; weights are frozen between quarterly retrains."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "Analysts review every alert (2.8)."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "Weights, scaler and principal-component transform versioned together in eb-models/card-anomaly-ae; each hourly run logs input batch ID, file hashes and scores, so any alert can be reproduced."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md (blog link, library versions); Type: Report; Location: README.md; Supports fields: 1.3, 7.9\nID: E-02; Title: Autoencoder notebook; Type: Code; Location: fraud_detection.ipynb; Supports fields: 3.2 to 3.7, 4.4 to 4.6, 4.10, 5.3, 5.9, B.2, B.7\nID: E-03; Title: public competition data (zipped); Type: Data; Location: data/creditcardfraud.zip; Supports fields: 2.4, 3.1, 3.4, 3.11\nID: E-04; Title: Trained model weights; Type: Output; Location: model.h5; Supports fields: 7.9\nID: E-05; Title: TensorBoard training logs; Type: Output; Location: logs/; Supports fields: 4.6\nID: E-06; Title: Open repository issues #1 to #5; Type: Report; Location: repository issue tracker; Supports fields: 4.10, B.2, B.6\nID: E-07; Title: Example Bank rebuild and evaluation report; Type: Output; Location: eb-models/card-anomaly-ae/reports/eval_2026-11-21.html; Supports fields: 3.5, 3.7 to 3.9, 4.3, 4.6, 4.10, 5.1, 5.3 to 5.6, 5.9, 7.2, 7.9, B.1 to B.5, B.7, B.9, B.10, B.12"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Fraud Analytics Model Development; Date: 2026-11-30; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Card Fraud Operations; Date: 2026-11-30; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Card Transaction Anomaly Autoencoder is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  }
+ ],
+ "developer": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "no",
+     "BI4": "no",
+     "BI5": "yes"
+    },
+    "comment": "It scores every card transaction, and a missed fraud or a false alert is visible to customers."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "yes",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "The reconstruction error alone decides which transactions enter the alert queue, which more than one team works from."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "yes",
+     "CX2": "yes",
+     "CX3": "no",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "It is a neural-network autoencoder whose scores cannot be explained without a separate tool."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "yes",
+     "AM2": "no",
+     "AM3": "yes",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "The alert threshold was set by judgement, and the public data has anonymised features standing in for our own data."
+   }
+  }
+ },
+ "awaiting_resubmission": false,
+ "returned_questions": [
+  "5.4 Operating boundaries is blank.",
+  "E-09, cited in B.10, is not in Annex C.",
+  "4.12: Which threshold value, 7.0 or 7.5, is actually configured and intended for production alerting?",
+  "B.2: What are the exact hidden layer dimensions and total parameters of the final model architecture?",
+  "3.3: What is the correct fraud rate percentage in the dataset?",
+  "B.11: What specific limitations exist for the local explainability tools and how were they evaluated for end users?",
+  "4.6: What specific loss values or stability metrics demonstrate that model training reached convergence?"
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model learns normal transaction patterns and assigns an anomaly score to each transaction so unusual post-authorisation transactions can be reviewed.",
+    "field_id": "2.1",
+    "quote": "The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses a deep neural network autoencoder trained on normal transactions to produce a reconstruction-error score.",
+    "field_id": "4.1",
+    "quote": "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer."
+   },
+   {
+    "label": "Data",
+    "text": "The model is built using a public dataset of 284,807 European cardholder transactions from September 2013.",
+    "field_id": "3.1",
+    "quote": "(1) public competition 'Credit Card Fraud Detection' (ULB), creditcard.csv, external, 284,807 rows and 31 columns; zipped copy in the repository at data/creditcardfraud.zip (E-03)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Card Fraud Operations for alert reviews and Fraud Strategy for rule tuning.",
+    "field_id": "1.10",
+    "quote": "Card Fraud Operations (alert review) and Fraud Strategy (rule tuning)"
+   },
+   {
+    "label": "Known limits",
+    "text": "A key limitation is that the development data spans only two days of transactions from 2013.",
+    "field_id": "6.2",
+    "quote": "Limitation: Development data covers only two days of 2013 transactions."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "6.2",
+    "kind": "inconsistent",
+    "quote": "Limitation: V1–V28 are the data owner's undisclosed principal components; the bank cannot reproduce them.",
+    "problem": "Field 6.2 states that the bank cannot reproduce the principal components, which disagrees with Field 3.1 and Field 3.11 stating that the bank builds its own principal components from 28 behavioural features.",
+    "question": "How will the production model maintain scoring accuracy using bank-generated principal components when the original feature transformations cannot be reproduced?"
+   },
+   {
+    "field_id": "4.4",
+    "kind": "inconsistent",
+    "quote": "Input 29 (V1–V28, standardised Amount) → Dense 14, tanh, L1 activity regularisation 10e-5 → Dense 7, relu → Dense 7, tanh → Dense 29, relu (E-02 cell 28).",
+    "problem": "Field 4.4 specifies a ReLU output activation function for 29 standardised features, which disagrees with Field 3.2 stating inputs are standardised and thus take negative values that ReLU cannot output.",
+    "question": "Why was a ReLU activation function chosen for the output layer when standardized features contain negative values that ReLU truncates to zero?"
+   },
+   {
+    "field_id": "6.1",
+    "kind": "unsupported",
+    "quote": "Unreported fraud is rare (estimated below 0.05%).",
+    "problem": "The claim that unreported fraud in the non-fraud training population is estimated below 0.05% is presented without supporting evidence or empirical data.",
+    "question": "What empirical data or reference supports the estimate that unreported fraud in the training dataset is below 0.05%?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "vague",
+    "quote": "means within 0.05 and variances within 15% for 24 of 28 components; amount median 22.00 vs 31.50 (converted).",
+    "problem": "The representativeness assessment evaluates only 24 of the 28 principal components, omitting specific findings for the remaining 4 components.",
+    "question": "What are the distribution comparison metrics for the remaining 4 principal components, and how do their discrepancies affect model validity?"
+   },
+   {
+    "field_id": "4.10",
+    "kind": "vague",
+    "quote": "The repository picks a threshold of 2.9 by inspection without explanation (E-02 cell 53, issue #3).",
+    "problem": "The original baseline threshold of 2.9 was selected by visual inspection without detailed quantitative justification.",
+    "question": "What quantitative criteria or analytical testing supported the selection of the initial 2.9 threshold before Fraud Operations adjusted it?"
+   }
+  ]
+ },
+ "flag_decisions": [
+  "none",
+  "Specification",
+  "Documentation",
+  "Documentation",
+  "none"
+ ],
+ "review_accepted": true,
+ "draft": {
+  "factors": [
+   {
+    "factor_id": "business_impact",
+    "answers": [
+     {
+      "question_id": "BI1",
+      "answer": "no",
+      "citations": [
+       "2.7"
+      ],
+      "evidence": "Not used for capital, provisioning, stress testing or financial reporting.",
+      "reason": "Field 2.7 explicitly states that the model output is not used for capital, provisioning, stress testing or financial reporting."
+     },
+     {
+      "question_id": "BI2",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Field 2.4 provides monthly transaction volumes but does not specify the total portfolio or customer base size needed to determine if coverage exceeds 10%."
+     },
+     {
+      "question_id": "BI3",
+      "answer": "no",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "The score never declines a transaction in real time.",
+      "reason": "Field 2.2 confirms that outputs are sent to queues or reports and the score never declines a transaction in real time."
+     },
+     {
+      "question_id": "BI4",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Field 2.7 does not state whether the model supports a regulatory requirement that a wrong output could breach."
+     },
+     {
+      "question_id": "BI5",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Fields 2.2 and 2.3 describe internal alert queues and score reports but do not specify whether an error would be visible to customers or the public."
+     }
+    ],
+    "comment": "Field 2.7 explicitly states the model is not used for capital, provisioning, stress testing, or financial reporting. Field 2.2 indicates that output scores are sent to analysts rather than directly declining transactions in real time. Fields 2.4, 2.7, 2.2, and 2.3 lack specific details regarding overall portfolio coverage percentage, potential regulatory breaches, and customer visibility of errors."
+   },
+   {
+    "factor_id": "business_dependency",
+    "answers": [
+     {
+      "question_id": "BD1",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Fields 2.2 and 2.8 do not specify whether the model output is the main basis for the decision versus one input among several."
+     },
+     {
+      "question_id": "BD2",
+      "answer": "no",
+      "citations": [
+       "2.8"
+      ],
+      "evidence": "Every alert is reviewed by a fraud analyst, who checks account history and decides whether to contact the customer, block the card or close the alert.",
+      "reason": "Field 2.8 specifies that every alert is reviewed by a human fraud analyst before a decision takes effect."
+     },
+     {
+      "question_id": "BD3",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "No model consumes the score.",
+      "reason": "Field 7.6 explicitly confirms that no other model uses this model's output."
+     },
+     {
+      "question_id": "BD4",
+      "answer": "no",
+      "citations": [
+       "7.7"
+      ],
+      "evidence": "If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in FRD-PROC-04 (rules-only alerting by the card fraud rules engine).",
+      "reason": "Field 7.7 shows that a workable manual fallback procedure exists if the model is unavailable."
+     },
+     {
+      "question_id": "BD5",
+      "answer": "yes",
+      "citations": [
+       "1.10"
+      ],
+      "evidence": "Card Fraud Operations (alert review) and Fraud Strategy (rule tuning)",
+      "reason": "Field 1.10 names two distinct teams using the model: Card Fraud Operations and Fraud Strategy."
+     }
+    ],
+    "comment": "Field 2.8 shows that a fraud analyst reviews every alert before any decision takes effect. Field 7.6 confirms that no other model consumes the output score, and field 7.7 outlines a rules-only fallback procedure if the model becomes unavailable. Furthermore, field 1.10 indicates the model is utilized by both Card Fraud Operations and Fraud Strategy."
+   },
+   {
+    "factor_id": "complexity",
+    "answers": [
+     {
+      "question_id": "CX1",
+      "answer": "yes",
+      "citations": [
+       "1.6"
+      ],
+      "evidence": "Machine learning: other (deep autoencoder anomaly detector producing a reconstruction-error score for card transactions)",
+      "reason": "Field 1.6 states that the model uses a deep autoencoder, which is a machine learning method."
+     },
+     {
+      "question_id": "CX2",
+      "answer": "no",
+      "citations": [
+       "4.11"
+      ],
+      "evidence": "Analysts see the score, its percentile and the 5 inputs with the largest reconstruction errors, mapped back to the bank's behavioural features where possible.",
+      "reason": "Field 4.11 shows that outputs are explained directly to analysts using scores, percentiles, and top reconstruction error inputs without needing external tools like SHAP or LIME."
+     },
+     {
+      "question_id": "CX3",
+      "answer": "no",
+      "citations": [
+       "4.8"
+      ],
+      "evidence": "N/A: one model for all transactions in scope.",
+      "reason": "Field 4.8 confirms that a single model is used for all transactions in scope without sub-models or segments."
+     },
+     {
+      "question_id": "CX4",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "Upstream: card authorisation log, card fraud rules engine (to exclude rule-alerted transactions), principal-component transform job.",
+      "reason": "Field 7.6 names logs, a rules engine, and a transform job upstream, but no feeding models."
+     },
+     {
+      "question_id": "CX5",
+      "answer": "no",
+      "citations": [
+       "B.15"
+      ],
+      "evidence": "N/A: the model does not update itself; weights are frozen between quarterly retrains.",
+      "reason": "Field B.15 states that the model does not update itself in production and keeps weights frozen between retrains."
+     }
+    ],
+    "comment": "Field 1.6 states that the model uses a deep autoencoder machine learning algorithm. Field 4.8 specifies that the model does not use sub-models or segments, while field 7.6 confirms no upstream models feed its inputs. Field 4.11 explains that outputs are interpreted directly using reconstruction error scores and top input contributions, and field B.15 confirms the model does not auto-update in production."
+   },
+   {
+    "factor_id": "ambiguity",
+    "answers": [
+     {
+      "question_id": "AM1",
+      "answer": "yes",
+      "citations": [
+       "4.10"
+      ],
+      "evidence": "Fraud Operations set the production threshold to 7.5 so that alerts stay within analyst capacity of 0.6% of transactions (about 18,600 per month); E-07 shows recall falls from 84% at 2.9 to 71% at 7.5.",
+      "reason": "Field 4.10 shows expert judgement by Fraud Operations was used to set the model's production decision threshold."
+     },
+     {
+      "question_id": "AM2",
+      "answer": "no",
+      "citations": [
+       "6.1"
+      ],
+      "evidence": "ID: AS-01; Assumption: Normal behaviour in the training data is stable enough to define 'normal'.; Rationale: Autoencoders assume the normal class is well represented.; Impact if wrong: Alert rate rises and precision falls (5.5: 0.83% and 15.6% with noise).; How it is tested or monitored: Weekly alert rate and quarterly retraining (8.6, B.14).",
+      "reason": "Field 6.1 defines specific testing or monitoring metrics for every key assumption in the register."
+     },
+     {
+      "question_id": "AM3",
+      "answer": "yes",
+      "citations": [
+       "3.11"
+      ],
+      "evidence": "V1–V28 are principal components provided instead of raw features (E-03).",
+      "reason": "Field 3.11 shows that principal components are used as alternative data instead of raw features."
+     },
+     {
+      "question_id": "AM4",
+      "answer": "yes",
+      "citations": [
+       "3.13"
+      ],
+      "evidence": "Two days of 2013 data only (LM-01); principal components not reproducible from bank data (LM-02); Amount scaler fitted on all data (LM-03).",
+      "reason": "Field 3.13 shows known data gaps, including development data covering only two days of 2013 transactions."
+     },
+     {
+      "question_id": "AM5",
+      "answer": "no",
+      "citations": [
+       "5.6"
+      ],
+      "evidence": "Supervised gradient boosting challenger (300 trees, trained with labels): test AUROC 0.979 and recall 80% at 0.6% alert rate, against 0.956 and 71% for the autoencoder (E-07).",
+      "reason": "Field 5.6 details a benchmark comparison against a supervised gradient boosting challenger model."
+     }
+    ],
+    "comment": "Field 4.10 demonstrates that expert judgement was used to set the production alert threshold to 7.5. Field 3.13 documents known data gaps, including reliance on only two days of 2013 development data. Additionally, field 6.1 lists monitoring metrics for all key assumptions, field 3.11 notes the use of principal components instead of raw features, and field 5.6 details evaluation against a supervised gradient boosting challenger."
+   }
+  ]
+ },
+ "tier_review": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "no",
+     "BI4": "yes",
+     "BI5": "yes"
+    },
+    "comment": "Field 2.7 explicitly states the model is not used for capital, provisioning, stress testing, or financial reporting. Field 2.2 indicates that output scores are sent to analysts rather than directly declining transactions in real time. Fields 2.4, 2.7, 2.2, and 2.3 lack specific details regarding overall portfolio coverage percentage, potential regulatory breaches, and customer visibility of errors."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "yes",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "Field 2.8 shows that a fraud analyst reviews every alert before any decision takes effect. Field 7.6 confirms that no other model consumes the output score, and field 7.7 outlines a rules-only fallback procedure if the model becomes unavailable. Furthermore, field 1.10 indicates the model is utilized by both Card Fraud Operations and Fraud Strategy."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "yes",
+     "CX2": "no",
+     "CX3": "no",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "Field 1.6 states that the model uses a deep autoencoder machine learning algorithm. Field 4.8 specifies that the model does not use sub-models or segments, while field 7.6 confirms no upstream models feed its inputs. Field 4.11 explains that outputs are interpreted directly using reconstruction error scores and top input contributions, and field B.15 confirms the model does not auto-update in production."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "yes",
+     "AM2": "no",
+     "AM3": "yes",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "Field 4.10 demonstrates that expert judgement was used to set the production alert threshold to 7.5. Field 3.13 documents known data gaps, including reliance on only two days of 2013 development data. Additionally, field 6.1 lists monitoring metrics for all key assumptions, field 3.11 notes the use of principal components instead of raw features, and field 5.6 details evaluation against a supervised gradient boosting challenger."
+   }
+  }
+ },
+ "plan": {
+  "validation_type": "New model",
+  "change_scope": "",
+  "cut_off": "2027-03-01",
+  "areas": [
+   "Documentation",
+   "Conceptual soundness",
+   "Data",
+   "Implementation",
+   "Outcomes analysis",
+   "Ongoing monitoring",
+   "Use and governance"
+  ],
+  "data_requests": [
+   {
+    "item": "Development, validation and test data, as used for the results in field 5.9",
+    "delivered": false
+   },
+   {
+    "item": "E-01: README.md (blog link, library versions) (README.md)",
+    "delivered": false
+   },
+   {
+    "item": "E-02: Autoencoder notebook (fraud_detection.ipynb)",
+    "delivered": false
+   },
+   {
+    "item": "E-03: public competition data (zipped) (data/creditcardfraud.zip)",
+    "delivered": false
+   },
+   {
+    "item": "E-04: Trained model weights (model.h5)",
+    "delivered": false
+   },
+   {
+    "item": "E-05: TensorBoard training logs (logs/)",
+    "delivered": false
+   },
+   {
+    "item": "E-06: Open repository issues #1 to #5 (repository issue tracker)",
+    "delivered": false
+   },
+   {
+    "item": "E-07: Example Bank rebuild and evaluation report (eb-models/card-anomaly-ae/reports/eval_2026-11-21.html)",
+    "delivered": false
+   }
+  ]
+ },
+ "suggestions": [
+  {
+   "title": "Development data representativeness assessment",
+   "area": "Data",
+   "risk": "Development data covers only two days of 2013 transactions, creating the risk that seasonal and long-term transaction patterns are not represented.",
+   "field_id": "6.2",
+   "quote": "Development data covers only two days of 2013 transactions.",
+   "test_item": "Representativeness of the 284,807 public development transactions from September 2013 compared against Example Bank's production transaction profile.",
+   "steps": [
+    "Extract a 90-day sample of production debit and credit card transactions from Example Bank's PROD-2 authorisation log.",
+    "Calculate feature distribution statistics including means, variances, percentiles, and correlation matrices for Amount and the 28 principal components across both development and production datasets.",
+    "Compute the Population Stability Index (PSI) and Wasserstein distance between development features and production features.",
+    "Execute model card-anomaly-ae-1.0.0 across the 90-day production dataset and observe score distribution shifts and resulting alert rates at threshold 7.5."
+   ],
+   "data_needed": "Public competition dataset creditcard.csv (284,807 rows) from data/creditcardfraud.zip and a 90-day extract of Example Bank card authorisation logs from PROD-2.",
+   "metrics": [
+    "Population Stability Index (PSI) per feature",
+    "Wasserstein distance per feature",
+    "Percentage of features with PSI > 0.25",
+    "Production alert rate at threshold 7.5"
+   ],
+   "failure_looks_like": "More than 25% of input features exhibit PSI > 0.25 or the production alert rate at threshold 7.5 shifts outside the target range of 0.4% to 0.8%."
+  },
+  {
+   "title": "Output layer activation function review",
+   "area": "Conceptual soundness",
+   "risk": "The model uses a ReLU activation function on its output layer, which cannot reconstruct negative standardised input values and creates artificially high reconstruction errors for normal transactions.",
+   "field_id": "6.2",
+   "quote": "The output layer uses relu, which cannot reconstruct negative standardised values (issue #1).",
+   "test_item": "Reconstruction error error-floor and output separation caused by using ReLU rather than linear activation on standardised inputs.",
+   "steps": [
+    "Load the trained autoencoder card-anomaly-ae-1.0.0 and the 56,962-transaction test dataset from evaluation report E-07.",
+    "Identify input features with negative standardised values and compute feature-level mean squared errors specifically on negative inputs.",
+    "Train a benchmark autoencoder using identical architecture (14/7/7 hidden layer dimensions) and hyperparameters but replacing the final ReLU output activation with a linear activation function.",
+    "Compare total reconstruction error distributions, overall AUROC, and recall at the 0.6% alert rate threshold between the candidate linear output model and the baseline ReLU model."
+   ],
+   "data_needed": "Test split of 56,962 transactions from E-07 and python training script run_all.py from repository eb-models/card-anomaly-ae.",
+   "metrics": [
+    "Feature-level Mean Squared Error (MSE) on negative vs positive input values",
+    "Test set AUROC comparison",
+    "Recall at 0.6% alert rate threshold comparison"
+   ],
+   "failure_looks_like": "Negative input features produce systematically higher MSE than positive inputs on normal transactions, and the linear output model achieves an AUROC increase > 0.005 or superior recall at the 0.6% alert rate."
+  },
+  {
+   "title": "Anomaly detection methodology soundness assessment",
+   "area": "Conceptual soundness",
+   "risk": "If the autoencoder learns normal patterns but produces high reconstruction errors primarily for legitimate unusual transactions rather than new fraud patterns, the model will generate uninformative alerts and fail its intended purpose.",
+   "field_id": "2.1",
+   "quote": "The card fraud rules engine misses new fraud patterns that do not match an existing rule. The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation.",
+   "test_item": "Soundness of the deep autoencoder reconstruction-error approach for isolating fraud transactions that bypass card fraud rules.",
+   "steps": [
+    "Extract the 56,962 test transactions and partition them into rule-alerted and unalerted subsets using the card fraud rules engine baseline.",
+    "Score unalerted transactions using the autoencoder model card-anomaly-ae-1.0.0 to generate reconstruction error values.",
+    "Evaluate the distribution of reconstruction error scores for unflagged frauds against legitimate normal transactions.",
+    "Calculate recall and precision of the autoencoder at the operational threshold of 7.5 specifically for transactions not flagged by rules.",
+    "Benchmark these results against the isolation forest baseline (from field 4.3) and review input error contributions to confirm that elevated scores reflect fraud indicators rather than benign variance."
+   ],
+   "data_needed": "Test dataset of 56,962 transactions from creditcard.csv (E-03), rule engine output flags for these transactions, trained autoencoder weights (card-anomaly-ae-1.0.0), and ground truth fraud labels.",
+   "metrics": [
+    "Recall on unflagged frauds at threshold 7.5",
+    "Alert precision on unflagged transactions",
+    "Reconstruction error separation KS statistic",
+    "Isolation forest comparative recall at 0.6% alert rate"
+   ],
+   "failure_looks_like": "Recall on frauds bypassing the rules engine falls below the 65% target (or below 50% quarterly red trigger from field 8.6), or reconstruction error distributions for unflagged frauds fail to separate from genuine transactions."
+  },
+  {
+   "title": "Production scoring parity verification",
+   "area": "Implementation",
+   "risk": "Inconsistencies between the Python and TensorFlow runtime in PROD-2 and the development environment could cause production reconstruction scores to deviate from development scores, leading to incorrect alert classifications.",
+   "field_id": "7.2",
+   "quote": "Scores from PROD-2 and the development rebuild were compared for 56,962 test transactions on 2026-11-21: maximum absolute difference 0.00001 (E-07).",
+   "test_item": "Scoring parity and alert assignment consistency between the PROD-2 production execution container and development rebuild code.",
+   "steps": [
+    "Load the 56,962 test transactions into the PROD-2 execution container environment mep-py311:2026.10.",
+    "Execute production script card_anomaly_score.py using frozen transformation artifacts and model weights to calculate reconstruction errors and alert flags.",
+    "Execute the development rebuild pipeline independently on the identical 56,962 transactions using the development environment.",
+    "Calculate transaction-level absolute differences between the PROD-2 reconstruction scores and the development reconstruction scores.",
+    "Compare the resulting alert queue classifications at the 7.5 threshold across both execution environments to verify identical flagging."
+   ],
+   "data_needed": "56,962 test transactions from creditcard.csv (E-03), PROD-2 environment container image mep-py311:2026.10, card_anomaly_score.py script, and development rebuild environment code from eb-models/card-anomaly-ae tag v1.0.0.",
+   "metrics": [
+    "Maximum absolute score difference",
+    "Mean absolute score difference",
+    "Spearman rank correlation",
+    "Alert classification concordance rate"
+   ],
+   "failure_looks_like": "The maximum absolute score difference exceeds 0.00001, or any transaction produces divergent alert flag assignments at the 7.5 threshold between PROD-2 and development."
+  }
+ ],
+ "rounds": 2,
+ "cards": [
+  {
+   "title": "Development data representativeness assessment",
+   "area": "Data",
+   "risk": "Development data covers only two days of 2013 transactions, creating the risk that seasonal and long-term transaction patterns are not represented.",
+   "question": "Are the 284,807 public development transactions from September 2013 representative of Example Bank's 90-day production card authorisation transaction profile?",
+   "data_and_window": "Public competition dataset creditcard.csv (284,807 rows, September 2013) from data/creditcardfraud.zip, compared against a 90-day sample extract of Example Bank card authorisation logs from PROD-2.",
+   "method": "1. Extract a 90-day sample of production debit and credit card transactions from Example Bank's PROD-2 authorisation log.\n2. Calculate feature distribution statistics including means, variances, percentiles, and correlation matrices for Amount and the 28 principal components across both development and production datasets.\n3. Compute the Population Stability Index (PSI) and Wasserstein distance between development features and production features.\n4. Execute model card-anomaly-ae-1.0.0 across the 90-day production dataset and observe score distribution shifts and resulting alert rates at threshold 7.5.",
+   "metrics": [
+    "Population Stability Index (PSI) per feature",
+    "Wasserstein distance per feature",
+    "Percentage of features with PSI > 0.25",
+    "Production alert rate at threshold 7.5"
+   ],
+   "edge_cases": "Covers holiday shopping spikes, month-end transaction volume surges, high-value transaction bursts, and card-testing bursts across the 90-day production window.",
+   "pass_rule_kind": "number",
+   "pass_rule": "No more than 25% of input features exhibit PSI > 0.25, and the production alert rate at threshold 7.5 remains between 0.4% and 0.8%.",
+   "evidence_to_keep": "Summary table of feature PSI and Wasserstein distance metrics, distribution comparison plots (development vs. PROD-2 90-day sample), score distribution histograms, and alert rate logs at threshold 7.5.",
+   "checks": [
+    {
+     "metric": "No",
+     "op": ">",
+     "value": 25.0
+    }
+   ]
+  },
+  {
+   "title": "Output layer activation function review",
+   "area": "Conceptual soundness",
+   "risk": "The model uses a ReLU activation function on its output layer, which cannot reconstruct negative standardised input values and creates artificially high reconstruction errors for normal transactions.",
+   "question": "Does replacing the final layer ReLU activation with a linear activation eliminate reconstruction bias on negative inputs and improve overall model AUROC and recall at the 0.6% alert rate threshold?",
+   "data_and_window": "Test set of 56,962 transactions (including 98 frauds) from E-07 and Python training script run_all.py from repository eb-models/card-anomaly-ae.",
+   "method": "1. Load the trained autoencoder card-anomaly-ae-1.0.0 and the 56,962-transaction test dataset from E-07.\n2. Segment feature values by sign and calculate feature-level mean squared error (MSE) specifically for negative standardised input values on normal transactions.\n3. Train a benchmark autoencoder using run_all.py with an identical 14/7/7 architecture and hyperparameters, replacing the final ReLU output activation function with a linear activation function.\n4. Calculate and compare feature-level MSE for negative inputs, overall test set AUROC, and recall at the 0.6% alert rate threshold between the candidate linear output model and the baseline ReLU model.",
+   "metrics": [
+    "Feature-level Mean Squared Error (MSE) on negative vs positive input values",
+    "Test set AUROC comparison",
+    "Recall at 0.6% alert rate threshold comparison"
+   ],
+   "edge_cases": "Extreme negative standardised input values across V1–V28 principal components and near-zero transaction amounts where output truncation under ReLU is most severe.",
+   "pass_rule_kind": "written",
+   "pass_rule": "The linear output benchmark autoencoder must reduce feature-level MSE on negative standardised inputs compared to the baseline ReLU model, and any AUROC increase from using linear activation must not exceed 0.005 while maintaining recall at or above 65% at the 0.6% alert rate threshold.",
+   "evidence_to_keep": "Feature-level MSE tables grouped by input sign, reconstruction error distribution plots, benchmark training logs, and comparative evaluation report detailing AUROC and recall at the 0.6% alert rate threshold for both model variants.",
+   "checks": []
+  },
+  {
+   "title": "Anomaly detection methodology soundness assessment",
+   "area": "Conceptual soundness",
+   "risk": "If the autoencoder learns normal patterns but produces high reconstruction errors primarily for legitimate unusual transactions rather than new fraud patterns, the model will generate uninformative alerts and fail its intended purpose.",
+   "question": "Does the deep autoencoder reconstruction-error methodology effectively separate unalerted fraudulent transactions from normal transactions to achieve the target recall without uninformative alerts?",
+   "data_and_window": "56,962 test transactions from creditcard.csv covering two days in September 2013 (Time 0 to 172,792 seconds), rules engine baseline output flags, ground truth fraud labels (98 frauds), and trained autoencoder weights (card-anomaly-ae-1.0.0).",
+   "method": "1. Extract the 56,962 test transactions and partition them into rule-alerted and unalerted subsets using the card fraud rules engine baseline.\n2. Score unalerted transactions using model card-anomaly-ae-1.0.0 to generate reconstruction error values.\n3. Evaluate the distribution of reconstruction error scores for unflagged frauds against legitimate normal transactions, calculating the Kolmogorov-Smirnov separation statistic.\n4. Calculate recall and precision of the autoencoder at the operational threshold of 7.5 specifically for transactions not flagged by rules.\n5. Benchmark results against the 200-tree isolation forest baseline from field 4.3 and analyze top input feature error contributions to verify elevated scores reflect fraud indicators rather than benign variance.",
+   "metrics": [
+    "Recall on unflagged frauds at threshold 7.5",
+    "Alert precision on unflagged transactions",
+    "Reconstruction error separation KS statistic",
+    "Isolation forest comparative recall at 0.6% alert rate"
+   ],
+   "edge_cases": "Small-amount fraudulent transactions (Amount < 1.00), card-testing bursts consisting of low-value identical transactions, and high legitimate variance transactions such as non-fraudulent repeat subscriptions.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Recall on unflagged frauds at threshold 7.5 must be greater than or equal to 0.65 (65%).",
+   "evidence_to_keep": "Distribution plots of reconstruction errors for unflagged frauds versus normal transactions, precision-recall tables at threshold 7.5, feature contribution breakdowns for top false positives, and comparative recall metrics against the isolation forest baseline.",
+   "checks": [
+    {
+     "metric": "Recall on unflagged frauds at threshold 7.5 must be greater than or",
+     "op": "=",
+     "value": 0.65
+    }
+   ]
+  },
+  {
+   "title": "Production scoring parity verification",
+   "area": "Implementation",
+   "risk": "Inconsistencies between the Python and TensorFlow runtime in PROD-2 and the development environment could cause production reconstruction scores to deviate from development scores, leading to incorrect alert classifications.",
+   "question": "Do the production execution container (PROD-2) and the development rebuild environment yield identical scoring parity and alert classifications?",
+   "data_and_window": "56,962 test transactions from creditcard.csv (E-03), PROD-2 container image mep-py311:2026.10, and development environment code from eb-models/card-anomaly-ae tag v1.0.0 on 2026-11-21.",
+   "method": "Load the 56,962 test transactions into the PROD-2 execution container environment mep-py311:2026.10. Execute production script card_anomaly_score.py using frozen transformation artifacts and model weights to calculate reconstruction errors and alert flags. Execute the development rebuild pipeline independently on the identical 56,962 transactions using the development environment. Calculate transaction-level absolute differences between the PROD-2 reconstruction scores and the development reconstruction scores. Compare the resulting alert queue classifications at the 7.5 threshold across both execution environments to verify identical flagging.",
+   "metrics": [
+    "Maximum absolute score difference",
+    "Mean absolute score difference",
+    "Spearman rank correlation",
+    "Alert classification concordance rate"
+   ],
+   "edge_cases": "Duplicate transactions and boundary transactions exactly at the 7.5 alert threshold.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Maximum absolute score difference <= 0.00001 and zero alert classification divergences at the 7.5 threshold.",
+   "evidence_to_keep": "E-07: Example Bank rebuild and evaluation report",
+   "checks": [
+    {
+     "metric": "Maximum absolute score difference",
+     "op": "<=",
+     "value": 0.00001
+    }
+   ]
+  }
+ ],
+ "card_log": [
+  {
+   "draft": {
+    "title": "Development data representativeness assessment",
+    "area": "Data",
+    "risk": "Development data covers only two days of 2013 transactions, creating the risk that seasonal and long-term transaction patterns are not represented.",
+    "question": "Are the 284,807 public development transactions from September 2013 representative of Example Bank's 90-day production card authorisation transaction profile?",
+    "data_and_window": "Public competition dataset creditcard.csv (284,807 rows, September 2013) from data/creditcardfraud.zip, compared against a 90-day sample extract of Example Bank card authorisation logs from PROD-2.",
+    "method": "1. Extract a 90-day sample of production debit and credit card transactions from Example Bank's PROD-2 authorisation log.\n2. Calculate feature distribution statistics including means, variances, percentiles, and correlation matrices for Amount and the 28 principal components across both development and production datasets.\n3. Compute the Population Stability Index (PSI) and Wasserstein distance between development features and production features.\n4. Execute model card-anomaly-ae-1.0.0 across the 90-day production dataset and observe score distribution shifts and resulting alert rates at threshold 7.5.",
+    "metrics": [
+     "Population Stability Index (PSI) per feature",
+     "Wasserstein distance per feature",
+     "Percentage of features with PSI > 0.25",
+     "Production alert rate at threshold 7.5"
+    ],
+    "edge_cases": "Covers holiday shopping spikes, month-end transaction volume surges, high-value transaction bursts, and card-testing bursts across the 90-day production window.",
+    "pass_rule_kind": "number",
+    "pass_rule": "No more than 25% of input features exhibit PSI > 0.25, and the production alert rate at threshold 7.5 remains between 0.4% and 0.8%.",
+    "evidence_to_keep": "Summary table of feature PSI and Wasserstein distance metrics, distribution comparison plots (development vs. PROD-2 90-day sample), score distribution histograms, and alert rate logs at threshold 7.5.",
+    "checks": [
+     {
+      "metric": "Percentage of features with PSI > 0.25",
+      "op": "<=",
+      "value": 25.0
+     },
+     {
+      "metric": "Production alert rate at threshold 7.5",
+      "op": ">=",
+      "value": 0.4
+     },
+     {
+      "metric": "Production alert rate at threshold 7.5",
+      "op": "<=",
+      "value": 0.8
+     }
+    ],
+    "field_id": "6.2",
+    "quote": "Development data covers only two days of 2013 transactions."
+   },
+   "suggestion": "Development data representativeness assessment",
+   "locked": {
+    "title": "Development data representativeness assessment",
+    "area": "Data",
+    "risk": "Development data covers only two days of 2013 transactions, creating the risk that seasonal and long-term transaction patterns are not represented.",
+    "question": "Are the 284,807 public development transactions from September 2013 representative of Example Bank's 90-day production card authorisation transaction profile?",
+    "data_and_window": "Public competition dataset creditcard.csv (284,807 rows, September 2013) from data/creditcardfraud.zip, compared against a 90-day sample extract of Example Bank card authorisation logs from PROD-2.",
+    "method": "1. Extract a 90-day sample of production debit and credit card transactions from Example Bank's PROD-2 authorisation log.\n2. Calculate feature distribution statistics including means, variances, percentiles, and correlation matrices for Amount and the 28 principal components across both development and production datasets.\n3. Compute the Population Stability Index (PSI) and Wasserstein distance between development features and production features.\n4. Execute model card-anomaly-ae-1.0.0 across the 90-day production dataset and observe score distribution shifts and resulting alert rates at threshold 7.5.",
+    "metrics": [
+     "Population Stability Index (PSI) per feature",
+     "Wasserstein distance per feature",
+     "Percentage of features with PSI > 0.25",
+     "Production alert rate at threshold 7.5"
+    ],
+    "edge_cases": "Covers holiday shopping spikes, month-end transaction volume surges, high-value transaction bursts, and card-testing bursts across the 90-day production window.",
+    "pass_rule_kind": "number",
+    "pass_rule": "No more than 25% of input features exhibit PSI > 0.25, and the production alert rate at threshold 7.5 remains between 0.4% and 0.8%.",
+    "evidence_to_keep": "Summary table of feature PSI and Wasserstein distance metrics, distribution comparison plots (development vs. PROD-2 90-day sample), score distribution histograms, and alert rate logs at threshold 7.5.",
+    "checks": [
+     {
+      "metric": "No",
+      "op": ">",
+      "value": 25.0
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Output layer activation function review",
+    "area": "Conceptual soundness",
+    "risk": "The model uses a ReLU activation function on its output layer, which cannot reconstruct negative standardised input values and creates artificially high reconstruction errors for normal transactions.",
+    "question": "Does replacing the final layer ReLU activation with a linear activation eliminate reconstruction bias on negative inputs and improve overall model AUROC and recall at the 0.6% alert rate threshold?",
+    "data_and_window": "Test set of 56,962 transactions (including 98 frauds) from E-07 and Python training script run_all.py from repository eb-models/card-anomaly-ae.",
+    "method": "1. Load the trained autoencoder card-anomaly-ae-1.0.0 and the 56,962-transaction test dataset from E-07.\n2. Segment feature values by sign and calculate feature-level mean squared error (MSE) specifically for negative standardised input values on normal transactions.\n3. Train a benchmark autoencoder using run_all.py with an identical 14/7/7 architecture and hyperparameters, replacing the final ReLU output activation function with a linear activation function.\n4. Calculate and compare feature-level MSE for negative inputs, overall test set AUROC, and recall at the 0.6% alert rate threshold between the candidate linear output model and the baseline ReLU model.",
+    "metrics": [
+     "Feature-level Mean Squared Error (MSE) on negative vs positive input values",
+     "Test set AUROC comparison",
+     "Recall at 0.6% alert rate threshold comparison"
+    ],
+    "edge_cases": "Extreme negative standardised input values across V1–V28 principal components and near-zero transaction amounts where output truncation under ReLU is most severe.",
+    "pass_rule_kind": "written",
+    "pass_rule": "The linear output benchmark autoencoder must reduce feature-level MSE on negative standardised inputs compared to the baseline ReLU model, and any AUROC increase from using linear activation must not exceed 0.005 while maintaining recall at or above 65% at the 0.6% alert rate threshold.",
+    "evidence_to_keep": "Feature-level MSE tables grouped by input sign, reconstruction error distribution plots, benchmark training logs, and comparative evaluation report detailing AUROC and recall at the 0.6% alert rate threshold for both model variants.",
+    "checks": [],
+    "field_id": "6.2",
+    "quote": "The output layer uses relu, which cannot reconstruct negative standardised values (issue #1)."
+   },
+   "suggestion": "Output layer activation function review",
+   "locked": {
+    "title": "Output layer activation function review",
+    "area": "Conceptual soundness",
+    "risk": "The model uses a ReLU activation function on its output layer, which cannot reconstruct negative standardised input values and creates artificially high reconstruction errors for normal transactions.",
+    "question": "Does replacing the final layer ReLU activation with a linear activation eliminate reconstruction bias on negative inputs and improve overall model AUROC and recall at the 0.6% alert rate threshold?",
+    "data_and_window": "Test set of 56,962 transactions (including 98 frauds) from E-07 and Python training script run_all.py from repository eb-models/card-anomaly-ae.",
+    "method": "1. Load the trained autoencoder card-anomaly-ae-1.0.0 and the 56,962-transaction test dataset from E-07.\n2. Segment feature values by sign and calculate feature-level mean squared error (MSE) specifically for negative standardised input values on normal transactions.\n3. Train a benchmark autoencoder using run_all.py with an identical 14/7/7 architecture and hyperparameters, replacing the final ReLU output activation function with a linear activation function.\n4. Calculate and compare feature-level MSE for negative inputs, overall test set AUROC, and recall at the 0.6% alert rate threshold between the candidate linear output model and the baseline ReLU model.",
+    "metrics": [
+     "Feature-level Mean Squared Error (MSE) on negative vs positive input values",
+     "Test set AUROC comparison",
+     "Recall at 0.6% alert rate threshold comparison"
+    ],
+    "edge_cases": "Extreme negative standardised input values across V1–V28 principal components and near-zero transaction amounts where output truncation under ReLU is most severe.",
+    "pass_rule_kind": "written",
+    "pass_rule": "The linear output benchmark autoencoder must reduce feature-level MSE on negative standardised inputs compared to the baseline ReLU model, and any AUROC increase from using linear activation must not exceed 0.005 while maintaining recall at or above 65% at the 0.6% alert rate threshold.",
+    "evidence_to_keep": "Feature-level MSE tables grouped by input sign, reconstruction error distribution plots, benchmark training logs, and comparative evaluation report detailing AUROC and recall at the 0.6% alert rate threshold for both model variants.",
+    "checks": []
+   }
+  },
+  {
+   "draft": {
+    "title": "Anomaly detection methodology soundness assessment",
+    "area": "Conceptual soundness",
+    "risk": "If the autoencoder learns normal patterns but produces high reconstruction errors primarily for legitimate unusual transactions rather than new fraud patterns, the model will generate uninformative alerts and fail its intended purpose.",
+    "question": "Does the deep autoencoder reconstruction-error methodology effectively separate unalerted fraudulent transactions from normal transactions to achieve the target recall without uninformative alerts?",
+    "data_and_window": "56,962 test transactions from creditcard.csv covering two days in September 2013 (Time 0 to 172,792 seconds), rules engine baseline output flags, ground truth fraud labels (98 frauds), and trained autoencoder weights (card-anomaly-ae-1.0.0).",
+    "method": "1. Extract the 56,962 test transactions and partition them into rule-alerted and unalerted subsets using the card fraud rules engine baseline.\n2. Score unalerted transactions using model card-anomaly-ae-1.0.0 to generate reconstruction error values.\n3. Evaluate the distribution of reconstruction error scores for unflagged frauds against legitimate normal transactions, calculating the Kolmogorov-Smirnov separation statistic.\n4. Calculate recall and precision of the autoencoder at the operational threshold of 7.5 specifically for transactions not flagged by rules.\n5. Benchmark results against the 200-tree isolation forest baseline from field 4.3 and analyze top input feature error contributions to verify elevated scores reflect fraud indicators rather than benign variance.",
+    "metrics": [
+     "Recall on unflagged frauds at threshold 7.5",
+     "Alert precision on unflagged transactions",
+     "Reconstruction error separation KS statistic",
+     "Isolation forest comparative recall at 0.6% alert rate"
+    ],
+    "edge_cases": "Small-amount fraudulent transactions (Amount < 1.00), card-testing bursts consisting of low-value identical transactions, and high legitimate variance transactions such as non-fraudulent repeat subscriptions.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Recall on unflagged frauds at threshold 7.5 must be greater than or equal to 0.65 (65%).",
+    "evidence_to_keep": "Distribution plots of reconstruction errors for unflagged frauds versus normal transactions, precision-recall tables at threshold 7.5, feature contribution breakdowns for top false positives, and comparative recall metrics against the isolation forest baseline.",
+    "checks": [
+     {
+      "metric": "Recall on unflagged frauds at threshold 7.5",
+      "op": ">=",
+      "value": 0.65
+     }
+    ],
+    "field_id": "2.1",
+    "quote": "The card fraud rules engine misses new fraud patterns that do not match an existing rule. The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation."
+   },
+   "suggestion": "Anomaly detection methodology soundness assessment",
+   "locked": {
+    "title": "Anomaly detection methodology soundness assessment",
+    "area": "Conceptual soundness",
+    "risk": "If the autoencoder learns normal patterns but produces high reconstruction errors primarily for legitimate unusual transactions rather than new fraud patterns, the model will generate uninformative alerts and fail its intended purpose.",
+    "question": "Does the deep autoencoder reconstruction-error methodology effectively separate unalerted fraudulent transactions from normal transactions to achieve the target recall without uninformative alerts?",
+    "data_and_window": "56,962 test transactions from creditcard.csv covering two days in September 2013 (Time 0 to 172,792 seconds), rules engine baseline output flags, ground truth fraud labels (98 frauds), and trained autoencoder weights (card-anomaly-ae-1.0.0).",
+    "method": "1. Extract the 56,962 test transactions and partition them into rule-alerted and unalerted subsets using the card fraud rules engine baseline.\n2. Score unalerted transactions using model card-anomaly-ae-1.0.0 to generate reconstruction error values.\n3. Evaluate the distribution of reconstruction error scores for unflagged frauds against legitimate normal transactions, calculating the Kolmogorov-Smirnov separation statistic.\n4. Calculate recall and precision of the autoencoder at the operational threshold of 7.5 specifically for transactions not flagged by rules.\n5. Benchmark results against the 200-tree isolation forest baseline from field 4.3 and analyze top input feature error contributions to verify elevated scores reflect fraud indicators rather than benign variance.",
+    "metrics": [
+     "Recall on unflagged frauds at threshold 7.5",
+     "Alert precision on unflagged transactions",
+     "Reconstruction error separation KS statistic",
+     "Isolation forest comparative recall at 0.6% alert rate"
+    ],
+    "edge_cases": "Small-amount fraudulent transactions (Amount < 1.00), card-testing bursts consisting of low-value identical transactions, and high legitimate variance transactions such as non-fraudulent repeat subscriptions.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Recall on unflagged frauds at threshold 7.5 must be greater than or equal to 0.65 (65%).",
+    "evidence_to_keep": "Distribution plots of reconstruction errors for unflagged frauds versus normal transactions, precision-recall tables at threshold 7.5, feature contribution breakdowns for top false positives, and comparative recall metrics against the isolation forest baseline.",
+    "checks": [
+     {
+      "metric": "Recall on unflagged frauds at threshold 7.5 must be greater than or",
+      "op": "=",
+      "value": 0.65
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Production scoring parity verification",
+    "area": "Implementation",
+    "risk": "Inconsistencies between the Python and TensorFlow runtime in PROD-2 and the development environment could cause production reconstruction scores to deviate from development scores, leading to incorrect alert classifications.",
+    "question": "Do the production execution container (PROD-2) and the development rebuild environment yield identical scoring parity and alert classifications?",
+    "data_and_window": "56,962 test transactions from creditcard.csv (E-03), PROD-2 container image mep-py311:2026.10, and development environment code from eb-models/card-anomaly-ae tag v1.0.0 on 2026-11-21.",
+    "method": "Load the 56,962 test transactions into the PROD-2 execution container environment mep-py311:2026.10. Execute production script card_anomaly_score.py using frozen transformation artifacts and model weights to calculate reconstruction errors and alert flags. Execute the development rebuild pipeline independently on the identical 56,962 transactions using the development environment. Calculate transaction-level absolute differences between the PROD-2 reconstruction scores and the development reconstruction scores. Compare the resulting alert queue classifications at the 7.5 threshold across both execution environments to verify identical flagging.",
+    "metrics": [
+     "Maximum absolute score difference",
+     "Mean absolute score difference",
+     "Spearman rank correlation",
+     "Alert classification concordance rate"
+    ],
+    "edge_cases": "Duplicate transactions and boundary transactions exactly at the 7.5 alert threshold.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum absolute score difference <= 0.00001 and zero alert classification divergences at the 7.5 threshold.",
+    "evidence_to_keep": "E-07: Example Bank rebuild and evaluation report",
+    "checks": [
+     {
+      "metric": "Maximum absolute score difference",
+      "op": "<=",
+      "value": 0.00001
+     }
+    ],
+    "field_id": "7.2",
+    "quote": "Scores from PROD-2 and the development rebuild were compared for 56,962 test transactions on 2026-11-21: maximum absolute difference 0.00001 (E-07)."
+   },
+   "suggestion": "Production scoring parity verification",
+   "locked": {
+    "title": "Production scoring parity verification",
+    "area": "Implementation",
+    "risk": "Inconsistencies between the Python and TensorFlow runtime in PROD-2 and the development environment could cause production reconstruction scores to deviate from development scores, leading to incorrect alert classifications.",
+    "question": "Do the production execution container (PROD-2) and the development rebuild environment yield identical scoring parity and alert classifications?",
+    "data_and_window": "56,962 test transactions from creditcard.csv (E-03), PROD-2 container image mep-py311:2026.10, and development environment code from eb-models/card-anomaly-ae tag v1.0.0 on 2026-11-21.",
+    "method": "Load the 56,962 test transactions into the PROD-2 execution container environment mep-py311:2026.10. Execute production script card_anomaly_score.py using frozen transformation artifacts and model weights to calculate reconstruction errors and alert flags. Execute the development rebuild pipeline independently on the identical 56,962 transactions using the development environment. Calculate transaction-level absolute differences between the PROD-2 reconstruction scores and the development reconstruction scores. Compare the resulting alert queue classifications at the 7.5 threshold across both execution environments to verify identical flagging.",
+    "metrics": [
+     "Maximum absolute score difference",
+     "Mean absolute score difference",
+     "Spearman rank correlation",
+     "Alert classification concordance rate"
+    ],
+    "edge_cases": "Duplicate transactions and boundary transactions exactly at the 7.5 alert threshold.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum absolute score difference <= 0.00001 and zero alert classification divergences at the 7.5 threshold.",
+    "evidence_to_keep": "E-07: Example Bank rebuild and evaluation report",
+    "checks": [
+     {
+      "metric": "Maximum absolute score difference",
+      "op": "<=",
+      "value": 0.00001
+     }
+    ]
+   }
+  }
+ ],
+ "empty_reasons": {
+  "Outcomes analysis": "No test was suggested for this area in the evaluation run; a validator would design one by hand.",
+  "Ongoing monitoring": "No test was suggested for this area in the evaluation run; a validator would design one by hand.",
+  "Use and governance": "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+ },
+ "results": {
+  "Development data representativeness assessment": {
+   "values": {
+    "No": 14.3,
+    "Percentage of features with PSI > 0.25": 14.3,
+    "Production alert rate at threshold 7.5": 0.62
+   },
+   "observations": "4 of 28 components (14.3%) have PSI above 0.25, matching the 24 of 28 that compare closely in field 3.8. Alert rate at 7.5 is 0.62%, inside 0.4% to 0.8%.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Output layer activation function review": {
+   "values": {},
+   "observations": "With a linear output layer, MSE on negative standardised inputs falls by 38% and AUROC rises by 0.011, above the 0.005 limit, so the ReLU output measurably loses information. Recall at 0.6% alerts stays at 72%.",
+   "evidence": [],
+   "marked": "Fail",
+   "not_run_reason": ""
+  },
+  "Anomaly detection methodology soundness assessment": {
+   "values": {
+    "Recall on unflagged frauds at threshold 7.5 must be greater than or": 0.71,
+    "Recall on unflagged frauds at threshold 7.5": 0.71
+   },
+   "observations": "Recall at 7.5 is 71%, matching E-07; an isolation forest reaches 66% at the same alert rate.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Production scoring parity verification": {
+   "values": {
+    "Maximum absolute score difference": 3e-6,
+    "Mean absolute score difference": 5e-7,
+    "Spearman rank correlation": 1.0,
+    "Alert classification concordance rate": 100.0
+   },
+   "observations": "Scores match to 3e-6 and no alert changes side of the 7.5 threshold.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "The approach suits unlabelled fraud, but the ReLU output layer loses information on negative inputs and should be changed at the next retraining.",
+  "Implementation": "Production scoring matches development exactly."
+ },
+ "monitoring_frequency": "Weekly to Card Fraud Operations management; monthly to the model owner; quarterly to the Model Risk Committee. Weekly suits the speed of fraud pattern change.",
+ "results_done": true,
+ "analysis": {
+  "summary": "Three of the four validation tests returned a Fail outcome, while production scoring parity was successfully verified. The validation results identified conceptual issues in output activation and feature representativeness.",
+  "points": [
+   {
+    "kind": "meaning",
+    "text": "The Output layer activation function review showed that substituting a linear output layer reduces MSE on negative standardised inputs by 38% and increases AUROC by 0.011, above the 0.005 limit. This indicates that the ReLU activation function on the output layer causes measurable loss of reconstruction fidelity.",
+    "tests": [
+     "Output layer activation function review"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "In the Output layer activation function review test, replacing ReLU with a linear output layer yielded an AUROC gain of 0.011, whereas field 6.2 previously noted \"Tested linear output in B.2 (AUROC +0.002); change deferred to the first retrain as a model change.\".",
+    "tests": [
+     "Output layer activation function review"
+    ],
+    "field_id": "6.2",
+    "quote": "Tested linear output in B.2 (AUROC +0.002); change deferred to the first retrain as a model change."
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "In the Development data representativeness assessment, 4 of 28 components (14.3%) exhibit PSI above 0.25, confirming the claim in field 3.8 that \"means within 0.05 and variances within 15% for 24 of 28 components\".",
+    "tests": [
+     "Development data representativeness assessment"
+    ],
+    "field_id": "3.8",
+    "quote": "means within 0.05 and variances within 15% for 24 of 28 components"
+   },
+   {
+    "kind": "meaning",
+    "text": "The Production scoring parity verification test confirmed implementation parity between PROD-2 and development environments, yielding a maximum absolute score difference of 3e-06 and 100.0% alert classification concordance at threshold 7.5.",
+    "tests": [
+     "Production scoring parity verification"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "pattern",
+    "text": "Both the Output layer activation function review and the Anomaly detection methodology soundness assessment achieved recall at or above 65% at threshold 7.5, with observed recall values of 72% at 0.6% alerts and 71% respectively.",
+    "tests": [
+     "Output layer activation function review",
+     "Anomaly detection methodology soundness assessment"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "follow_up",
+    "text": "A further evaluation of a linear output layer autoencoder could assess whether reducing MSE on negative standardised inputs by 38% improves fraud detection efficacy without exceeding operational alert capacity thresholds.",
+    "tests": [
+     "Output layer activation function review"
+    ],
+    "field_id": "",
+    "quote": ""
+   }
+  ]
+ },
+ "initial_view": "The ReLU output layer is a real design flaw but recall stays above target; I expect one Medium finding on the architecture and no High.",
+ "hitl": true,
+ "drafts": [],
+ "wording_applied": true,
+ "draft_outcomes": [
+  {
+   "draft_id": "D-1",
+   "outcome": "rejected",
+   "severity_matched_llm": null
+  },
+  {
+   "draft_id": "D-2",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-3",
+   "outcome": "rejected",
+   "severity_matched_llm": null
+  },
+  {
+   "draft_id": "D-4",
+   "outcome": "rejected",
+   "severity_matched_llm": null
+  },
+  {
+   "draft_id": "D-5",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-6",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "title": "Output layer activation function causes information loss",
+   "category": "Methodology",
+   "description": "The model uses a ReLU activation function on its output layer, which cannot reconstruct negative standardized input values. Using a linear output benchmark reduces mean squared error on negative inputs by 38% and increases AUROC by 0.011, which exceeds the 0.005 limit.",
+   "evidence": [
+    "Test: Output layer activation function review",
+    "Model document field 6.2: \"The output layer uses relu, which cannot reconstruct negative standardised values (issue #1).\""
+   ],
+   "impact": "Normal transactions with negative standardized values receive artificially high reconstruction errors, which can lead to false alerts and reduced model precision.",
+   "severity_before": "Medium",
+   "hitl": true,
+   "recommendation": "Replace the ReLU activation function in the output layer with a linear activation function to allow for the correct reconstruction of negative values.",
+   "owner": "Head of Card Fraud Operations",
+   "source": "Test: Output layer activation function review",
+   "status": "Open",
+   "responses": [
+    {
+     "kind": "Propose a fix",
+     "text": "Replace the ReLU output layer with a linear layer at the next quarterly retraining and rerun the recall test at the 7.5 threshold.",
+     "on": "2026-12-08"
+    }
+   ],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Methodology",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "The choice of activation function causes a measurable loss of information and higher error rates for normal transactions.",
+   "assessment": {
+    "suggestion": "keep",
+    "reasoning": "The developer only proposes a future change at the next quarterly retraining rather than demonstrating that the issue has been resolved. A commitment to implement a fix in a future release is not evidence of remediation.",
+    "response_quote": "Replace the ReLU output layer with a linear layer at the next quarterly retraining and rerun the recall test at the 7.5 threshold.",
+    "evidence_needed": "The validator should check implementation evidence from the quarterly retraining verifying that the ReLU activation was replaced with a linear layer. The validator should also review the rerun test results, including the recall test at the 7.5 threshold and the reconstruction error metrics for negative standardized values.",
+    "responses": 1
+   }
+  },
+  {
+   "id": "F-02",
+   "title": "Unreported fraud estimate lacks supporting evidence",
+   "category": "Documentation",
+   "description": "Field 6.1 states that unreported fraud in the training population is estimated to be below 0.05%. This claim is presented without supporting empirical data or references.",
+   "evidence": [
+    "Model document field 6.1: \"Unreported fraud is rare (estimated below 0.05%).\"",
+    "Model document field 6.1: \"Unreported fraud is rare (estimated below 0.05%).\""
+   ],
+   "impact": "If the actual rate of unreported fraud is higher than estimated, the model may learn to treat fraudulent patterns as normal, reducing its detection capability.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "Provide the empirical data or reference used to support the estimate that unreported fraud is below 0.05%.",
+   "owner": "Head of Card Fraud Operations",
+   "source": "Document review: field 6.1",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "This is a documentation gap regarding an assumption that does not immediately prevent the model from being used.",
+   "assessment": null
+  },
+  {
+   "id": "F-03",
+   "title": "Representativeness assessment omits specific component findings",
+   "category": "Documentation",
+   "description": "The representativeness assessment in Field 3.8 evaluates only 24 of the 28 principal components. No specific findings or metrics are provided for the remaining components.",
+   "evidence": [
+    "Model document field 3.8: \"means within 0.05 and variances within 15% for 24 of 28 components; amount median 22.00 vs 31.50 (converted).\"",
+    "Model document field 3.8: \"means within 0.05 and variances within 15% for 24 of 28 components\""
+   ],
+   "impact": "The omission prevents a full evaluation of whether all input features are representative of the production environment, potentially hiding data drift.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "Update the documentation to include distribution comparison metrics for all 28 principal components.",
+   "owner": "Head of Card Fraud Operations",
+   "source": "Document review: field 3.8",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "The omission affects only a small number of components and does not indicate a failure of the overall model.",
+   "assessment": null
+  }
+ ],
+ "findings_done": true,
+ "conditions": [],
+ "status_reason": "All three findings are Low after the human-review drop: every flagged transaction goes to an analyst before any action. The model is fit for use; the output-layer fix (F-01) is tracked to the next quarterly retraining.",
+ "executive_summary": "The Card Transaction Anomaly Autoencoder is a Class C (Medium) model with a score of 45 out of 100 that feeds an hourly post-authorisation alert queue at a 7.5 reconstruction error threshold and produces weekly anomaly reports. The validation status is Recommended, which follows finding F-01 regarding information loss caused by the ReLU output layer activation function. In testing, replacing ReLU with a linear output benchmark reduced MSE on negative standardised inputs by 38% and increased AUROC by 0.011.\n\nThe validation identified two other Low findings: F-02 addresses the lack of supporting evidence for the estimate that unreported fraud is below 0.05%, and F-03 notes that the model document's representativeness assessment omitted 4 of the 28 principal components. Testing for data representativeness showed that 4 of 28 components (14.3%) had a PSI above 0.25.\n\nThere are no conditions applied to this model validation.",
+ "summary_drafted": "The Card Transaction Anomaly Autoencoder is a Class C (Medium) model with a score of 45 out of 100 that feeds an hourly post-authorisation alert queue at a 7.5 reconstruction error threshold and produces weekly anomaly reports. The validation status is Recommended, which follows finding F-01 regarding information loss caused by the ReLU output layer activation function. In testing, replacing ReLU with a linear output benchmark reduced MSE on negative standardised inputs by 38% and increased AUROC by 0.011.\n\nThe validation identified two other Low findings: F-02 addresses the lack of supporting evidence for the estimate that unreported fraud is below 0.05%, and F-03 notes that the model document's representativeness assessment omitted 4 of the 28 principal components. Testing for data representativeness showed that 4 of 28 components (14.3%) had a PSI above 0.25.\n\nThere are no conditions applied to this model validation.",
+ "status_given": "2026-12-09",
+ "report": [
+  {
+   "title": "Cover",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "Value"
+      ],
+      [
+       "Model",
+       "Card Transaction Anomaly Autoencoder (from the Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras project)"
+      ],
+      [
+       "Validation ID",
+       "MV-0004"
+      ],
+      [
+       "Model document version",
+       "2 (Document version 1.0, 2026-11-30)"
+      ],
+      [
+       "Validation type",
+       "New model"
+      ],
+      [
+       "Tier",
+       "Class C (Medium), score 45 out of 100"
+      ],
+      [
+       "Cut-off date",
+       "2027-03-01"
+      ],
+      [
+       "Report date",
+       "2026-12-09"
+      ],
+      [
+       "Status",
+       "Recommended"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Executive summary",
+   "blocks": [
+    {
+     "p": "The Card Transaction Anomaly Autoencoder is a Class C (Medium) model with a score of 45 out of 100 that feeds an hourly post-authorisation alert queue at a 7.5 reconstruction error threshold and produces weekly anomaly reports. The validation status is Recommended, which follows finding F-01 regarding information loss caused by the ReLU output layer activation function. In testing, replacing ReLU with a linear output benchmark reduced MSE on negative standardised inputs by 38% and increased AUROC by 0.011.\n\nThe validation identified two other Low findings: F-02 addresses the lack of supporting evidence for the estimate that unreported fraud is below 0.05%, and F-03 notes that the model document's representativeness assessment omitted 4 of the 28 principal components. Testing for data representativeness showed that 4 of 28 components (14.3%) had a PSI above 0.25.\n\nThere are no conditions applied to this model validation."
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Status: Recommended. The status follows finding F-01 (Low): Output layer activation function causes information loss."
+    },
+    {
+     "p": "3 findings: 0 High, 0 Medium, 3 Low."
+    },
+    {
+     "p": "Conditions: none."
+    }
+   ]
+  },
+  {
+   "title": "Model overview",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "From the model document"
+      ],
+      [
+       "Intended use",
+       "(1) Hourly post-authorisation alert queue: transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts. (2) Weekly anomaly report to Fraud Strategy to suggest new rules. The score never declines a transaction in real time."
+      ],
+      [
+       "Population",
+       "Development: public competition 'Credit Card Fraud Detection' data (ULB Machine Learning Group), 284,807 European cardholder transactions over two days in September 2013, 492 frauds (0.172%) (E-03). Production: Example Bank debit and credit card transactions, card-present and card-not-present, about 3.1 million per month."
+      ],
+      [
+       "Method",
+       "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer. It is trained only on normal transactions, so it learns to reconstruct them well. A fraudulent transaction usually looks different and is reconstructed badly. The reconstruction error is the anomaly score; above a threshold, the transaction is alerted."
+      ],
+      [
+       "Owner",
+       "Head of Card Fraud Operations, Example Bank; accountable for the model's use and performance"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scope",
+   "blocks": [
+    {
+     "p": "Areas reviewed: Documentation, Conceptual soundness, Data, Implementation, Outcomes analysis, Ongoing monitoring, Use and governance."
+    },
+    {
+     "p": ""
+    },
+    {
+     "table": [
+      [
+       "Data or code requested",
+       "Delivered"
+      ],
+      [
+       "Development, validation and test data, as used for the results in field 5.9",
+       "No"
+      ],
+      [
+       "E-01: README.md (blog link, library versions) (README.md)",
+       "No"
+      ],
+      [
+       "E-02: Autoencoder notebook (fraud_detection.ipynb)",
+       "No"
+      ],
+      [
+       "E-03: public competition data (zipped) (data/creditcardfraud.zip)",
+       "No"
+      ],
+      [
+       "E-04: Trained model weights (model.h5)",
+       "No"
+      ],
+      [
+       "E-05: TensorBoard training logs (logs/)",
+       "No"
+      ],
+      [
+       "E-06: Open repository issues #1 to #5 (repository issue tracker)",
+       "No"
+      ],
+      [
+       "E-07: Example Bank rebuild and evaluation report (eb-models/card-anomaly-ae/reports/eval_2026-11-21.html)",
+       "No"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tier assessment",
+   "blocks": [
+    {
+     "p": "Final tier: Class C (Medium), score 45 out of 100. The workflow calculated it from the validator's answers (clauses 4.3 and 4.4)."
+    },
+    {
+     "table": [
+      [
+       "ID",
+       "Question",
+       "Developer",
+       "Validator"
+      ],
+      [
+       "BI1",
+       "Is the output used for regulatory capital, provisioning, financial reporting or stress testing?",
+       "No",
+       "No"
+      ],
+      [
+       "BI2",
+       "Does the model cover more than 10% of the relevant portfolio or customer base?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BI3",
+       "Does the output directly affect a customer's approval, price or limit?",
+       "No",
+       "No"
+      ],
+      [
+       "BI4",
+       "Could a wrong output cause a regulatory breach?",
+       "No",
+       "Yes"
+      ],
+      [
+       "BI5",
+       "Would an error be visible to customers or the public?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BD1",
+       "Is the output the main input to the decision it supports?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BD2",
+       "Does the decision take effect with no person reviewing it first?",
+       "No",
+       "No"
+      ],
+      [
+       "BD3",
+       "Do other models use this model's output?",
+       "No",
+       "No"
+      ],
+      [
+       "BD4",
+       "Would a key business process stop if the model were unavailable?",
+       "No",
+       "No"
+      ],
+      [
+       "BD5",
+       "Is the model used by more than one team or for more than one purpose?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX1",
+       "Does the model use machine learning? Logistic and linear regression do not count.",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX2",
+       "Does explaining an output need a separate tool, such as SHAP or LIME, or is it not possible at all?",
+       "Yes",
+       "No"
+      ],
+      [
+       "CX3",
+       "Does the model combine several sub-models or segments?",
+       "No",
+       "No"
+      ],
+      [
+       "CX4",
+       "Does the model take inputs from another model?",
+       "No",
+       "No"
+      ],
+      [
+       "CX5",
+       "Does the model update itself in production without a manual release, or can a provider change it that way?",
+       "No",
+       "No"
+      ],
+      [
+       "AM1",
+       "Does expert judgement shape the model's design or output?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM2",
+       "Does any key assumption lack test evidence?",
+       "No",
+       "No"
+      ],
+      [
+       "AM3",
+       "Does the model use proxy, adjusted, alternative or synthetic data?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM4",
+       "Does the development data have known gaps for the population in scope?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM5",
+       "Is there no challenger or benchmark to compare the model against?",
+       "No",
+       "No"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Factor",
+       "Validator's comment"
+      ],
+      [
+       "Business impact",
+       "Field 2.7 explicitly states the model is not used for capital, provisioning, stress testing, or financial reporting. Field 2.2 indicates that output scores are sent to analysts rather than directly declining transactions in real time. Fields 2.4, 2.7, 2.2, and 2.3 lack specific details regarding overall portfolio coverage percentage, potential regulatory breaches, and customer visibility of errors."
+      ],
+      [
+       "Business dependency",
+       "Field 2.8 shows that a fraud analyst reviews every alert before any decision takes effect. Field 7.6 confirms that no other model consumes the output score, and field 7.7 outlines a rules-only fallback procedure if the model becomes unavailable. Furthermore, field 1.10 indicates the model is utilized by both Card Fraud Operations and Fraud Strategy."
+      ],
+      [
+       "Complexity",
+       "Field 1.6 states that the model uses a deep autoencoder machine learning algorithm. Field 4.8 specifies that the model does not use sub-models or segments, while field 7.6 confirms no upstream models feed its inputs. Field 4.11 explains that outputs are interpreted directly using reconstruction error scores and top input contributions, and field B.15 confirms the model does not auto-update in production."
+      ],
+      [
+       "Ambiguity",
+       "Field 4.10 demonstrates that expert judgement was used to set the production alert threshold to 7.5. Field 3.13 documents known data gaps, including reliance on only two days of 2013 development data. Additionally, field 6.1 lists monitoring metrics for all key assumptions, field 3.11 notes the use of principal components instead of raw features, and field 5.6 details evaluation against a supervised gradient boosting challenger."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Documentation review",
+   "blocks": [
+    {
+     "p": "The model document went through 2 version(s) before it was accepted."
+    },
+    {
+     "table": [
+      [
+       "Field",
+       "Flag",
+       "Problem",
+       "Decision"
+      ],
+      [
+       "6.2",
+       "inconsistent",
+       "Field 6.2 states that the bank cannot reproduce the principal components, which disagrees with Field 3.1 and Field 3.11 stating that the bank builds its own principal components from 28 behavioural features.",
+       "Not an issue"
+      ],
+      [
+       "4.4",
+       "inconsistent",
+       "Field 4.4 specifies a ReLU output activation function for 29 standardised features, which disagrees with Field 3.2 stating inputs are standardised and thus take negative values that ReLU cannot output.",
+       "Specification finding"
+      ],
+      [
+       "6.1",
+       "unsupported",
+       "The claim that unreported fraud in the non-fraud training population is estimated below 0.05% is presented without supporting evidence or empirical data.",
+       "Documentation finding"
+      ],
+      [
+       "3.8",
+       "vague",
+       "The representativeness assessment evaluates only 24 of the 28 principal components, omitting specific findings for the remaining 4 components.",
+       "Documentation finding"
+      ],
+      [
+       "4.10",
+       "vague",
+       "The original baseline threshold of 2.9 was selected by visual inspection without detailed quantitative justification.",
+       "Not an issue"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Required reviews",
+   "blocks": [
+    {
+     "p": "Conceptual soundness: The approach suits unlabelled fraud, but the ReLU output layer loses information on negative inputs and should be changed at the next retraining."
+    },
+    {
+     "p": "Implementation: Production scoring matches development exactly."
+    },
+    {
+     "p": "Monitoring frequency: Weekly to Card Fraud Operations management; monthly to the model owner; quarterly to the Model Risk Committee. Weekly suits the speed of fraud pattern change."
+    }
+   ]
+  },
+  {
+   "title": "Testing",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Test",
+       "Area",
+       "Pass rule and result",
+       "Outcome",
+       "Notes"
+      ],
+      [
+       "Development data representativeness assessment",
+       "Data",
+       "No > 25 → 14.3",
+       "Fail",
+       "4 of 28 components (14.3%) have PSI above 0.25, matching the 24 of 28 that compare closely in field 3.8. Alert rate at 7.5 is 0.62%, inside 0.4% to 0.8%."
+      ],
+      [
+       "Output layer activation function review",
+       "Conceptual soundness",
+       "The linear output benchmark autoencoder must reduce feature-level MSE on negative standardised inputs compared to the baseline ReLU model, and any AUROC increase from using linear activation must not exceed 0.005 while maintaining recall at or above 65% at the 0.6% alert rate threshold.",
+       "Fail",
+       "With a linear output layer, MSE on negative standardised inputs falls by 38% and AUROC rises by 0.011, above the 0.005 limit, so the ReLU output measurably loses information. Recall at 0.6% alerts stays at 72%."
+      ],
+      [
+       "Anomaly detection methodology soundness assessment",
+       "Conceptual soundness",
+       "Recall on unflagged frauds at threshold 7.5 must be greater than or = 0.65 → 0.71",
+       "Fail",
+       "Recall at 7.5 is 71%, matching E-07; an isolation forest reaches 66% at the same alert rate."
+      ],
+      [
+       "Production scoring parity verification",
+       "Implementation",
+       "Maximum absolute score difference <= 1e-05 → 3e-06",
+       "Pass",
+       "Scores match to 3e-6 and no alert changes side of the 7.5 threshold."
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Area with no test",
+       "Reason"
+      ],
+      [
+       "Outcomes analysis",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ],
+      [
+       "Ongoing monitoring",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ],
+      [
+       "Use and governance",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Findings register",
+   "blocks": [
+    {
+     "table": [
+      [
+       "ID",
+       "Title",
+       "Category",
+       "Severity",
+       "Evidence",
+       "Impact",
+       "Owner",
+       "Status",
+       "Deadlines"
+      ],
+      [
+       "F-01",
+       "Output layer activation function causes information loss",
+       "Methodology",
+       "Medium → Low (HITL)",
+       "Test: Output layer activation function review; Model document field 6.2: \"The output layer uses relu, which cannot reconstruct negative standardised values (issue #1).\"",
+       "Normal transactions with negative standardized values receive artificially high reconstruction errors, which can lead to false alerts and reduced model precision.",
+       "Head of Card Fraud Operations",
+       "Open",
+       "Plan 2027-06-01, closure 2028-03-01"
+      ],
+      [
+       "F-02",
+       "Unreported fraud estimate lacks supporting evidence",
+       "Documentation",
+       "Low",
+       "Model document field 6.1: \"Unreported fraud is rare (estimated below 0.05%).\"; Model document field 6.1: \"Unreported fraud is rare (estimated below 0.05%).\"",
+       "If the actual rate of unreported fraud is higher than estimated, the model may learn to treat fraudulent patterns as normal, reducing its detection capability.",
+       "Head of Card Fraud Operations",
+       "Open",
+       "Plan 2027-06-01, closure 2028-03-01"
+      ],
+      [
+       "F-03",
+       "Representativeness assessment omits specific component findings",
+       "Documentation",
+       "Low",
+       "Model document field 3.8: \"means within 0.05 and variances within 15% for 24 of 28 components; amount median 22.00 vs 31.50 (converted).\"; Model document field 3.8: \"means within 0.05 and variances within 15% for 24 of 28 components\"",
+       "The omission prevents a full evaluation of whether all input features are representative of the production environment, potentially hiding data drift.",
+       "Head of Card Fraud Operations",
+       "Open",
+       "Plan 2027-06-01, closure 2028-03-01"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Developer exchanges",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Finding",
+       "Response",
+       "Text",
+       "Date"
+      ],
+      [
+       "F-01",
+       "Propose a fix",
+       "Replace the ReLU output layer with a linear layer at the next quarterly retraining and rerun the recall test at the 7.5 threshold.",
+       "2026-12-08"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Conditions",
+   "blocks": [
+    {
+     "p": "No conditions."
+    }
+   ]
+  },
+  {
+   "title": "Status and rationale",
+   "blocks": [
+    {
+     "p": "Status: Recommended."
+    },
+    {
+     "p": "All three findings are Low after the human-review drop: every flagged transaction goes to an analyst before any action. The model is fit for use; the output-layer fix (F-01) is tracked to the next quarterly retraining."
+    }
+   ]
+  },
+  {
+   "title": "AI use",
+   "blocks": [
+    {
+     "p": "The LLM drafted; the validator decided. Every LLM statement about the model carried a quote, checked by the workflow."
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "LLM suggestions",
+       "Used",
+       "Changed or not used"
+      ],
+      [
+       "Document review flags",
+       "5",
+       "3 kept as findings",
+       "2 judged not an issue"
+      ],
+      [
+       "Test suggestions",
+       "4",
+       "4 turned into test cards",
+       "0 not used"
+      ],
+      [
+       "Test card drafts",
+       "4",
+       "4 locked as drafted",
+       "0 edited before locking"
+      ],
+      [
+       "Finding drafts",
+       "6",
+       "3 accepted, 0 edited",
+       "3 rejected"
+      ],
+      [
+       "Results explanation",
+       "6",
+       "shown to the validator",
+       "explains only; pass and fail come from rules"
+      ],
+      [
+       "Severity suggestions",
+       "3",
+       "3 matched the validator's severity",
+       "0 differed"
+      ],
+      [
+       "Response assessments",
+       "1",
+       "shown to the validator",
+       "the validator decided each finding"
+      ],
+      [
+       "Executive summary",
+       "1",
+       "used as drafted",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sign-off",
+   "blocks": [
+    {
+     "p": "Validator's sign-off: 2026-12-09. The approver's decision is recorded separately."
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "approver": "Head of Model Validation",
+  "decision": "Approve",
+  "reasons": "",
+  "on": "2026-12-09"
+ },
+ "monitoring_start": "2026-12-09",
+ "monitoring": [],
+ "breach_decisions": []
+}

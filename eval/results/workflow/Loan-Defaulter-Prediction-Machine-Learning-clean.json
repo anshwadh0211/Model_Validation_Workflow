@@ -1,0 +1,62 @@
+{
+ "rules": [],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates default probabilities for performing personal loans to identify high-risk accounts for monthly watchlist review.",
+    "field_id": "2.1",
+    "quote": "The model estimates the probability that a performing loan will default, so the highest-risk loans are added to the watchlist for review each month."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses XGBoost gradient boosted decision trees trained on 28 features to predict default.",
+    "field_id": "4.1",
+    "quote": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting)."
+   },
+   {
+    "label": "Data",
+    "text": "Model development used an external hackathon dataset of 532,428 loans.",
+    "field_id": "2.4",
+    "quote": "online hackathon 'Bank Fears Loanliness' training file, 532,428 loans, 125,653 defaults (23.6%) (E-06)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Credit Portfolio Management and the IFRS 9 Impairment team.",
+    "field_id": "1.10",
+    "quote": "Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Major limitations include missing date attributes preventing out-of-time testing and an undisclosed target default definition in the source data.",
+    "field_id": "3.13",
+    "quote": "No dates, so no out-of-time sample (LM-02); undisclosed default definition (LM-03); leaking and identifier features in the source notebook (LM-01)."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "6.1",
+    "kind": "inconsistent",
+    "quote": "The challenge describes it as default on loans similar to the bank's.",
+    "problem": "Field 6.1 asserts that the challenge describes default on loans similar to the bank's, which disagrees with field 3.4.",
+    "question": "How did you confirm the challenge default definition matches the bank's definition when field 3.4 states the challenge default definition is not published?"
+   },
+   {
+    "field_id": "3.2",
+    "kind": "inconsistent",
+    "quote": "fills 20 numeric columns with the median and 5 columns with zero",
+    "problem": "Field 3.2 states that 5 columns are filled with zero, which disagrees with field 3.7.",
+    "question": "Did the data pipeline fill missing values for all numeric columns with training medians or fill 5 columns with zero?"
+   },
+   {
+    "field_id": "6.1",
+    "kind": "unsupported",
+    "quote": "Mapping test on 1,000 loans before go-live; input PSI monthly.",
+    "problem": "The assumption that bank repayment attributes map accurately to model variables is unsupported because testing has not yet occurred.",
+    "question": "What preliminary data analysis supports feature mapping validity prior to the completion of the 1,000-loan mapping test?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

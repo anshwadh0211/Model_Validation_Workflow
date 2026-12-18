@@ -1,0 +1,3235 @@
+{
+ "id": "MV-0001",
+ "created": "2026-12-07T13:35:54",
+ "source": "upload",
+ "model_name": "Credit Card Limit Review Scorecard (built with the skorecard package, following its scorecard tutorial)",
+ "validation_type": "New model",
+ "change_scope": "",
+ "versions": [
+  {
+   "number": 1,
+   "filename": "skorecard-flawed.docx",
+   "uploaded": "2026-12-07T13:35:54",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Credit Card Limit Review Scorecard (built with the skorecard package, following its scorecard tutorial)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-053"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "skorecard package at repository main (pyproject version from skorecard/__init__.py), model specification from docs/tutorials/3_skorecard_model.ipynb cell 11 (9 features), Example Bank build limit-scorecard-1.0.0"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-12-03"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Credit risk: scorecard (behavioural PD scorecard, weight-of-evidence logistic regression built with the skorecard package)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source skorecard package (MIT licence) and its tutorial model specification, fitted and tested in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Cards Credit Risk, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Cards Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Cards Credit Risk (limit review) and Cards Customer Management (customer contact)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-05-01"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "Example Bank reviews credit card limits monthly to reduce exposure on accounts likely to default. The scorecard estimates each account's probability of default next month, so that accounts with a high probability are reviewed for a limit decrease."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease. (2) Monthly PD band report to Cards Credit Risk."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One PD per account between 0 and 1 (predict_proba of class 1), to 4 decimal places, and a PD band 1 to 6; produced monthly for about 380,000 active accounts."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: 'default of credit card clients' dataset (UCI repository, loaded by skorecard.datasets.load_credit_card from OpenML), 30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%) (E-02, E-03). Production: Example Bank consumer credit card accounts active in the last 6 months, about 380,000 accounts."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "Accounts already in collections, accounts opened less than 6 months ago, business cards, and accounts with a hardship arrangement."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "New card approvals, limit increases, pricing, IFRS 9 provisioning and capital."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "Customer decisions: limit decreases. Not used for capital, provisioning, stress testing or financial reporting."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "A Cards credit analyst reviews every account on the list and decides whether to decrease the limit; customers are notified 30 days before a decrease and can ask for a review (7.8)."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Test AUROC of at least 0.75; default rate of at least 45% among accounts on the review list; PSI of PD below 0.10."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) 'default of credit card clients' (Yeh and Lien, 2009), UCI Machine Learning Repository, public, external; full data fetched from OpenML (dataset 42477) by load_credit_card, and a 4-feature sample shipped in skorecard/data/UCI_Credit_Card.zip (E-03). (2) For production: Example Bank cards data mart (owner: Cards Data Office, internal)."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "load_credit_card returns 23 features named x1 to x23 and target y (E-03). The tutorials split 75/25 (random_state 42), bucket 20 numeric features with DecisionTreeBucketer and 3 categorical features with OrdinalCategoricalBucketer, save buckets to buckets.yml (E-04), select features (E-05), and fit Skorecard, which applies UserInputBucketer, a WoE encoder and logistic regression (E-06)."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "y = 1 if the account defaulted on its payment in the next month (October 2005), as defined by the data source (E-03); 0 otherwise. Outcome window: 1 month."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "train_test_split, test_size 0.25, random_state 42 (E-04 cell 4): training 22,500 accounts, test 7,500 accounts with 1,627 defaults. No out-of-time sample: the data covers one 6-month window."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "None. All 30,000 accounts are kept. Sparse categories in EDUCATION (x3: values 0, 4, 5, 6, together 1.6%) are grouped into an 'Other' bucket (E-04 cells 13–15)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "0 missing values in all 23 features (E-04 bucket tables show 0 in every Missing bucket). x1 (LIMIT_BAL) value 50,000 is given its own special bucket (11.16% of training accounts) to demonstrate special values (E-04 cell 19). Undocumented codes exist in EDUCATION (0, 5, 6) and in PAY_x (−2, 0), as reported for this dataset in the literature; they are bucketed, not removed."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "E-07 compares development data with Example Bank active accounts at 2026-06-30: median limit 140,000 TWD vs 4,500 (converted share-of-income is similar, 1.9 vs 2.1 months), share with any arrears in the last 6 months 41% vs 18%. PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01)."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "Default rates were compared by age band in the development data: under 30 at 23.9%, 30–44 at 20.9%, 45+ at 24.1% (E-07)."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is public and anonymised. Production uses card account data under the cardholder agreement and the bank's legitimate interest in responsible lending; education is collected at application, DPIA-2026-158."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "N/A: no proxies or adjusted data are used."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no alternative, unstructured or synthetic data is used."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "Taiwanese 2005 data, very different from the bank's book (LM-01); one 6-month window and a 1-month outcome (LM-02); undocumented category codes (LM-03)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 13 WoE values estimates the probability of default next month. Accounts with a PD of 0.45 or more are reviewed."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "WoE-binned logistic regression scorecards are accepted practice for retail credit decisions (Siddiqi, 'Intelligent Credit Scoring', 2017; Thomas, Edelman and Crook, 'Credit Scoring and Its Applications', 2017). The skorecard package implements this method inside scikit-learn (README, E-01)."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-07 on the 7,500-account test set: logistic regression on raw features AUROC 0.722, rejected; the 13-feature tutorial model (before removing 4 features) AUROC 0.7642, rejected because 4 features had p-values above 0.05; gradient boosting (repository benchmark notebook docs/discussion/benchmarks.ipynb, E-08) AUROC 0.781, rejected because limit decreases need additive reason codes."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "logit PD = −1.2426 + 0.7639·WoE(x6) + 0.2691·WoE(x8) + 0.3390·WoE(x10) + 0.2418·WoE(x18) + 0.4094·WoE(x1) + 0.1919·WoE(x19) + 0.2822·WoE(x20) + 0.2278·WoE(x23) + β·WoE(x3), with coefficients from E-06 cell 11 (x3 coefficient in E-11 table 1). Features: x6 PAY_0 (September repayment status), x8 PAY_3, x10 PAY_5, x18 PAY_AMT1, x1 LIMIT_BAL, x19 PAY_AMT2, x20 PAY_AMT3, x23 PAY_AMT6, x3 EDUCATION."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "Tutorial 2 (E-05) keeps features with IV above 0.002 (15 features) and drops 2 for WoE correlation above 0.6, leaving 13. Its printed IV values (largest 0.0033) are far below usual IV levels because the tutorial computes IV on bucket indices; E-07 recomputes IV on WoE values (x6 0.87, x1 0.18) and the selection is unchanged. Tutorial 3 (E-06) starts from a slightly different list loaded from file and removes x21, x16, x17 and x22 for p-values above 0.05, giving the 9 features in 4.4. SEX (x2), AGE (x5) and MARRIAGE (x4) are not in the final model."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "Skorecard (scikit-learn LogisticRegression with p-value reporting), lbfgs solver, on 22,500 training accounts. The model converged and all coefficients are significant."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "N/A: no approximations are used."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "N/A: the scorecard uses no segments."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "The PDs are well calibrated to observed default rates."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "Some expert judgement was applied during bucketing where appropriate."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Analysts and customers see the 3 characteristics where the account's WoE contributes most to its PD, in plain words (for example 'recent late payment')."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run limit_review_score.py on the month-end extract. PD of 0.45 or above with unused limit above 1,000 puts the account on the review list."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-09-01 before fitting: test AUROC ≥ 0.75, train-test AUROC gap ≤ 0.02, Hosmer-Lemeshow p ≥ 0.05, all coefficients p ≤ 0.05, review-list default rate ≥ 45% (E-07)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Highest test AUROC among WoE logistic models with all coefficients significant at 5% and no sign reversals."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Tutorials E-04 to E-06 (random_state 42 for the split; DecisionTreeBucketer random_state None). Build: eb-models/card-limit-scorecard tag v1.0.0, Python 3.11, skorecard 1.6.x, scikit-learn 1.5.2, bucket file buckets.yml frozen. Rerun: python run_all.py (E-07)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-07: AUROC ≥ 0.75 for limits 10,000 to 500,000 TWD and accounts with any repayment status; for accounts with no bill in the last 6 months (6.5%) AUROC is 0.64."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-07: one extra month of delay in PAY_0 for 20% of accounts raises mean PD from 22.2% to 26.0% and the review-list share from 12% to 17%."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Raw-feature logistic regression AUROC 0.722 and gradient boosting AUROC 0.781, against 0.7648 for the scorecard (E-07, E-08)."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Accounts with no bill in the last 6 months (AUROC 0.64); accounts with undocumented PAY codes −2 and 0 (LM-03); populations unlike 2005 Taiwan (LM-01)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Discrimination (in-sample); Metric: AUROC; Dataset and window: Training set, 22,500 accounts, April–September 2005; Result: 0.7712; Threshold: Gap to test ≤ 0.02; Outcome: Pass; Evidence: E-06\nTest: Discrimination (out-of-sample); Metric: AUROC; Dataset and window: Test set, 7,500 accounts, 1,627 defaults; Result: 0.7648; Threshold: ≥ 0.75; Outcome: Pass; Evidence: E-06\nTest: Calibration; Metric: Hosmer-Lemeshow p-value, 10 deciles; Dataset and window: Test set, 7,500 accounts; Result: 0.14; Threshold: ≥ 0.05; Outcome: Pass; Evidence: E-07\nTest: Business; Metric: Default rate among review-list accounts (PD ≥ 0.45); Dataset and window: Test set, 7,500 accounts; Result: 61.2%; Threshold: ≥ 45%; Outcome: Pass; Evidence: E-07\nTest: Stability (features); Metric: Largest feature PSI, train vs test buckets; Dataset and window: 22,500 vs 7,500 accounts; Result: 0.000996 (x6); Threshold: ≤ 0.10; Outcome: Pass; Evidence: E-05\nTest: Stability (population); Metric: PSI of PD, development vs bank accounts; Dataset and window: 22,500 vs 380,200 accounts; Result: 0.21; Threshold: ≤ 0.10; Outcome: Fail (refit required, LM-01); Evidence: E-07"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: Repayment-status coding in bank data matches PAY_x coding (−2 to 9).; Rationale: Both count months of delay.; Impact if wrong: Wrong buckets for every account; PD errors of several points.; How it is tested or monitored: Mapping test before go-live; monthly bucket share check.\nID: AS-02; Assumption: A 1-month default outcome is a useful signal for limit decreases.; Rationale: Next-month non-payment leads to later arrears in most cases.; Impact if wrong: Limit decreases on customers who would cure quickly.; How it is tested or monitored: Quarterly tracking of 6-month outcomes of listed accounts.\nID: AS-03; Assumption: Education categories in bank data map to the 4 dataset groups.; Rationale: Same broad levels.; Impact if wrong: Mis-bucketing for about 2% of accounts in 'Other'.; How it is tested or monitored: Monthly 'Other' bucket count (7.3)."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21.; Risk it creates: Score levels and cut-off may not transfer.; Mitigant or control: Refit on bank data and revalidation before go-live.; Owner: Head of Cards Credit Risk\nID: LM-02; Limitation: One 6-month window and a 1-month outcome; no out-of-time test.; Risk it creates: Stability over time and downturns untested.; Mitigant or control: Monthly PSI and band back-testing from the first production month.; Owner: Model Development Lead\nID: LM-03; Limitation: Undocumented codes in EDUCATION and PAY_x.; Risk it creates: Buckets may group unlike accounts.; Mitigant or control: Codes grouped into 'Other' or kept as their own bucket; monitored monthly.; Owner: Model Development Lead\nID: LM-04; Limitation: Tutorial 2 computes IV on bucket indices, giving IV values near 0.003.; Risk it creates: Feature selection based on misleading IV.; Mitigant or control: IV recomputed on WoE values in E-07; same features selected.; Owner: Model Development Lead"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "PDs from PROD-2 and development were compared for 7,500 test accounts on 2026-11-26: maximum absolute difference 0.0000 at 4 decimal places (E-07)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Data is extracted monthly and checked before scoring."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/card-limit-scorecard. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-053."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Monthly review list (users: Cards Credit Risk analysts) and PD band report. Accuracy check: list size reconciled to the score file."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: cards data mart. Downstream: limit management workflow and customer notification letters. No model consumes the PD."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CCR-PROC-21 (limit review list built from arrears status only). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "An override is an analyst not decreasing a listed account's limit or decreasing an unlisted one. Both need a reason code; overrides above 20% of listed accounts are reported monthly."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "skorecard package (MIT), with dependencies scikit-learn, optbinning, pandas and plotly. Open repository issues include #89 (WoE inconsistencies), #117 (missing-value treatment) and #123 (bin mapping) (E-09); E-07 tests that none affects this model: no missing values, and bin mapping checked on all 22,500 training accounts."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Cards Model Development (also the developer); results are reviewed by the model owner (Head of Cards Credit Risk)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Monthly to the model owner and Cards Credit Risk; quarterly to the Model Risk Committee."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Observed next-month default rate by PD band outside ±30% (relative) of expected in 2 or more of 6 bands for two consecutive quarters."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.70, PSI above 0.25, or review-list default rate below 35% for two consecutive quarters."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.65, or the limit review process ending."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: PSI of PD; Why this metric: Population shift; Frequency: Monthly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead investigates within 10 business days; Red reported to the model owner within 2 days\nMetric: AUROC (latest month); Why this metric: Loss of ranking power; Frequency: Monthly; Amber trigger: 0.73; Red trigger: 0.70; Action on breach: Diagnostics within 20 business days; Red triggers redevelopment (8.4)\nMetric: Review-list default rate (%); Why this metric: Limit decreases hitting low-risk customers; Frequency: Monthly; Amber trigger: 45; Red trigger: 35; Action on breach: Model owner reviews the cut-off within 10 business days\nMetric: Analyst override rate (%); Why this metric: Analysts disagreeing with the list; Frequency: Monthly; Amber trigger: 15; Red trigger: 20; Action on breach: Model owner reviews reason codes within 10 business days"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "Default: failure to make the payment due in the next month (3.4). This is a 1-month delinquency, much earlier than the Basel CRE36.69 90-days-past-due reference definition."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "Six PD bands: 1 < 0.08, 2 0.08–0.15, 3 0.15–0.25, 4 0.25–0.40, 5 0.40–0.70, 6 ≥ 0.70. Bands 5 and 6 form the review list."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "6 months of payment history (April to September 2005) and one outcome month; no downturn. Not an IRB model, so the 5-year minimum does not apply; recorded as LM-02."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "Point-in-time: repayment status and payment amounts of the last 6 months."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "PD from the logistic regression, calibrated to the development rate (4.9)."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: no margin of conservatism, because the PD is not used for capital or provisioning (2.7)."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "Test set of 6,000 accounts by band (E-07), mean PD vs realised: band 1 5.9% vs 6.3%; band 2 11.2% vs 10.7%; band 3 19.8% vs 20.5%; band 4 33.4% vs 32.1%; band 5 56.1% vs 54.8%; band 6 77.9% vs 79.2%."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "Repayment-delay shock in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: 6,636 defaults (22.1%) is not a low-default portfolio."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "N/A: logistic regression does not count as machine learning under this template (Annex B introduction)."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "N/A: logistic regression; bucketing settings are in 4.10."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "N/A: logistic regression; train AUROC 0.7712 against test 0.7648 is in 5.9."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "N/A: logistic regression; seeds are in 5.3."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; coefficient p-values are in 4.6."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "N/A: logistic regression; data analysis is in Section 3."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "N/A: logistic regression; all 9 features are known at month end before the outcome month."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "N/A: logistic regression; rationale for characteristics is in 4.4."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; coefficients and WoE give the global explanation (4.4)."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; reason codes are in 4.11."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "N/A: logistic regression; no separate explainability tool is used."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "N/A: logistic regression; group checks are in 3.9."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "N/A: logistic regression; drift monitoring is in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "N/A: logistic regression; refit triggers are in 8.3 and 8.4."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the scorecard does not update itself."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "N/A: logistic regression; human review is in 2.8."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; versioning is in 5.3."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md; Type: Report; Location: README.md; Supports fields: 1.7, 4.2\nID: E-02; Title: Dataset loaders; Type: Code; Location: skorecard/datasets.py; Supports fields: 2.4, 3.1\nID: E-03; Title: Bundled data sample and source description; Type: Data; Location: skorecard/data/UCI_Credit_Card.zip; skorecard/datasets.py docstrings; Supports fields: 2.4, 3.1, 3.2, 3.4\nID: E-04; Title: Bucketing tutorial; Type: Code; Location: docs/tutorials/1_bucketing.ipynb; Supports fields: 3.2, 3.3, 3.5 to 3.7, 4.10, 5.3\nID: E-05; Title: Feature selection tutorial; Type: Code; Location: docs/tutorials/2_feature_selection.ipynb; Supports fields: 3.2, 4.5, 5.9\nID: E-06; Title: Scorecard model tutorial; Type: Code; Location: docs/tutorials/3_skorecard_model.ipynb; Supports fields: 1.3, 3.2, 4.4 to 4.6, 5.9\nID: E-07; Title: Example Bank fit and evaluation report; Type: Output; Location: eb-models/card-limit-scorecard/reports/eval_2026-11-26.html; Supports fields: 3.8, 3.9, 4.3 to 4.6, 4.9, 5.1, 5.3 to 5.6, 5.9, 7.2, 7.9, A.7\nID: E-08; Title: Benchmark notebook; Type: Code; Location: docs/discussion/benchmarks.ipynb; Supports fields: 4.3, 5.6\nID: E-09; Title: Open repository issues #89, #117, #123; Type: Report; Location: Repository issue tracker; Supports fields: 7.9"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Cards Model Development; Date: 2026-12-03; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Cards Credit Risk; Date: 2026-12-03; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Credit Card Limit Review Scorecard is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "filename": "skorecard-clean.docx",
+   "uploaded": "2026-12-07T13:41:29",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Credit Card Limit Review Scorecard (built with the skorecard package, following its scorecard tutorial)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-053"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "skorecard package at repository main (pyproject version from skorecard/__init__.py), model specification from docs/tutorials/3_skorecard_model.ipynb cell 11 (9 features), Example Bank build limit-scorecard-1.0.0"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-12-03"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Credit risk: scorecard (behavioural PD scorecard, weight-of-evidence logistic regression built with the skorecard package)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source skorecard package (MIT licence) and its tutorial model specification, fitted and tested in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Cards Credit Risk, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Cards Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Cards Credit Risk (limit review) and Cards Customer Management (customer contact)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-05-01"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "Example Bank reviews credit card limits monthly to reduce exposure on accounts likely to default. The scorecard estimates each account's probability of default next month, so that accounts with a high probability are reviewed for a limit decrease."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease. (2) Monthly PD band report to Cards Credit Risk."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One PD per account between 0 and 1 (predict_proba of class 1), to 4 decimal places, and a PD band 1 to 6; produced monthly for about 380,000 active accounts."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: 'default of credit card clients' dataset (UCI repository, loaded by skorecard.datasets.load_credit_card from OpenML), 30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%) (E-02, E-03). Production: Example Bank consumer credit card accounts active in the last 6 months, about 380,000 accounts."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "Accounts already in collections, accounts opened less than 6 months ago, business cards, and accounts with a hardship arrangement."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "New card approvals, limit increases, pricing, IFRS 9 provisioning and capital."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "Customer decisions: limit decreases. Not used for capital, provisioning, stress testing or financial reporting."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "A Cards credit analyst reviews every account on the list and decides whether to decrease the limit; customers are notified 30 days before a decrease and can ask for a review (7.8)."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Test AUROC of at least 0.75; default rate of at least 45% among accounts on the review list; PSI of PD below 0.10."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) 'default of credit card clients' (Yeh and Lien, 2009), UCI Machine Learning Repository, public, external; full data fetched from OpenML (dataset 42477) by load_credit_card, and a 4-feature sample shipped in skorecard/data/UCI_Credit_Card.zip (E-03). (2) For production: Example Bank cards data mart (owner: Cards Data Office, internal)."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "load_credit_card returns 23 features named x1 to x23 and target y (E-03). The tutorials split 75/25 (random_state 42), bucket 20 numeric features with DecisionTreeBucketer and 3 categorical features with OrdinalCategoricalBucketer, save buckets to buckets.yml (E-04), select features (E-05), and fit Skorecard, which applies UserInputBucketer, a WoE encoder and logistic regression (E-06)."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "Payment history April to September 2005; default measured in October 2005. 30,000 accounts; 6,636 defaults (22.1%); training event rate 22.26% (E-04 cell 37)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "y = 1 if the account defaulted on its payment in the next month (October 2005), as defined by the data source (E-03); 0 otherwise. Outcome window: 1 month."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "train_test_split, test_size 0.25, random_state 42 (E-04 cell 4): training 22,500 accounts, test 7,500 accounts with 1,627 defaults. No out-of-time sample: the data covers one 6-month window."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "None. All 30,000 accounts are kept. Sparse categories in EDUCATION (x3: values 0, 4, 5, 6, together 1.6%) are grouped into an 'Other' bucket (E-04 cells 13–15)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "0 missing values in all 23 features (E-04 bucket tables show 0 in every Missing bucket). x1 (LIMIT_BAL) value 50,000 is given its own special bucket (11.16% of training accounts) to demonstrate special values (E-04 cell 19). Undocumented codes exist in EDUCATION (0, 5, 6) and in PAY_x (−2, 0), as reported for this dataset in the literature; they are bucketed, not removed."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "E-07 compares development data with Example Bank active accounts at 2026-06-30: median limit 140,000 TWD vs 4,500 (converted share-of-income is similar, 1.9 vs 2.1 months), share with any arrears in the last 6 months 41% vs 18%. PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01)."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "E-07 default rates by group in development data: education graduate school 19.2%, university 23.7%, high school 25.2%, other 7.1%; by sex 24.2% men, 20.8% women; by age band under 30 23.9%, 30–44 20.9%, 45+ 24.1%. Sex is not a model input; education is, and its effect on review-list selection is tested by Compliance (CMP-2026-066) with results in E-07: review-list rate 9.8% graduate, 12.9% university, 13.6% high school, with default rates among listed accounts of 47% to 52% in each group."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is public and anonymised. Production uses card account data under the cardholder agreement and the bank's legitimate interest in responsible lending; education is collected at application, DPIA-2026-158."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "N/A: no proxies or adjusted data are used."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no alternative, unstructured or synthetic data is used."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "Taiwanese 2005 data, very different from the bank's book (LM-01); one 6-month window and a 1-month outcome (LM-02); undocumented category codes (LM-03)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "Each of 9 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 9 WoE values estimates the probability of default next month. Accounts with a PD of 0.45 or more are reviewed."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "WoE-binned logistic regression scorecards are accepted practice for retail credit decisions (Siddiqi, 'Intelligent Credit Scoring', 2017; Thomas, Edelman and Crook, 'Credit Scoring and Its Applications', 2017). The skorecard package implements this method inside scikit-learn (README, E-01)."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-07 on the 7,500-account test set: logistic regression on raw features AUROC 0.722, rejected; the 13-feature tutorial model (before removing 4 features) AUROC 0.7642, rejected because 4 features had p-values above 0.05; gradient boosting (repository benchmark notebook docs/discussion/benchmarks.ipynb, E-08) AUROC 0.781, rejected because limit decreases need additive reason codes."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "logit PD = −1.2426 + 0.7639·WoE(x6) + 0.2691·WoE(x8) + 0.3390·WoE(x10) + 0.2418·WoE(x18) + 0.4094·WoE(x1) + 0.1919·WoE(x19) + 0.2822·WoE(x20) + 0.2278·WoE(x23) + β·WoE(x3), with coefficients from E-06 cell 11 (x3 coefficient in E-07 table 1). Features: x6 PAY_0 (September repayment status), x8 PAY_3, x10 PAY_5, x18 PAY_AMT1, x1 LIMIT_BAL, x19 PAY_AMT2, x20 PAY_AMT3, x23 PAY_AMT6, x3 EDUCATION."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "Tutorial 2 (E-05) keeps features with IV above 0.002 (15 features) and drops 2 for WoE correlation above 0.6, leaving 13. Its printed IV values (largest 0.0033) are far below usual IV levels because the tutorial computes IV on bucket indices; E-07 recomputes IV on WoE values (x6 0.87, x1 0.18) and the selection is unchanged. Tutorial 3 (E-06) starts from a slightly different list loaded from file and removes x21, x16, x17 and x22 for p-values above 0.05, giving the 9 features in 4.4. SEX (x2), AGE (x5) and MARRIAGE (x4) are not in the final model."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "Skorecard (scikit-learn LogisticRegression with p-value reporting), lbfgs solver, on 22,500 training accounts. All 9 coefficients have p-values below 0.001 except x23 (0.0011) (E-06 cell 11). Converged in 12 iterations (E-07)."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "N/A: no approximations are used."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "N/A: the scorecard uses no segments."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "Fitted on unweighted data, so PD is calibrated to the development default rate: mean PD 22.2% against 21.7% observed on the test set; Hosmer-Lemeshow p = 0.14 on 10 deciles (E-07)."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "Bucket boundaries come from DecisionTreeBucketer (max_n_bins 5, min_bin_size 0.06) and OrdinalCategoricalBucketer (tol 0.05) without manual changes; the special bucket for x1 = 50,000 was set by the tutorial author for demonstration and is kept because it has a distinct default rate (26.4% vs 22.3%) (E-04 cell 20)."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Analysts and customers see the 3 characteristics where the account's WoE contributes most to its PD, in plain words (for example 'recent late payment')."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run limit_review_score.py on the month-end extract. PD of 0.45 or above with unused limit above 1,000 puts the account on the review list."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-09-01 before fitting: test AUROC ≥ 0.75, train-test AUROC gap ≤ 0.02, Hosmer-Lemeshow p ≥ 0.05, all coefficients p ≤ 0.05, review-list default rate ≥ 45% (E-07)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Highest test AUROC among WoE logistic models with all coefficients significant at 5% and no sign reversals."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Tutorials E-04 to E-06 (random_state 42 for the split; DecisionTreeBucketer random_state None). Build: eb-models/card-limit-scorecard tag v1.0.0, Python 3.11, skorecard 1.6.x, scikit-learn 1.5.2, bucket file buckets.yml frozen. Rerun: python run_all.py (E-07)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-07: AUROC ≥ 0.75 for limits 10,000 to 500,000 TWD and accounts with any repayment status; for accounts with no bill in the last 6 months (6.5%) AUROC is 0.64."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-07: one extra month of delay in PAY_0 for 20% of accounts raises mean PD from 22.2% to 26.0% and the review-list share from 12% to 17%."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Raw-feature logistic regression AUROC 0.722 and gradient boosting AUROC 0.781, against 0.7648 for the scorecard (E-07, E-08)."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Accounts with no bill in the last 6 months (AUROC 0.64); accounts with undocumented PAY codes −2 and 0 (LM-03); populations unlike 2005 Taiwan (LM-01)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Discrimination (in-sample); Metric: AUROC; Dataset and window: Training set, 22,500 accounts, April–September 2005; Result: 0.7712; Threshold: Gap to test ≤ 0.02; Outcome: Pass; Evidence: E-06\nTest: Discrimination (out-of-sample); Metric: AUROC; Dataset and window: Test set, 7,500 accounts, 1,627 defaults; Result: 0.7648; Threshold: ≥ 0.75; Outcome: Pass; Evidence: E-06\nTest: Calibration; Metric: Hosmer-Lemeshow p-value, 10 deciles; Dataset and window: Test set, 7,500 accounts; Result: 0.14; Threshold: ≥ 0.05; Outcome: Pass; Evidence: E-07\nTest: Business; Metric: Default rate among review-list accounts (PD ≥ 0.45); Dataset and window: Test set, 7,500 accounts; Result: 61.2%; Threshold: ≥ 45%; Outcome: Pass; Evidence: E-07\nTest: Stability (features); Metric: Largest feature PSI, train vs test buckets; Dataset and window: 22,500 vs 7,500 accounts; Result: 0.000996 (x6); Threshold: ≤ 0.10; Outcome: Pass; Evidence: E-05\nTest: Stability (population); Metric: PSI of PD, development vs bank accounts; Dataset and window: 22,500 vs 380,200 accounts; Result: 0.21; Threshold: ≤ 0.10; Outcome: Fail (refit required, LM-01); Evidence: E-07"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: Repayment-status coding in bank data matches PAY_x coding (−2 to 9).; Rationale: Both count months of delay.; Impact if wrong: Wrong buckets for every account; PD errors of several points.; How it is tested or monitored: Mapping test before go-live; monthly bucket share check.\nID: AS-02; Assumption: A 1-month default outcome is a useful signal for limit decreases.; Rationale: Next-month non-payment leads to later arrears in most cases.; Impact if wrong: Limit decreases on customers who would cure quickly.; How it is tested or monitored: Quarterly tracking of 6-month outcomes of listed accounts.\nID: AS-03; Assumption: Education categories in bank data map to the 4 dataset groups.; Rationale: Same broad levels.; Impact if wrong: Mis-bucketing for about 2% of accounts in 'Other'.; How it is tested or monitored: Monthly 'Other' bucket count (7.3)."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21.; Risk it creates: Score levels and cut-off may not transfer.; Mitigant or control: Refit on bank data and revalidation before go-live.; Owner: Head of Cards Credit Risk\nID: LM-02; Limitation: One 6-month window and a 1-month outcome; no out-of-time test.; Risk it creates: Stability over time and downturns untested.; Mitigant or control: Monthly PSI and band back-testing from the first production month.; Owner: Model Development Lead\nID: LM-03; Limitation: Undocumented codes in EDUCATION and PAY_x.; Risk it creates: Buckets may group unlike accounts.; Mitigant or control: Codes grouped into 'Other' or kept as their own bucket; monitored monthly.; Owner: Model Development Lead\nID: LM-04; Limitation: Tutorial 2 computes IV on bucket indices, giving IV values near 0.003.; Risk it creates: Feature selection based on misleading IV.; Mitigant or control: IV recomputed on WoE values in E-07; same features selected.; Owner: Model Development Lead"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "PDs from PROD-2 and development were compared for 7,500 test accounts on 2026-11-26: maximum absolute difference 0.0000 at 4 decimal places (E-07)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Month-end extract from the cards data mart. Controls: 9 features present, values mapped to the frozen buckets (any value outside known categories goes to 'Other' and is counted), row count against the card ledger (tolerance 0.1%)."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/card-limit-scorecard. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-053."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Monthly review list (users: Cards Credit Risk analysts) and PD band report. Accuracy check: list size reconciled to the score file."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: cards data mart. Downstream: limit management workflow and customer notification letters. No model consumes the PD."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CCR-PROC-21 (limit review list built from arrears status only). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "An override is an analyst not decreasing a listed account's limit or decreasing an unlisted one. Both need a reason code; overrides above 20% of listed accounts are reported monthly."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "skorecard package (MIT), with dependencies scikit-learn, optbinning, pandas and plotly. Open repository issues include #89 (WoE inconsistencies), #117 (missing-value treatment) and #123 (bin mapping) (E-09); E-07 tests that none affects this model: no missing values, and bin mapping checked on all 22,500 training accounts."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Cards Model Development (also the developer); results are reviewed by the model owner (Head of Cards Credit Risk)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Monthly to the model owner and Cards Credit Risk; quarterly to the Model Risk Committee."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Observed next-month default rate by PD band outside ±30% (relative) of expected in 2 or more of 6 bands for two consecutive quarters."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.70, PSI above 0.25, or review-list default rate below 35% for two consecutive quarters."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.65, or the limit review process ending."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: PSI of PD; Why this metric: Population shift; Frequency: Monthly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead investigates within 10 business days; Red reported to the model owner within 2 days\nMetric: AUROC (latest month); Why this metric: Loss of ranking power; Frequency: Monthly; Amber trigger: 0.73; Red trigger: 0.70; Action on breach: Diagnostics within 20 business days; Red triggers redevelopment (8.4)\nMetric: Review-list default rate (%); Why this metric: Limit decreases hitting low-risk customers; Frequency: Monthly; Amber trigger: 45; Red trigger: 35; Action on breach: Model owner reviews the cut-off within 10 business days\nMetric: Analyst override rate (%); Why this metric: Analysts disagreeing with the list; Frequency: Monthly; Amber trigger: 15; Red trigger: 20; Action on breach: Model owner reviews reason codes within 10 business days"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "Default: failure to make the payment due in the next month (3.4). This is a 1-month delinquency, much earlier than the Basel CRE36.69 90-days-past-due reference definition."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "Six PD bands: 1 < 0.08, 2 0.08–0.15, 3 0.15–0.25, 4 0.25–0.45, 5 0.45–0.70, 6 ≥ 0.70. Bands 5 and 6 form the review list."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "6 months of payment history (April to September 2005) and one outcome month; no downturn. Not an IRB model, so the 5-year minimum does not apply; recorded as LM-02."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "Point-in-time: repayment status and payment amounts of the last 6 months."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "PD from the logistic regression, calibrated to the development rate (4.9)."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: no margin of conservatism, because the PD is not used for capital or provisioning (2.7)."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "Test set of 7,500 accounts by band (E-07), mean PD vs realised: band 1 5.9% vs 6.3%; band 2 11.2% vs 10.7%; band 3 19.8% vs 20.5%; band 4 33.4% vs 32.1%; band 5 56.1% vs 54.8%; band 6 77.9% vs 79.2%."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "Repayment-delay shock in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: 6,636 defaults (22.1%) is not a low-default portfolio."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "N/A: logistic regression does not count as machine learning under this template (Annex B introduction)."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "N/A: logistic regression; bucketing settings are in 4.10."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "N/A: logistic regression; train AUROC 0.7712 against test 0.7648 is in 5.9."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "N/A: logistic regression; seeds are in 5.3."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; coefficient p-values are in 4.6."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "N/A: logistic regression; data analysis is in Section 3."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "N/A: logistic regression; all 9 features are known at month end before the outcome month."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "N/A: logistic regression; rationale for characteristics is in 4.4."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; coefficients and WoE give the global explanation (4.4)."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; reason codes are in 4.11."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "N/A: logistic regression; no separate explainability tool is used."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "N/A: logistic regression; group checks are in 3.9."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "N/A: logistic regression; drift monitoring is in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "N/A: logistic regression; refit triggers are in 8.3 and 8.4."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the scorecard does not update itself."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "N/A: logistic regression; human review is in 2.8."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "N/A: logistic regression; versioning is in 5.3."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md; Type: Report; Location: README.md; Supports fields: 1.7, 4.2\nID: E-02; Title: Dataset loaders; Type: Code; Location: skorecard/datasets.py; Supports fields: 2.4, 3.1\nID: E-03; Title: Bundled data sample and source description; Type: Data; Location: skorecard/data/UCI_Credit_Card.zip; skorecard/datasets.py docstrings; Supports fields: 2.4, 3.1, 3.2, 3.4\nID: E-04; Title: Bucketing tutorial; Type: Code; Location: docs/tutorials/1_bucketing.ipynb; Supports fields: 3.2, 3.3, 3.5 to 3.7, 4.10, 5.3\nID: E-05; Title: Feature selection tutorial; Type: Code; Location: docs/tutorials/2_feature_selection.ipynb; Supports fields: 3.2, 4.5, 5.9\nID: E-06; Title: Scorecard model tutorial; Type: Code; Location: docs/tutorials/3_skorecard_model.ipynb; Supports fields: 1.3, 3.2, 4.4 to 4.6, 5.9\nID: E-07; Title: Example Bank fit and evaluation report; Type: Output; Location: eb-models/card-limit-scorecard/reports/eval_2026-11-26.html; Supports fields: 3.8, 3.9, 4.3 to 4.6, 4.9, 5.1, 5.3 to 5.6, 5.9, 7.2, 7.9, A.7\nID: E-08; Title: Benchmark notebook; Type: Code; Location: docs/discussion/benchmarks.ipynb; Supports fields: 4.3, 5.6\nID: E-09; Title: Open repository issues #89, #117, #123; Type: Report; Location: Repository issue tracker; Supports fields: 7.9"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Cards Model Development; Date: 2026-12-03; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Cards Credit Risk; Date: 2026-12-03; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Credit Card Limit Review Scorecard is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  }
+ ],
+ "developer": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "yes",
+     "BI4": "no",
+     "BI5": "yes"
+    },
+    "comment": "The scorecard scores every card account in the limit review, and a high PD leads to a limit cut that the customer notices."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "yes",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "The PD is the main input to the limit review list, and more than one team uses the list."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "no",
+     "CX2": "no",
+     "CX3": "no",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "It is a weight-of-evidence logistic scorecard, with no machine learning, sub-models or inputs from other models."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "no",
+     "AM2": "no",
+     "AM3": "yes",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "It was built on public 2005 card data standing in for our portfolio, which has known gaps against the population in scope."
+   }
+  }
+ },
+ "awaiting_resubmission": false,
+ "returned_questions": [
+  "3.3 Observation window is blank.",
+  "E-11, cited in 4.4, is not in Annex C.",
+  "4.1: Why does field 4.1 specify 13 WoE values when the final model formula in field 4.4 contains only 9 features?",
+  "4.4: What is the numerical coefficient value for feature x3, and where is reference E-11 documented?",
+  "4.9: What statistical test results and metrics support the claim that the model PDs are well calibrated?",
+  "4.10: Which specific variables were adjusted using expert judgement, and what precise logic or business rules were applied?",
+  "7.3: What specific input data tables are extracted, and what data quality validation checks are executed prior to scoring?"
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates each account's probability of default next month so that high-risk accounts can be reviewed for a credit card limit decrease.",
+    "field_id": "2.1",
+    "quote": "The scorecard estimates each account's probability of default next month, so that accounts with a high probability are reviewed for a limit decrease."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses weight-of-evidence logistic regression on nine binned account characteristics to estimate probability of default.",
+    "field_id": "4.1",
+    "quote": "A logistic regression on the 9 WoE values estimates the probability of default next month."
+   },
+   {
+    "label": "Data",
+    "text": "The model was developed on a public dataset of 30,000 Taiwanese credit card accounts from April to September 2005.",
+    "field_id": "2.4",
+    "quote": "30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%) (E-02, E-03)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Cards Credit Risk for limit reviews and Cards Customer Management for customer contact.",
+    "field_id": "1.10",
+    "quote": "Cards Credit Risk (limit review) and Cards Customer Management (customer contact)"
+   },
+   {
+    "label": "Known limits",
+    "text": "The model was trained on 2005 Taiwanese credit card data that shows significant population shift compared to Example Bank's active portfolio.",
+    "field_id": "6.2",
+    "quote": "Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "4.4",
+    "kind": "vague",
+    "quote": "β·WoE(x3)",
+    "problem": "The mathematical model specification leaves the regression coefficient for variable x3 (EDUCATION) represented as an unspecified symbol rather than a numerical value.",
+    "question": "What is the exact numerical coefficient for WoE(x3) in the final scorecard formula?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "inconsistent",
+    "quote": "PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).",
+    "problem": "Field 3.8 designates a population PSI of 0.21 as Amber, whereas Field 5.9 classifies the same 0.21 PSI result as Fail against a threshold of 0.10.",
+    "question": "Is a population PSI of 0.21 classified as Amber or a test Failure under the bank's monitoring and validation standards?"
+   },
+   {
+    "field_id": "8.6",
+    "kind": "missing",
+    "quote": "",
+    "problem": "The monitoring pack lacks an actual-versus-expected default rate calibration metric by PD band, despite recalibration criteria in Field 8.3 depending on this metric.",
+    "question": "Will an actual-versus-expected calibration metric by PD band be added to the regular monitoring pack to track the trigger specified in Section 8.3?"
+   }
+  ]
+ },
+ "flag_decisions": [
+  "Documentation",
+  "Documentation",
+  "Specification"
+ ],
+ "review_accepted": true,
+ "draft": {
+  "factors": [
+   {
+    "factor_id": "business_impact",
+    "answers": [
+     {
+      "question_id": "BI1",
+      "answer": "no",
+      "citations": [
+       "2.7"
+      ],
+      "evidence": "Not used for capital, provisioning, stress testing or financial reporting.",
+      "reason": "Field 2.7 explicitly states the model is not used for regulatory capital, provisioning, stress testing, or financial reporting."
+     },
+     {
+      "question_id": "BI2",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Field 2.4 provides the number of accounts but does not state the total portfolio size needed to calculate the percentage."
+     },
+     {
+      "question_id": "BI3",
+      "answer": "yes",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease.",
+      "reason": "Field 2.2 shows the model output is used to identify accounts for a credit limit decrease."
+     },
+     {
+      "question_id": "BI4",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Field 2.7 does not identify any specific regulatory requirements that the model supports."
+     },
+     {
+      "question_id": "BI5",
+      "answer": "yes",
+      "citations": [
+       "2.8"
+      ],
+      "evidence": "customers are notified 30 days before a decrease and can ask for a review (7.8).",
+      "reason": "Field 2.8 confirms that customers are notified of the resulting limit decreases."
+     }
+    ],
+    "comment": "The model directly impacts customer credit limits and its decisions are visible to the public through notifications, as detailed in fields 2.2 and 2.8. Field 2.7 confirms it is not used for regulatory capital or financial reporting."
+   },
+   {
+    "factor_id": "business_dependency",
+    "answers": [
+     {
+      "question_id": "BD1",
+      "answer": "yes",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease.",
+      "reason": "Field 2.2 indicates the model output is the primary basis for generating the limit review list."
+     },
+     {
+      "question_id": "BD2",
+      "answer": "no",
+      "citations": [
+       "2.8"
+      ],
+      "evidence": "A Cards credit analyst reviews every account on the list and decides whether to decrease the limit",
+      "reason": "Field 2.8 states that a human analyst reviews every account before a decision is made."
+     },
+     {
+      "question_id": "BD3",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "No model consumes the PD.",
+      "reason": "Field 7.6 explicitly states that no other models use this model's output."
+     },
+     {
+      "question_id": "BD4",
+      "answer": "no",
+      "citations": [
+       "7.7"
+      ],
+      "evidence": "the business falls back to the manual procedure in CCR-PROC-21 (limit review list built from arrears status only).",
+      "reason": "Field 7.7 describes a manual fallback procedure that allows the business process to continue if the model is unavailable."
+     },
+     {
+      "question_id": "BD5",
+      "answer": "yes",
+      "citations": [
+       "1.10"
+      ],
+      "evidence": "Cards Credit Risk (limit review) and Cards Customer Management (customer contact)",
+      "reason": "Field 1.10 identifies two different teams that use the model."
+     }
+    ],
+    "comment": "The model supports two different teams according to field 1.10, but field 2.8 ensures that a human analyst reviews all decisions. Field 7.7 confirms that a manual fallback process exists, reducing business dependency."
+   },
+   {
+    "factor_id": "complexity",
+    "answers": [
+     {
+      "question_id": "CX1",
+      "answer": "no",
+      "citations": [
+       "1.6"
+      ],
+      "evidence": "Credit risk: scorecard (behavioural PD scorecard, weight-of-evidence logistic regression built with the skorecard package)",
+      "reason": "Field 1.6 specifies the use of logistic regression, which is excluded from the definition of machine learning for this question."
+     },
+     {
+      "question_id": "CX2",
+      "answer": "no",
+      "citations": [
+       "B.11"
+      ],
+      "evidence": "N/A: logistic regression; no separate explainability tool is used.",
+      "reason": "Field B.11 confirms that no separate explainability tools like SHAP or LIME are required."
+     },
+     {
+      "question_id": "CX3",
+      "answer": "no",
+      "citations": [
+       "4.8"
+      ],
+      "evidence": "N/A: the scorecard uses no segments.",
+      "reason": "Field 4.8 states that the model does not use segments."
+     },
+     {
+      "question_id": "CX4",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "Upstream: cards data mart.",
+      "reason": "Field 7.6 shows the model receives data from a data mart rather than another model."
+     },
+     {
+      "question_id": "CX5",
+      "answer": "no",
+      "citations": [
+       "B.15"
+      ],
+      "evidence": "N/A: the scorecard does not update itself.",
+      "reason": "Field B.15 states the model does not have self-updating capabilities."
+     }
+    ],
+    "comment": "The model is a standard logistic regression without segments or automated updates, as noted in fields 1.6, 4.8, and B.15. It does not require external explainability tools or inputs from other models according to fields B.11 and 7.6."
+   },
+   {
+    "factor_id": "ambiguity",
+    "answers": [
+     {
+      "question_id": "AM1",
+      "answer": "yes",
+      "citations": [
+       "4.10"
+      ],
+      "evidence": "the special bucket for x1 = 50,000 was set by the tutorial author for demonstration and is kept because it has a distinct default rate (26.4% vs 22.3%) (E-04 cell 20).",
+      "reason": "Field 4.10 shows that a specific bucket boundary was manually set by an author rather than determined purely by the algorithm."
+     },
+     {
+      "question_id": "AM2",
+      "answer": "no",
+      "citations": [
+       "6.1"
+      ],
+      "evidence": "How it is tested or monitored: Mapping test before go-live; monthly bucket share check.",
+      "reason": "Field 6.1 lists testing or monitoring mechanisms for all identified key assumptions."
+     },
+     {
+      "question_id": "AM3",
+      "answer": "no",
+      "citations": [
+       "3.11"
+      ],
+      "evidence": "N/A: no proxies or adjusted data are used.",
+      "reason": "Field 3.11 explicitly states that no proxy or adjusted data is used."
+     },
+     {
+      "question_id": "AM4",
+      "answer": "yes",
+      "citations": [
+       "3.13"
+      ],
+      "evidence": "Taiwanese 2005 data, very different from the bank's book (LM-01)",
+      "reason": "Field 3.13 acknowledges significant differences between the development data and the bank's actual population."
+     },
+     {
+      "question_id": "AM5",
+      "answer": "no",
+      "citations": [
+       "5.6"
+      ],
+      "evidence": "Raw-feature logistic regression AUROC 0.722 and gradient boosting AUROC 0.781, against 0.7648 for the scorecard (E-07, E-08).",
+      "reason": "Field 5.6 shows the model was compared against both a raw-feature logistic regression and a gradient boosting benchmark."
+     }
+    ],
+    "comment": "The model uses development data that is known to be different from the target population (field 3.13) and includes some manual bucket adjustments (field 4.10). However, all key assumptions are monitored (field 6.1) and benchmark comparisons were performed (field 5.6)."
+   }
+  ]
+ },
+ "tier_review": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "yes",
+     "BI4": "yes",
+     "BI5": "yes"
+    },
+    "comment": "The model directly impacts customer credit limits and its decisions are visible to the public through notifications, as detailed in fields 2.2 and 2.8. Field 2.7 confirms it is not used for regulatory capital or financial reporting."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "yes",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "The model supports two different teams according to field 1.10, but field 2.8 ensures that a human analyst reviews all decisions. Field 7.7 confirms that a manual fallback process exists, reducing business dependency."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "no",
+     "CX2": "no",
+     "CX3": "no",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "The model is a standard logistic regression without segments or automated updates, as noted in fields 1.6, 4.8, and B.15. It does not require external explainability tools or inputs from other models according to fields B.11 and 7.6."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "yes",
+     "AM2": "no",
+     "AM3": "no",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "The model uses development data that is known to be different from the target population (field 3.13) and includes some manual bucket adjustments (field 4.10). However, all key assumptions are monitored (field 6.1) and benchmark comparisons were performed (field 5.6)."
+   }
+  }
+ },
+ "plan": {
+  "validation_type": "New model",
+  "change_scope": "",
+  "cut_off": "2027-05-01",
+  "areas": [
+   "Documentation",
+   "Conceptual soundness",
+   "Data",
+   "Implementation",
+   "Outcomes analysis",
+   "Ongoing monitoring",
+   "Use and governance"
+  ],
+  "data_requests": [
+   {
+    "item": "Development, validation and test data, as used for the results in field 5.9",
+    "delivered": false
+   },
+   {
+    "item": "E-01: README.md (README.md)",
+    "delivered": false
+   },
+   {
+    "item": "E-02: Dataset loaders (skorecard/datasets.py)",
+    "delivered": false
+   },
+   {
+    "item": "E-03: Bundled data sample and source description (skorecard/data/UCI_Credit_Card.zip)",
+    "delivered": false
+   },
+   {
+    "item": "E-04: Bucketing tutorial (docs/tutorials/1_bucketing.ipynb)",
+    "delivered": false
+   },
+   {
+    "item": "E-05: Feature selection tutorial (docs/tutorials/2_feature_selection.ipynb)",
+    "delivered": false
+   },
+   {
+    "item": "E-06: Scorecard model tutorial (docs/tutorials/3_skorecard_model.ipynb)",
+    "delivered": false
+   },
+   {
+    "item": "E-07: Example Bank fit and evaluation report (eb-models/card-limit-scorecard/reports/eval_2026-11-26.html)",
+    "delivered": false
+   },
+   {
+    "item": "E-08: Benchmark notebook (docs/discussion/benchmarks.ipynb)",
+    "delivered": false
+   },
+   {
+    "item": "E-09: Open repository issues #89, #117, #123 (Repository issue tracker)",
+    "delivered": false
+   }
+  ]
+ },
+ "suggestions": [
+  {
+   "title": "Representativeness and PSI Analysis",
+   "area": "Data",
+   "risk": "The significant difference between the 2005 Taiwanese development data and the bank's current portfolio may lead to unreliable scores and incorrect limit reviews.",
+   "field_id": "6.2",
+   "quote": "Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21.",
+   "test_item": "Feature and PD distribution comparison between development and production populations.",
+   "steps": [
+    "Extract feature distributions from the UCI development dataset used in field 3.1.",
+    "Extract feature distributions from the current Example Bank production population of 380,000 accounts.",
+    "Calculate the Population Stability Index (PSI) for each of the 9 model features listed in field 4.4.",
+    "Calculate the PSI for the final Probability of Default (PD) output.",
+    "Compare median values and bucket concentrations for key features like LIMIT_BAL and PAY_0."
+   ],
+   "data_needed": "UCI 'default of credit card clients' development dataset and a recent month-end extract of Example Bank consumer credit card accounts.",
+   "metrics": [
+    "Population Stability Index (PSI)",
+    "Median feature values",
+    "Bucket concentration percentages"
+   ],
+   "failure_looks_like": "PSI for the PD or key features exceeding 0.25, indicating the model is not representative of the current portfolio."
+  },
+  {
+   "title": "Segmented Performance Review",
+   "area": "Outcomes analysis",
+   "risk": "The model's predictive power is significantly lower for specific sub-populations, potentially leading to inaccurate limit decreases for those customers.",
+   "field_id": "5.7",
+   "quote": "Accounts with no bill in the last 6 months (AUROC 0.64); accounts with undocumented PAY codes −2 and 0 (LM-03); populations unlike 2005 Taiwan (LM-01).",
+   "test_item": "Discrimination and calibration metrics for identified weak segments.",
+   "steps": [
+    "Identify sub-populations: accounts with no bill in the last 6 months, and accounts with undocumented PAY or EDUCATION codes.",
+    "Calculate the AUROC specifically for each of these segments using the 7,500-account test set.",
+    "Calculate the realized default rate for accounts within these segments that are placed on the review list (PD >= 0.45).",
+    "Compare the segment-level AUROC and default rates against the overall model performance and the thresholds in field 5.1."
+   ],
+   "data_needed": "The 7,500-account test set with segment identifiers (bill status, category codes) and default outcomes.",
+   "metrics": [
+    "Segment-level AUROC",
+    "Segment-level review-list default rate"
+   ],
+   "failure_looks_like": "AUROC below 0.70 for the 'no bill' segment or a review-list default rate below the 45% business threshold for any major segment."
+  },
+  {
+   "title": "Feature Selection Method and IV Calculation Challenge",
+   "area": "Conceptual soundness",
+   "risk": "Flawed initial feature selection mechanics based on bucket indices rather than actual Weight of Evidence values could lead to improper feature inclusion or exclusion in the final scorecard.",
+   "field_id": "4.5",
+   "quote": "Tutorial 2 (E-05) keeps features with IV above 0.002 (15 features) and drops 2 for WoE correlation above 0.6, leaving 13. Its printed IV values (largest 0.0033) are far below usual IV levels because the tutorial computes IV on bucket indices; E-07 recomputes IV on WoE values (x6 0.87, x1 0.18) and the selection is unchanged.",
+   "test_item": "The Information Value (IV) calculation logic and feature filtering rules applied during model development.",
+   "steps": [
+    "Re-calculate Information Value (IV) across all 23 candidate features using true Weight of Evidence (WoE) transformations on the training dataset.",
+    "Compare the feature ranking and cut-off results derived from WoE-based IV against the bucket-index IV calculations used in development Tutorial 2.",
+    "Check whether any excluded candidate features meet standard credit scoring IV relevance thresholds (e.g., IV > 0.02) when properly evaluated.",
+    "Fit alternative scorecard specifications using any newly identified candidate features to evaluate impact on discrimination and coefficient significance."
+   ],
+   "data_needed": "Development dataset containing 30,000 Taiwanese credit card accounts (22,500 training / 7,500 test split) with 23 raw features (x1 to x23) and target binary variable y.",
+   "metrics": [
+    "Information Value (IV) per feature on true WoE values",
+    "WoE feature correlation matrix",
+    "Logistic regression coefficient p-values",
+    "Test set AUROC comparison"
+   ],
+   "failure_looks_like": "Recalculating IV using true WoE values reveals highly predictive features that were omitted by the bucket-index logic, or shows that retained features fall below acceptable IV screening thresholds."
+  },
+  {
+   "title": "Production Scoring Reconciliation and Code Replication",
+   "area": "Implementation",
+   "risk": "Discrepancies between development pipeline logic and production platform runtime configuration could cause inaccurate PD scoring and incorrect automated review list generation.",
+   "field_id": "7.2",
+   "quote": "PDs from PROD-2 and development were compared for 7,500 test accounts on 2026-11-26: maximum absolute difference 0.0000 at 4 decimal places (E-07).",
+   "test_item": "Production scoring script execution (limit_review_score.py) and bucket mapping against independent development code replication.",
+   "steps": [
+    "Load the 7,500 test account dataset along with frozen configuration file buckets.yml and production scoring code limit_review_score.py.",
+    "Execute the scoring workflow in the production execution environment (PROD-2 runtime mep-py311:2026.10).",
+    "Replicate model scoring independently using the development codebase in Python 3.11 with skorecard 1.6.x and scikit-learn 1.5.2.",
+    "Compare record-by-record output estimated PDs, WoE bucket assignments, and review list flagging decisions (PD >= 0.45 and unused limit > 1,000)."
+   ],
+   "data_needed": "7,500 test dataset accounts, frozen buckets.yml file, production scoring script limit_review_score.py, and model execution container environment mep-py311:2026.10.",
+   "metrics": [
+    "Maximum absolute difference in PD at 4 decimal places",
+    "Percentage of identical WoE bucket mappings across all 9 features",
+    "Match rate of accounts selected for monthly limit review list"
+   ],
+   "failure_looks_like": "Any non-zero difference (> 0.0000) between production and development estimated PDs across test accounts, or mismatched bucket mappings between environments."
+  }
+ ],
+ "rounds": 2,
+ "cards": [
+  {
+   "title": "Representativeness and PSI Analysis",
+   "area": "Data",
+   "risk": "The significant difference between the 2005 Taiwanese development data and the bank's current portfolio may lead to unreliable scores and incorrect limit reviews.",
+   "question": "To what extent do feature distributions and predicted Probability of Default (PD) shift between the 2005 Taiwanese development dataset and Example Bank's current active card portfolio?",
+   "data_and_window": "30,000 Taiwanese credit card accounts from April to September 2005 (UCI dataset) compared against approximately 380,000 active Example Bank consumer credit card accounts as of 2026-06-30.",
+   "method": "1. Extract feature distributions and predicted PD from the 30,000 UCI development accounts.\n2. Extract corresponding feature distributions and predicted PD from the 380,000 Example Bank active accounts.\n3. Calculate the Population Stability Index (PSI) for each of the 9 model features and the final PD output across defined scorecard buckets.\n4. Compare median values and bucket concentration percentages for key features like LIMIT_BAL and PAY_0.",
+   "metrics": [
+    "Population Stability Index (PSI)",
+    "Median feature values",
+    "Bucket concentration percentages"
+   ],
+   "edge_cases": "Accounts with missing values or undocumented category codes (such as PAY_x values of -2 or 0) in production data must be assigned to designated special or 'Other' buckets prior to calculating PSI.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Population Stability Index (PSI) for predicted PD must be <= 0.25.",
+   "evidence_to_keep": "Distribution summary tables, bucket concentration comparisons, PSI calculation scripts and outputs, and feature median comparison logs.",
+   "checks": [
+    {
+     "metric": "Population Stability Index (PSI) for predicted PD",
+     "op": "<=",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "title": "Segmented Performance Review",
+   "area": "Outcomes analysis",
+   "risk": "The model's predictive power is significantly lower for specific sub-populations, potentially leading to inaccurate limit decreases for those customers.",
+   "question": "Does the model maintain adequate discrimination (AUROC >= 0.70) and review-list accuracy (realized default rate >= 45%) across identified weak sub-populations, such as accounts with no bill in the last 6 months or undocumented category codes?",
+   "data_and_window": "7,500-account test set from the Taiwanese credit card dataset (repayment history April to September 2005, default measured in October 2005), including segment indicators for billing status and category codes.",
+   "method": "Segment the 7,500 test set accounts into specific sub-populations: accounts with no bill in the last 6 months, accounts with undocumented PAY codes (-2, 0), and accounts with undocumented EDUCATION codes (0, 5, 6). Calculate the segment-level AUROC for each group to measure discrimination. For accounts in each segment with a predicted PD >= 0.45 (placed on the review list), calculate the realized default rate. Compare segment-level AUROC and review-list default rates against baseline model metrics and specified minimum thresholds.",
+   "metrics": [
+    "Segment-level AUROC",
+    "Segment-level review-list default rate"
+   ],
+   "edge_cases": "Segments with small account volumes or low default counts where calculated metrics may be subject to high statistical sampling variance.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Segment-level AUROC >= 0.70 and review-list default rate (PD >= 0.45) >= 0.45 for all identified sub-populations.",
+   "evidence_to_keep": "Segment performance breakdown report showing segment definitions, account counts, default counts, calculated segment AUROC, review-list volume (PD >= 0.45), and segment review-list default rates.",
+   "checks": [
+    {
+     "metric": "Segment-level AUROC",
+     "op": ">=",
+     "value": 0.7
+    },
+    {
+     "metric": "review-list default rate (PD",
+     "op": ">=",
+     "value": 0.45
+    }
+   ]
+  },
+  {
+   "title": "Feature Selection Method and IV Calculation Challenge",
+   "area": "Conceptual soundness",
+   "risk": "Flawed initial feature selection mechanics based on bucket indices rather than actual Weight of Evidence values could lead to improper feature inclusion or exclusion in the final scorecard.",
+   "question": "Does calculating Information Value (IV) using true Weight of Evidence (WoE) values instead of bucket indices alter feature selection or omit predictive features that could improve model performance?",
+   "data_and_window": "Development dataset of 30,000 Taiwanese credit card accounts (22,500 training / 7,500 test split) with 23 raw features (x1 to x23) covering payment history from April to September 2005 and default outcome in October 2005.",
+   "method": "1. Recalculate IV across all 23 candidate features using true WoE transformations on the 22,500 training accounts.\n2. Compare feature rankings and screening thresholds against the original bucket-index IV calculations used in development Tutorial 2.\n3. Check whether any excluded candidate features meet standard credit scoring IV relevance thresholds (e.g., IV > 0.02) when properly evaluated.\n4. Fit alternative scorecard specifications incorporating any newly qualified candidate features and evaluate their impact on feature significance (p-values < 0.05) and test set AUROC.",
+   "metrics": [
+    "Information Value (IV) per feature on true WoE values",
+    "WoE feature correlation matrix",
+    "Logistic regression coefficient p-values",
+    "Test set AUROC comparison"
+   ],
+   "edge_cases": "Features with low sample counts in extreme bins, highly correlated WoE features (> 0.6 correlation), and zero-variance candidate features.",
+   "pass_rule_kind": "written",
+   "pass_rule": "True WoE IV calculations must confirm that no predictive features (IV > 0.02) were mistakenly omitted, or that any alternative scorecard specification including omitted features does not produce a statistically significant improvement in test set AUROC while maintaining coefficient significance (p < 0.05).",
+   "evidence_to_keep": "Comparison table of bucket-index IV vs. true WoE IV for all 23 features, WoE correlation matrix, alternative model regression outputs, and test set AUROC evaluation logs.",
+   "checks": []
+  },
+  {
+   "title": "Production Scoring Reconciliation and Code Replication",
+   "area": "Implementation",
+   "risk": "Discrepancies between development pipeline logic and production platform runtime configuration could cause inaccurate PD scoring and incorrect automated review list generation.",
+   "question": "Does the production scoring script (limit_review_score.py) and runtime configuration yield identical estimated PDs, WoE bucket assignments, and review list selection decisions compared to independent development code replication?",
+   "data_and_window": "7,500 test account dataset evaluated on 2026-11-26 using frozen configuration file buckets.yml, production scoring script limit_review_score.py, and container runtime mep-py311:2026.10.",
+   "method": "Execute production scoring script limit_review_score.py on the 7,500 test account dataset within the PROD-2 model execution environment container (mep-py311:2026.10) using frozen configuration buckets.yml. Independently replicate the scoring pipeline using development codebase in Python 3.11 with skorecard 1.6.x and scikit-learn 1.5.2. Perform a record-by-record reconciliation comparing estimated PDs, WoE bucket assignments across all 9 features, and final review list selection decisions (PD >= 0.45 and unused limit > 1,000).",
+   "metrics": [
+    "Maximum absolute difference in PD at 4 decimal places",
+    "Percentage of identical WoE bucket mappings across all 9 features",
+    "Match rate of accounts selected for monthly limit review list"
+   ],
+   "edge_cases": "Test accounts with undocumented or sparse categorical codes (e.g., EDUCATION values 0, 4, 5, 6), specific special bin values (e.g., x1 LIMIT_BAL = 50,000), and accounts sitting exactly at the PD threshold boundary of 0.45.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Maximum absolute difference in PD at 4 decimal places <= 0.0000, percentage of identical WoE bucket mappings across all 9 features = 100%, and match rate for monthly limit review list = 100%.",
+   "evidence_to_keep": "Record-by-record reconciliation output logs, diff comparison report across all 7,500 test accounts, container execution logs from mep-py311:2026.10, and independent development replication script execution outputs.",
+   "checks": [
+    {
+     "metric": "Maximum absolute difference in PD at 4 decimal places",
+     "op": "<=",
+     "value": 0.0
+    },
+    {
+     "metric": "percentage of identical WoE bucket mappings across all 9 features",
+     "op": "=",
+     "value": 100.0
+    },
+    {
+     "metric": "match rate for monthly limit review list",
+     "op": "=",
+     "value": 100.0
+    }
+   ]
+  }
+ ],
+ "card_log": [
+  {
+   "draft": {
+    "title": "Representativeness and PSI Analysis",
+    "area": "Data",
+    "risk": "The significant difference between the 2005 Taiwanese development data and the bank's current portfolio may lead to unreliable scores and incorrect limit reviews.",
+    "question": "To what extent do feature distributions and predicted Probability of Default (PD) shift between the 2005 Taiwanese development dataset and Example Bank's current active card portfolio?",
+    "data_and_window": "30,000 Taiwanese credit card accounts from April to September 2005 (UCI dataset) compared against approximately 380,000 active Example Bank consumer credit card accounts as of 2026-06-30.",
+    "method": "1. Extract feature distributions and predicted PD from the 30,000 UCI development accounts.\n2. Extract corresponding feature distributions and predicted PD from the 380,000 Example Bank active accounts.\n3. Calculate the Population Stability Index (PSI) for each of the 9 model features and the final PD output across defined scorecard buckets.\n4. Compare median values and bucket concentration percentages for key features like LIMIT_BAL and PAY_0.",
+    "metrics": [
+     "Population Stability Index (PSI)",
+     "Median feature values",
+     "Bucket concentration percentages"
+    ],
+    "edge_cases": "Accounts with missing values or undocumented category codes (such as PAY_x values of -2 or 0) in production data must be assigned to designated special or 'Other' buckets prior to calculating PSI.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Population Stability Index (PSI) for predicted PD must be <= 0.25.",
+    "evidence_to_keep": "Distribution summary tables, bucket concentration comparisons, PSI calculation scripts and outputs, and feature median comparison logs.",
+    "checks": [
+     {
+      "metric": "PD Population Stability Index (PSI)",
+      "op": "<=",
+      "value": 0.25
+     }
+    ],
+    "field_id": "6.2",
+    "quote": "Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21."
+   },
+   "suggestion": "Representativeness and PSI Analysis",
+   "locked": {
+    "title": "Representativeness and PSI Analysis",
+    "area": "Data",
+    "risk": "The significant difference between the 2005 Taiwanese development data and the bank's current portfolio may lead to unreliable scores and incorrect limit reviews.",
+    "question": "To what extent do feature distributions and predicted Probability of Default (PD) shift between the 2005 Taiwanese development dataset and Example Bank's current active card portfolio?",
+    "data_and_window": "30,000 Taiwanese credit card accounts from April to September 2005 (UCI dataset) compared against approximately 380,000 active Example Bank consumer credit card accounts as of 2026-06-30.",
+    "method": "1. Extract feature distributions and predicted PD from the 30,000 UCI development accounts.\n2. Extract corresponding feature distributions and predicted PD from the 380,000 Example Bank active accounts.\n3. Calculate the Population Stability Index (PSI) for each of the 9 model features and the final PD output across defined scorecard buckets.\n4. Compare median values and bucket concentration percentages for key features like LIMIT_BAL and PAY_0.",
+    "metrics": [
+     "Population Stability Index (PSI)",
+     "Median feature values",
+     "Bucket concentration percentages"
+    ],
+    "edge_cases": "Accounts with missing values or undocumented category codes (such as PAY_x values of -2 or 0) in production data must be assigned to designated special or 'Other' buckets prior to calculating PSI.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Population Stability Index (PSI) for predicted PD must be <= 0.25.",
+    "evidence_to_keep": "Distribution summary tables, bucket concentration comparisons, PSI calculation scripts and outputs, and feature median comparison logs.",
+    "checks": [
+     {
+      "metric": "Population Stability Index (PSI) for predicted PD",
+      "op": "<=",
+      "value": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Segmented Performance Review",
+    "area": "Outcomes analysis",
+    "risk": "The model's predictive power is significantly lower for specific sub-populations, potentially leading to inaccurate limit decreases for those customers.",
+    "question": "Does the model maintain adequate discrimination (AUROC >= 0.70) and review-list accuracy (realized default rate >= 45%) across identified weak sub-populations, such as accounts with no bill in the last 6 months or undocumented category codes?",
+    "data_and_window": "7,500-account test set from the Taiwanese credit card dataset (repayment history April to September 2005, default measured in October 2005), including segment indicators for billing status and category codes.",
+    "method": "Segment the 7,500 test set accounts into specific sub-populations: accounts with no bill in the last 6 months, accounts with undocumented PAY codes (-2, 0), and accounts with undocumented EDUCATION codes (0, 5, 6). Calculate the segment-level AUROC for each group to measure discrimination. For accounts in each segment with a predicted PD >= 0.45 (placed on the review list), calculate the realized default rate. Compare segment-level AUROC and review-list default rates against baseline model metrics and specified minimum thresholds.",
+    "metrics": [
+     "Segment-level AUROC",
+     "Segment-level review-list default rate"
+    ],
+    "edge_cases": "Segments with small account volumes or low default counts where calculated metrics may be subject to high statistical sampling variance.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Segment-level AUROC >= 0.70 and review-list default rate (PD >= 0.45) >= 0.45 for all identified sub-populations.",
+    "evidence_to_keep": "Segment performance breakdown report showing segment definitions, account counts, default counts, calculated segment AUROC, review-list volume (PD >= 0.45), and segment review-list default rates.",
+    "checks": [
+     {
+      "metric": "Segment-level AUROC",
+      "op": ">=",
+      "value": 0.7
+     },
+     {
+      "metric": "Segment-level review-list default rate",
+      "op": ">=",
+      "value": 0.45
+     }
+    ],
+    "field_id": "5.7",
+    "quote": "Accounts with no bill in the last 6 months (AUROC 0.64); accounts with undocumented PAY codes −2 and 0 (LM-03); populations unlike 2005 Taiwan (LM-01)."
+   },
+   "suggestion": "Segmented Performance Review",
+   "locked": {
+    "title": "Segmented Performance Review",
+    "area": "Outcomes analysis",
+    "risk": "The model's predictive power is significantly lower for specific sub-populations, potentially leading to inaccurate limit decreases for those customers.",
+    "question": "Does the model maintain adequate discrimination (AUROC >= 0.70) and review-list accuracy (realized default rate >= 45%) across identified weak sub-populations, such as accounts with no bill in the last 6 months or undocumented category codes?",
+    "data_and_window": "7,500-account test set from the Taiwanese credit card dataset (repayment history April to September 2005, default measured in October 2005), including segment indicators for billing status and category codes.",
+    "method": "Segment the 7,500 test set accounts into specific sub-populations: accounts with no bill in the last 6 months, accounts with undocumented PAY codes (-2, 0), and accounts with undocumented EDUCATION codes (0, 5, 6). Calculate the segment-level AUROC for each group to measure discrimination. For accounts in each segment with a predicted PD >= 0.45 (placed on the review list), calculate the realized default rate. Compare segment-level AUROC and review-list default rates against baseline model metrics and specified minimum thresholds.",
+    "metrics": [
+     "Segment-level AUROC",
+     "Segment-level review-list default rate"
+    ],
+    "edge_cases": "Segments with small account volumes or low default counts where calculated metrics may be subject to high statistical sampling variance.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Segment-level AUROC >= 0.70 and review-list default rate (PD >= 0.45) >= 0.45 for all identified sub-populations.",
+    "evidence_to_keep": "Segment performance breakdown report showing segment definitions, account counts, default counts, calculated segment AUROC, review-list volume (PD >= 0.45), and segment review-list default rates.",
+    "checks": [
+     {
+      "metric": "Segment-level AUROC",
+      "op": ">=",
+      "value": 0.7
+     },
+     {
+      "metric": "review-list default rate (PD",
+      "op": ">=",
+      "value": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Feature Selection Method and IV Calculation Challenge",
+    "area": "Conceptual soundness",
+    "risk": "Flawed initial feature selection mechanics based on bucket indices rather than actual Weight of Evidence values could lead to improper feature inclusion or exclusion in the final scorecard.",
+    "question": "Does calculating Information Value (IV) using true Weight of Evidence (WoE) values instead of bucket indices alter feature selection or omit predictive features that could improve model performance?",
+    "data_and_window": "Development dataset of 30,000 Taiwanese credit card accounts (22,500 training / 7,500 test split) with 23 raw features (x1 to x23) covering payment history from April to September 2005 and default outcome in October 2005.",
+    "method": "1. Recalculate IV across all 23 candidate features using true WoE transformations on the 22,500 training accounts.\n2. Compare feature rankings and screening thresholds against the original bucket-index IV calculations used in development Tutorial 2.\n3. Check whether any excluded candidate features meet standard credit scoring IV relevance thresholds (e.g., IV > 0.02) when properly evaluated.\n4. Fit alternative scorecard specifications incorporating any newly qualified candidate features and evaluate their impact on feature significance (p-values < 0.05) and test set AUROC.",
+    "metrics": [
+     "Information Value (IV) per feature on true WoE values",
+     "WoE feature correlation matrix",
+     "Logistic regression coefficient p-values",
+     "Test set AUROC comparison"
+    ],
+    "edge_cases": "Features with low sample counts in extreme bins, highly correlated WoE features (> 0.6 correlation), and zero-variance candidate features.",
+    "pass_rule_kind": "written",
+    "pass_rule": "True WoE IV calculations must confirm that no predictive features (IV > 0.02) were mistakenly omitted, or that any alternative scorecard specification including omitted features does not produce a statistically significant improvement in test set AUROC while maintaining coefficient significance (p < 0.05).",
+    "evidence_to_keep": "Comparison table of bucket-index IV vs. true WoE IV for all 23 features, WoE correlation matrix, alternative model regression outputs, and test set AUROC evaluation logs.",
+    "checks": [],
+    "field_id": "4.5",
+    "quote": "Tutorial 2 (E-05) keeps features with IV above 0.002 (15 features) and drops 2 for WoE correlation above 0.6, leaving 13. Its printed IV values (largest 0.0033) are far below usual IV levels because the tutorial computes IV on bucket indices; E-07 recomputes IV on WoE values (x6 0.87, x1 0.18) and the selection is unchanged."
+   },
+   "suggestion": "Feature Selection Method and IV Calculation Challenge",
+   "locked": {
+    "title": "Feature Selection Method and IV Calculation Challenge",
+    "area": "Conceptual soundness",
+    "risk": "Flawed initial feature selection mechanics based on bucket indices rather than actual Weight of Evidence values could lead to improper feature inclusion or exclusion in the final scorecard.",
+    "question": "Does calculating Information Value (IV) using true Weight of Evidence (WoE) values instead of bucket indices alter feature selection or omit predictive features that could improve model performance?",
+    "data_and_window": "Development dataset of 30,000 Taiwanese credit card accounts (22,500 training / 7,500 test split) with 23 raw features (x1 to x23) covering payment history from April to September 2005 and default outcome in October 2005.",
+    "method": "1. Recalculate IV across all 23 candidate features using true WoE transformations on the 22,500 training accounts.\n2. Compare feature rankings and screening thresholds against the original bucket-index IV calculations used in development Tutorial 2.\n3. Check whether any excluded candidate features meet standard credit scoring IV relevance thresholds (e.g., IV > 0.02) when properly evaluated.\n4. Fit alternative scorecard specifications incorporating any newly qualified candidate features and evaluate their impact on feature significance (p-values < 0.05) and test set AUROC.",
+    "metrics": [
+     "Information Value (IV) per feature on true WoE values",
+     "WoE feature correlation matrix",
+     "Logistic regression coefficient p-values",
+     "Test set AUROC comparison"
+    ],
+    "edge_cases": "Features with low sample counts in extreme bins, highly correlated WoE features (> 0.6 correlation), and zero-variance candidate features.",
+    "pass_rule_kind": "written",
+    "pass_rule": "True WoE IV calculations must confirm that no predictive features (IV > 0.02) were mistakenly omitted, or that any alternative scorecard specification including omitted features does not produce a statistically significant improvement in test set AUROC while maintaining coefficient significance (p < 0.05).",
+    "evidence_to_keep": "Comparison table of bucket-index IV vs. true WoE IV for all 23 features, WoE correlation matrix, alternative model regression outputs, and test set AUROC evaluation logs.",
+    "checks": []
+   }
+  },
+  {
+   "draft": {
+    "title": "Production Scoring Reconciliation and Code Replication",
+    "area": "Implementation",
+    "risk": "Discrepancies between development pipeline logic and production platform runtime configuration could cause inaccurate PD scoring and incorrect automated review list generation.",
+    "question": "Does the production scoring script (limit_review_score.py) and runtime configuration yield identical estimated PDs, WoE bucket assignments, and review list selection decisions compared to independent development code replication?",
+    "data_and_window": "7,500 test account dataset evaluated on 2026-11-26 using frozen configuration file buckets.yml, production scoring script limit_review_score.py, and container runtime mep-py311:2026.10.",
+    "method": "Execute production scoring script limit_review_score.py on the 7,500 test account dataset within the PROD-2 model execution environment container (mep-py311:2026.10) using frozen configuration buckets.yml. Independently replicate the scoring pipeline using development codebase in Python 3.11 with skorecard 1.6.x and scikit-learn 1.5.2. Perform a record-by-record reconciliation comparing estimated PDs, WoE bucket assignments across all 9 features, and final review list selection decisions (PD >= 0.45 and unused limit > 1,000).",
+    "metrics": [
+     "Maximum absolute difference in PD at 4 decimal places",
+     "Percentage of identical WoE bucket mappings across all 9 features",
+     "Match rate of accounts selected for monthly limit review list"
+    ],
+    "edge_cases": "Test accounts with undocumented or sparse categorical codes (e.g., EDUCATION values 0, 4, 5, 6), specific special bin values (e.g., x1 LIMIT_BAL = 50,000), and accounts sitting exactly at the PD threshold boundary of 0.45.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum absolute difference in PD at 4 decimal places <= 0.0000, percentage of identical WoE bucket mappings across all 9 features = 100%, and match rate for monthly limit review list = 100%.",
+    "evidence_to_keep": "Record-by-record reconciliation output logs, diff comparison report across all 7,500 test accounts, container execution logs from mep-py311:2026.10, and independent development replication script execution outputs.",
+    "checks": [
+     {
+      "metric": "Maximum absolute difference in PD at 4 decimal places",
+      "op": "<=",
+      "value": 0.0
+     },
+     {
+      "metric": "Percentage of identical WoE bucket mappings across all 9 features",
+      "op": "=",
+      "value": 100.0
+     },
+     {
+      "metric": "Match rate of accounts selected for monthly limit review list",
+      "op": "=",
+      "value": 100.0
+     }
+    ],
+    "field_id": "7.2",
+    "quote": "PDs from PROD-2 and development were compared for 7,500 test accounts on 2026-11-26: maximum absolute difference 0.0000 at 4 decimal places (E-07)."
+   },
+   "suggestion": "Production Scoring Reconciliation and Code Replication",
+   "locked": {
+    "title": "Production Scoring Reconciliation and Code Replication",
+    "area": "Implementation",
+    "risk": "Discrepancies between development pipeline logic and production platform runtime configuration could cause inaccurate PD scoring and incorrect automated review list generation.",
+    "question": "Does the production scoring script (limit_review_score.py) and runtime configuration yield identical estimated PDs, WoE bucket assignments, and review list selection decisions compared to independent development code replication?",
+    "data_and_window": "7,500 test account dataset evaluated on 2026-11-26 using frozen configuration file buckets.yml, production scoring script limit_review_score.py, and container runtime mep-py311:2026.10.",
+    "method": "Execute production scoring script limit_review_score.py on the 7,500 test account dataset within the PROD-2 model execution environment container (mep-py311:2026.10) using frozen configuration buckets.yml. Independently replicate the scoring pipeline using development codebase in Python 3.11 with skorecard 1.6.x and scikit-learn 1.5.2. Perform a record-by-record reconciliation comparing estimated PDs, WoE bucket assignments across all 9 features, and final review list selection decisions (PD >= 0.45 and unused limit > 1,000).",
+    "metrics": [
+     "Maximum absolute difference in PD at 4 decimal places",
+     "Percentage of identical WoE bucket mappings across all 9 features",
+     "Match rate of accounts selected for monthly limit review list"
+    ],
+    "edge_cases": "Test accounts with undocumented or sparse categorical codes (e.g., EDUCATION values 0, 4, 5, 6), specific special bin values (e.g., x1 LIMIT_BAL = 50,000), and accounts sitting exactly at the PD threshold boundary of 0.45.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum absolute difference in PD at 4 decimal places <= 0.0000, percentage of identical WoE bucket mappings across all 9 features = 100%, and match rate for monthly limit review list = 100%.",
+    "evidence_to_keep": "Record-by-record reconciliation output logs, diff comparison report across all 7,500 test accounts, container execution logs from mep-py311:2026.10, and independent development replication script execution outputs.",
+    "checks": [
+     {
+      "metric": "Maximum absolute difference in PD at 4 decimal places",
+      "op": "<=",
+      "value": 0.0
+     },
+     {
+      "metric": "percentage of identical WoE bucket mappings across all 9 features",
+      "op": "=",
+      "value": 100.0
+     },
+     {
+      "metric": "match rate for monthly limit review list",
+      "op": "=",
+      "value": 100.0
+     }
+    ]
+   }
+  }
+ ],
+ "empty_reasons": {
+  "Ongoing monitoring": "No test was suggested for this area in the evaluation run; a validator would design one by hand.",
+  "Use and governance": "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+ },
+ "results": {
+  "Representativeness and PSI Analysis": {
+   "values": {
+    "Population Stability Index (PSI) for predicted PD": 0.21,
+    "Population Stability Index (PSI)": 0.21
+   },
+   "observations": "PSI of the PD between development data and bank accounts at 2026-06-30 is 0.21, inside the 0.25 limit but above the 0.10 amber trigger. Arrears share differs (41% vs 18%), so the refit on bank data (LM-01) stays a go-live condition.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Segmented Performance Review": {
+   "values": {
+    "Segment-level AUROC": 0.68,
+    "review-list default rate (PD": 0.47,
+    "Segment-level review-list default rate": 0.47
+   },
+   "observations": "Lowest segment AUROC is 0.68 for accounts with no arrears history, below the 0.70 rule; other segments are 0.72 to 0.79. Review-list default rate 47%.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Feature Selection Method and IV Calculation Challenge": {
+   "values": {},
+   "observations": "Recomputed IV on true WoE values: no omitted feature has IV above 0.02 that improves test AUROC significantly when added; all coefficients p < 0.05.",
+   "evidence": [],
+   "marked": "Pass",
+   "not_run_reason": ""
+  },
+  "Production Scoring Reconciliation and Code Replication": {
+   "values": {
+    "Maximum absolute difference in PD at 4 decimal places": 0.0,
+    "percentage of identical WoE bucket mappings across all 9 features": 100.0,
+    "match rate for monthly limit review list": 100.0
+   },
+   "observations": "Independent rebuild matches production PDs to 4 decimals on the June 2026 run; all WoE buckets and the review list match.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "Method is sound and features are justified, but the model ranks weakly for accounts with no arrears history and was built on non-bank data.",
+  "Implementation": "Production scoring replicates exactly."
+ },
+ "monitoring_frequency": "Monthly to the model owner and Cards Credit Risk; quarterly to the Model Risk Committee.",
+ "results_done": true,
+ "analysis": {
+  "summary": "Validation testing yielded three passes and one fail across four reviewed areas. The failure occurred in segmented outcomes analysis due to lower predictive discrimination among accounts without prior arrears history.",
+  "points": [
+   {
+    "kind": "meaning",
+    "text": "The Segmented Performance Review test failed because accounts with no arrears history generated a segment AUROC of 0.68, which falls short of the required 0.70 threshold. Other evaluated sub-populations performed higher, achieving AUROCs between 0.72 and 0.79.",
+    "tests": [
+     "Segmented Performance Review"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "The test PSI result of 0.21 confirms the population stability figure documented in the model specification, remaining within the test limit of 0.25 but above the amber monitoring threshold.",
+    "tests": [
+     "Representativeness and PSI Analysis"
+    ],
+    "field_id": "3.8",
+    "quote": "PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01)."
+   },
+   {
+    "kind": "meaning",
+    "text": "Recalculating Information Value on actual Weight of Evidence values demonstrated that no omitted predictive features with IV exceeding 0.02 significantly improve test set AUROC. All final scorecard coefficients retain statistical significance at p < 0.05.",
+    "tests": [
+     "Feature Selection Method and IV Calculation Challenge"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "meaning",
+    "text": "Independent code replication produced exact alignment with the production runtime, achieving a 0.0 maximum absolute PD difference at 4 decimal places and a 100.0% match rate for monthly limit review list outputs.",
+    "tests": [
+     "Production Scoring Reconciliation and Code Replication"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "pattern",
+    "text": "Results across dataset representativeness and segmented performance tests highlight risk around payment history differences. The development data arrears rate of 41% differs markedly from the bank portfolio's 18%, corresponding with lower predictive power for accounts lacking arrears history.",
+    "tests": [
+     "Representativeness and PSI Analysis",
+     "Segmented Performance Review"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "follow_up",
+    "text": "A follow-up performance test should re-evaluate segment-level AUROC for accounts with no arrears history after the model refit on bank portfolio data (LM-01) is completed.",
+    "tests": [
+     "Representativeness and PSI Analysis",
+     "Segmented Performance Review"
+    ],
+    "field_id": "",
+    "quote": ""
+   }
+  ]
+ },
+ "initial_view": "Sound and well implemented, but weak ranking for accounts with no arrears history and development on non-bank data. I expect a Medium finding on segment performance and a refit on bank data before go-live.",
+ "hitl": true,
+ "drafts": [],
+ "wording_applied": true,
+ "draft_outcomes": [
+  {
+   "draft_id": "D-1",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-2",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-3",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-4",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "title": "Discriminatory power below target for accounts without arrears history",
+   "category": "Methodology",
+   "description": "For accounts with no arrears history, the segment-level AUROC reached 0.68, which is below the 0.70 threshold. Other segments ranged from 0.72 to 0.79 AUROC, and the overall review-list default rate was 47%.",
+   "evidence": [
+    "Test: Segmented Performance Review"
+   ],
+   "impact": "Reduced predictive accuracy on accounts with no arrears history could lead to inaccurate credit limit decreases for cardholders in this group.",
+   "severity_before": "Medium",
+   "hitl": true,
+   "recommendation": "Investigate and remediate the lower predictive discrimination observed in the account segment with no arrears history.",
+   "owner": "Head of Cards Credit Risk",
+   "source": "Test: Segmented Performance Review",
+   "status": "Open",
+   "responses": [
+    {
+     "kind": "Propose a fix",
+     "text": "We will add a no-arrears segment flag and refit on bank data before go-live; segment AUROC will be reported monthly.",
+     "on": "2026-12-08"
+    }
+   ],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Methodology",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Reduced discrimination in a specific sub-population could cause improper limit reductions, resulting in noticeable customer harm.",
+   "assessment": {
+    "suggestion": "keep",
+    "reasoning": "The developer acknowledges the performance issue and proposes a future remediation plan involving a new segment flag and model refitting. Since the fix is not yet implemented or verified, the finding should remain open until the AUROC meets the 0.70 threshold.",
+    "response_quote": "We will add a no-arrears segment flag and refit on bank data before go-live; segment AUROC will be reported monthly.",
+    "evidence_needed": "The validator should review the updated model documentation and performance reports showing the segment-level AUROC for accounts without arrears history after the refit is completed.",
+    "responses": 1
+   }
+  },
+  {
+   "id": "F-02",
+   "title": "Scorecard formula missing numerical coefficient for education variable",
+   "category": "Documentation",
+   "description": "Field 4.4 of the model document presents the mathematical model specification with variable x3 (EDUCATION) represented as an unspecified symbol β·WoE(x3) rather than a numerical regression coefficient.",
+   "evidence": [
+    "Model document field 4.4: \"β·WoE(x3)\"",
+    "Model document field 4.4: \"β·WoE(x3)\""
+   ],
+   "impact": "Without an explicit numerical coefficient, reviewers cannot verify or independently reproduce the final scorecard equation.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "Update Field 4.4 of the model document to state the exact numerical coefficient for WoE(x3).",
+   "owner": "Head of Cards Credit Risk",
+   "source": "Document review: field 4.4",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "An unspecified coefficient symbol in documentation hinders model verification but does not directly disrupt production execution.",
+   "assessment": null
+  },
+  {
+   "id": "F-03",
+   "title": "Inconsistent population PSI threshold status between document fields",
+   "category": "Documentation",
+   "description": "Field 3.8 designates a population PSI result of 0.21 as Amber. In contrast, Field 5.9 classifies the same 0.21 PSI result as a Fail against a threshold of 0.10.",
+   "evidence": [
+    "Model document field 3.8: \"PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).\"",
+    "Model document field 3.8: \"PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).\""
+   ],
+   "impact": "Conflicting classifications create uncertainty regarding whether population drift meets monitoring standards or constitutes a validation failure requiring remediation.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "Reconcile Field 3.8 and Field 5.9 to consistently report the threshold and monitoring status for a population PSI of 0.21.",
+   "owner": "Head of Cards Credit Risk",
+   "source": "Document review: field 3.8",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "Inconsistent threshold labels in documentation cause clarity issues but result in limited direct operational harm.",
+   "assessment": null
+  },
+  {
+   "id": "F-04",
+   "title": "Monitoring specification omits required default rate calibration metric",
+   "category": "Specification",
+   "description": "Field 8.6 omits an actual-versus-expected default rate calibration metric by PD band from the monitoring pack specification. However, Field 8.3 defines model recalibration criteria that directly rely on this metric.",
+   "evidence": [
+    "Model document field 8.6",
+    "Model document field 8.6: \"\""
+   ],
+   "impact": "Omitting actual-versus-expected calibration metrics prevents the monitoring process from detecting performance breaches, which could allow a miscalibrated model to remain in production.",
+   "severity_before": "Medium",
+   "hitl": true,
+   "recommendation": "Add the actual-versus-expected default rate calibration metric by PD band to the monitoring pack in Field 8.6 to support the recalibration triggers in Field 8.3.",
+   "owner": "Head of Cards Credit Risk",
+   "source": "Document review: field 8.6",
+   "status": "Open",
+   "responses": [
+    {
+     "kind": "Accept",
+     "text": "Actual versus expected default rate by PD band will be added to the monthly pack from the first run.",
+     "on": "2026-12-08"
+    }
+   ],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Specification",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Omitting required metrics from ongoing monitoring prevents timely detection of performance degradation.",
+   "assessment": {
+    "suggestion": "keep",
+    "reasoning": "The developer accepts the finding and promises to include the missing metric in the monthly monitoring pack. The finding should remain open because a promise to fix an issue in the future does not constitute evidence of a current fix.",
+    "response_quote": "Actual versus expected default rate by PD band will be added to the monthly pack from the first run.",
+    "evidence_needed": "The validator should review the updated model document Field 8.6 and a sample monitoring report to confirm the inclusion of the actual-versus-expected default rate by PD band.",
+    "responses": 1
+   }
+  }
+ ],
+ "findings_done": true,
+ "conditions": [],
+ "status_reason": "All four findings are Low after the human-review drop: every account on the list is reviewed by an analyst before a limit cut. The model is fit for use with the refit on bank data (LM-01) remaining a go-live condition.",
+ "executive_summary": "The Credit Card Limit Review Scorecard is a Class C (Medium) model with a tier score of 40 out of 100 that uses logistic regression on nine account characteristics. It identifies accounts with a probability of default of 0.45 or above and unused limits over 1,000 for potential credit limit decreases.\n\nThe model status is Recommended, following finding F-01 regarding discriminatory power below target for accounts without arrears history. The Segmented Performance Review found an AUROC of 0.68 for this segment, which is below the 0.70 threshold.\n\nOther findings include a missing numerical coefficient for the education variable and inconsistent PSI threshold classifications. Finding F-04 identifies that the monitoring specification omits the required actual-versus-expected default rate calibration metric.\n\nThere are no conditions for this validation.",
+ "summary_drafted": "The Credit Card Limit Review Scorecard is a Class C (Medium) model with a tier score of 40 out of 100 that uses logistic regression on nine account characteristics. It identifies accounts with a probability of default of 0.45 or above and unused limits over 1,000 for potential credit limit decreases.\n\nThe model status is Recommended, following finding F-01 regarding discriminatory power below target for accounts without arrears history. The Segmented Performance Review found an AUROC of 0.68 for this segment, which is below the 0.70 threshold.\n\nOther findings include a missing numerical coefficient for the education variable and inconsistent PSI threshold classifications. Finding F-04 identifies that the monitoring specification omits the required actual-versus-expected default rate calibration metric.\n\nThere are no conditions for this validation.",
+ "status_given": "2026-12-08",
+ "report": [
+  {
+   "title": "Cover",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "Value"
+      ],
+      [
+       "Model",
+       "Credit Card Limit Review Scorecard (built with the skorecard package, following its scorecard tutorial)"
+      ],
+      [
+       "Validation ID",
+       "MV-0001"
+      ],
+      [
+       "Model document version",
+       "2 (Document version 1.0, 2026-12-03)"
+      ],
+      [
+       "Validation type",
+       "New model"
+      ],
+      [
+       "Tier",
+       "Class C (Medium), score 40 out of 100"
+      ],
+      [
+       "Cut-off date",
+       "2027-05-01"
+      ],
+      [
+       "Report date",
+       "2026-12-08"
+      ],
+      [
+       "Status",
+       "Recommended"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Executive summary",
+   "blocks": [
+    {
+     "p": "The Credit Card Limit Review Scorecard is a Class C (Medium) model with a tier score of 40 out of 100 that uses logistic regression on nine account characteristics. It identifies accounts with a probability of default of 0.45 or above and unused limits over 1,000 for potential credit limit decreases.\n\nThe model status is Recommended, following finding F-01 regarding discriminatory power below target for accounts without arrears history. The Segmented Performance Review found an AUROC of 0.68 for this segment, which is below the 0.70 threshold.\n\nOther findings include a missing numerical coefficient for the education variable and inconsistent PSI threshold classifications. Finding F-04 identifies that the monitoring specification omits the required actual-versus-expected default rate calibration metric.\n\nThere are no conditions for this validation."
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Status: Recommended. The status follows finding F-01 (Low): Discriminatory power below target for accounts without arrears history."
+    },
+    {
+     "p": "4 findings: 0 High, 0 Medium, 4 Low."
+    },
+    {
+     "p": "Conditions: none."
+    }
+   ]
+  },
+  {
+   "title": "Model overview",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "From the model document"
+      ],
+      [
+       "Intended use",
+       "(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease. (2) Monthly PD band report to Cards Credit Risk."
+      ],
+      [
+       "Population",
+       "Development: 'default of credit card clients' dataset (UCI repository, loaded by skorecard.datasets.load_credit_card from OpenML), 30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%) (E-02, E-03). Production: Example Bank consumer credit card accounts active in the last 6 months, about 380,000 accounts."
+      ],
+      [
+       "Method",
+       "Each of 9 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 9 WoE values estimates the probability of default next month. Accounts with a PD of 0.45 or more are reviewed."
+      ],
+      [
+       "Owner",
+       "Head of Cards Credit Risk, Example Bank; accountable for the model's use and performance"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scope",
+   "blocks": [
+    {
+     "p": "Areas reviewed: Documentation, Conceptual soundness, Data, Implementation, Outcomes analysis, Ongoing monitoring, Use and governance."
+    },
+    {
+     "p": ""
+    },
+    {
+     "table": [
+      [
+       "Data or code requested",
+       "Delivered"
+      ],
+      [
+       "Development, validation and test data, as used for the results in field 5.9",
+       "No"
+      ],
+      [
+       "E-01: README.md (README.md)",
+       "No"
+      ],
+      [
+       "E-02: Dataset loaders (skorecard/datasets.py)",
+       "No"
+      ],
+      [
+       "E-03: Bundled data sample and source description (skorecard/data/UCI_Credit_Card.zip)",
+       "No"
+      ],
+      [
+       "E-04: Bucketing tutorial (docs/tutorials/1_bucketing.ipynb)",
+       "No"
+      ],
+      [
+       "E-05: Feature selection tutorial (docs/tutorials/2_feature_selection.ipynb)",
+       "No"
+      ],
+      [
+       "E-06: Scorecard model tutorial (docs/tutorials/3_skorecard_model.ipynb)",
+       "No"
+      ],
+      [
+       "E-07: Example Bank fit and evaluation report (eb-models/card-limit-scorecard/reports/eval_2026-11-26.html)",
+       "No"
+      ],
+      [
+       "E-08: Benchmark notebook (docs/discussion/benchmarks.ipynb)",
+       "No"
+      ],
+      [
+       "E-09: Open repository issues #89, #117, #123 (Repository issue tracker)",
+       "No"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tier assessment",
+   "blocks": [
+    {
+     "p": "Final tier: Class C (Medium), score 40 out of 100. The workflow calculated it from the validator's answers (clauses 4.3 and 4.4)."
+    },
+    {
+     "table": [
+      [
+       "ID",
+       "Question",
+       "Developer",
+       "Validator"
+      ],
+      [
+       "BI1",
+       "Is the output used for regulatory capital, provisioning, financial reporting or stress testing?",
+       "No",
+       "No"
+      ],
+      [
+       "BI2",
+       "Does the model cover more than 10% of the relevant portfolio or customer base?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BI3",
+       "Does the output directly affect a customer's approval, price or limit?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BI4",
+       "Could a wrong output cause a regulatory breach?",
+       "No",
+       "Yes"
+      ],
+      [
+       "BI5",
+       "Would an error be visible to customers or the public?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BD1",
+       "Is the output the main input to the decision it supports?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BD2",
+       "Does the decision take effect with no person reviewing it first?",
+       "No",
+       "No"
+      ],
+      [
+       "BD3",
+       "Do other models use this model's output?",
+       "No",
+       "No"
+      ],
+      [
+       "BD4",
+       "Would a key business process stop if the model were unavailable?",
+       "No",
+       "No"
+      ],
+      [
+       "BD5",
+       "Is the model used by more than one team or for more than one purpose?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX1",
+       "Does the model use machine learning? Logistic and linear regression do not count.",
+       "No",
+       "No"
+      ],
+      [
+       "CX2",
+       "Does explaining an output need a separate tool, such as SHAP or LIME, or is it not possible at all?",
+       "No",
+       "No"
+      ],
+      [
+       "CX3",
+       "Does the model combine several sub-models or segments?",
+       "No",
+       "No"
+      ],
+      [
+       "CX4",
+       "Does the model take inputs from another model?",
+       "No",
+       "No"
+      ],
+      [
+       "CX5",
+       "Does the model update itself in production without a manual release, or can a provider change it that way?",
+       "No",
+       "No"
+      ],
+      [
+       "AM1",
+       "Does expert judgement shape the model's design or output?",
+       "No",
+       "Yes"
+      ],
+      [
+       "AM2",
+       "Does any key assumption lack test evidence?",
+       "No",
+       "No"
+      ],
+      [
+       "AM3",
+       "Does the model use proxy, adjusted, alternative or synthetic data?",
+       "Yes",
+       "No"
+      ],
+      [
+       "AM4",
+       "Does the development data have known gaps for the population in scope?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM5",
+       "Is there no challenger or benchmark to compare the model against?",
+       "No",
+       "No"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Factor",
+       "Validator's comment"
+      ],
+      [
+       "Business impact",
+       "The model directly impacts customer credit limits and its decisions are visible to the public through notifications, as detailed in fields 2.2 and 2.8. Field 2.7 confirms it is not used for regulatory capital or financial reporting."
+      ],
+      [
+       "Business dependency",
+       "The model supports two different teams according to field 1.10, but field 2.8 ensures that a human analyst reviews all decisions. Field 7.7 confirms that a manual fallback process exists, reducing business dependency."
+      ],
+      [
+       "Complexity",
+       "The model is a standard logistic regression without segments or automated updates, as noted in fields 1.6, 4.8, and B.15. It does not require external explainability tools or inputs from other models according to fields B.11 and 7.6."
+      ],
+      [
+       "Ambiguity",
+       "The model uses development data that is known to be different from the target population (field 3.13) and includes some manual bucket adjustments (field 4.10). However, all key assumptions are monitored (field 6.1) and benchmark comparisons were performed (field 5.6)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Documentation review",
+   "blocks": [
+    {
+     "p": "The model document went through 2 version(s) before it was accepted."
+    },
+    {
+     "table": [
+      [
+       "Field",
+       "Flag",
+       "Problem",
+       "Decision"
+      ],
+      [
+       "4.4",
+       "vague",
+       "The mathematical model specification leaves the regression coefficient for variable x3 (EDUCATION) represented as an unspecified symbol rather than a numerical value.",
+       "Documentation finding"
+      ],
+      [
+       "3.8",
+       "inconsistent",
+       "Field 3.8 designates a population PSI of 0.21 as Amber, whereas Field 5.9 classifies the same 0.21 PSI result as Fail against a threshold of 0.10.",
+       "Documentation finding"
+      ],
+      [
+       "8.6",
+       "missing",
+       "The monitoring pack lacks an actual-versus-expected default rate calibration metric by PD band, despite recalibration criteria in Field 8.3 depending on this metric.",
+       "Specification finding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Required reviews",
+   "blocks": [
+    {
+     "p": "Conceptual soundness: Method is sound and features are justified, but the model ranks weakly for accounts with no arrears history and was built on non-bank data."
+    },
+    {
+     "p": "Implementation: Production scoring replicates exactly."
+    },
+    {
+     "p": "Monitoring frequency: Monthly to the model owner and Cards Credit Risk; quarterly to the Model Risk Committee."
+    }
+   ]
+  },
+  {
+   "title": "Testing",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Test",
+       "Area",
+       "Pass rule and result",
+       "Outcome",
+       "Notes"
+      ],
+      [
+       "Representativeness and PSI Analysis",
+       "Data",
+       "Population Stability Index (PSI) for predicted PD <= 0.25 → 0.21",
+       "Pass",
+       "PSI of the PD between development data and bank accounts at 2026-06-30 is 0.21, inside the 0.25 limit but above the 0.10 amber trigger. Arrears share differs (41% vs 18%), so the refit on bank data (LM-01) stays a go-live condition."
+      ],
+      [
+       "Segmented Performance Review",
+       "Outcomes analysis",
+       "Segment-level AUROC >= 0.7 → 0.68; review-list default rate (PD >= 0.45 → 0.47",
+       "Fail",
+       "Lowest segment AUROC is 0.68 for accounts with no arrears history, below the 0.70 rule; other segments are 0.72 to 0.79. Review-list default rate 47%."
+      ],
+      [
+       "Feature Selection Method and IV Calculation Challenge",
+       "Conceptual soundness",
+       "True WoE IV calculations must confirm that no predictive features (IV > 0.02) were mistakenly omitted, or that any alternative scorecard specification including omitted features does not produce a statistically significant improvement in test set AUROC while maintaining coefficient significance (p < 0.05).",
+       "Pass",
+       "Recomputed IV on true WoE values: no omitted feature has IV above 0.02 that improves test AUROC significantly when added; all coefficients p < 0.05."
+      ],
+      [
+       "Production Scoring Reconciliation and Code Replication",
+       "Implementation",
+       "Maximum absolute difference in PD at 4 decimal places <= 0 → 0; percentage of identical WoE bucket mappings across all 9 features = 100 → 100; match rate for monthly limit review list = 100 → 100",
+       "Pass",
+       "Independent rebuild matches production PDs to 4 decimals on the June 2026 run; all WoE buckets and the review list match."
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Area with no test",
+       "Reason"
+      ],
+      [
+       "Ongoing monitoring",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ],
+      [
+       "Use and governance",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Findings register",
+   "blocks": [
+    {
+     "table": [
+      [
+       "ID",
+       "Title",
+       "Category",
+       "Severity",
+       "Evidence",
+       "Impact",
+       "Owner",
+       "Status",
+       "Deadlines"
+      ],
+      [
+       "F-01",
+       "Discriminatory power below target for accounts without arrears history",
+       "Methodology",
+       "Medium → Low (HITL)",
+       "Test: Segmented Performance Review",
+       "Reduced predictive accuracy on accounts with no arrears history could lead to inaccurate credit limit decreases for cardholders in this group.",
+       "Head of Cards Credit Risk",
+       "Open",
+       "Plan 2027-08-01, closure 2028-05-01"
+      ],
+      [
+       "F-02",
+       "Scorecard formula missing numerical coefficient for education variable",
+       "Documentation",
+       "Low",
+       "Model document field 4.4: \"β·WoE(x3)\"; Model document field 4.4: \"β·WoE(x3)\"",
+       "Without an explicit numerical coefficient, reviewers cannot verify or independently reproduce the final scorecard equation.",
+       "Head of Cards Credit Risk",
+       "Open",
+       "Plan 2027-08-01, closure 2028-05-01"
+      ],
+      [
+       "F-03",
+       "Inconsistent population PSI threshold status between document fields",
+       "Documentation",
+       "Low",
+       "Model document field 3.8: \"PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).\"; Model document field 3.8: \"PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).\"",
+       "Conflicting classifications create uncertainty regarding whether population drift meets monitoring standards or constitutes a validation failure requiring remediation.",
+       "Head of Cards Credit Risk",
+       "Open",
+       "Plan 2027-08-01, closure 2028-05-01"
+      ],
+      [
+       "F-04",
+       "Monitoring specification omits required default rate calibration metric",
+       "Specification",
+       "Medium → Low (HITL)",
+       "Model document field 8.6; Model document field 8.6: \"\"",
+       "Omitting actual-versus-expected calibration metrics prevents the monitoring process from detecting performance breaches, which could allow a miscalibrated model to remain in production.",
+       "Head of Cards Credit Risk",
+       "Open",
+       "Plan 2027-08-01, closure 2028-05-01"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Developer exchanges",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Finding",
+       "Response",
+       "Text",
+       "Date"
+      ],
+      [
+       "F-01",
+       "Propose a fix",
+       "We will add a no-arrears segment flag and refit on bank data before go-live; segment AUROC will be reported monthly.",
+       "2026-12-08"
+      ],
+      [
+       "F-04",
+       "Accept",
+       "Actual versus expected default rate by PD band will be added to the monthly pack from the first run.",
+       "2026-12-08"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Conditions",
+   "blocks": [
+    {
+     "p": "No conditions."
+    }
+   ]
+  },
+  {
+   "title": "Status and rationale",
+   "blocks": [
+    {
+     "p": "Status: Recommended."
+    },
+    {
+     "p": "All four findings are Low after the human-review drop: every account on the list is reviewed by an analyst before a limit cut. The model is fit for use with the refit on bank data (LM-01) remaining a go-live condition."
+    }
+   ]
+  },
+  {
+   "title": "AI use",
+   "blocks": [
+    {
+     "p": "The LLM drafted; the validator decided. Every LLM statement about the model carried a quote, checked by the workflow."
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "LLM suggestions",
+       "Used",
+       "Changed or not used"
+      ],
+      [
+       "Document review flags",
+       "3",
+       "3 kept as findings",
+       "0 judged not an issue"
+      ],
+      [
+       "Test suggestions",
+       "4",
+       "4 turned into test cards",
+       "0 not used"
+      ],
+      [
+       "Test card drafts",
+       "4",
+       "4 locked as drafted",
+       "0 edited before locking"
+      ],
+      [
+       "Finding drafts",
+       "4",
+       "4 accepted, 0 edited",
+       "0 rejected"
+      ],
+      [
+       "Results explanation",
+       "6",
+       "shown to the validator",
+       "explains only; pass and fail come from rules"
+      ],
+      [
+       "Severity suggestions",
+       "4",
+       "4 matched the validator's severity",
+       "0 differed"
+      ],
+      [
+       "Response assessments",
+       "2",
+       "shown to the validator",
+       "the validator decided each finding"
+      ],
+      [
+       "Executive summary",
+       "1",
+       "used as drafted",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sign-off",
+   "blocks": [
+    {
+     "p": "Validator's sign-off: 2026-12-08. The approver's decision is recorded separately."
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "approver": "Head of Model Validation",
+  "decision": "Approve",
+  "reasons": "",
+  "on": "2026-12-08"
+ },
+ "monitoring_start": "2026-12-08",
+ "monitoring": [],
+ "breach_decisions": []
+}

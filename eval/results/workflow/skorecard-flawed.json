@@ -1,0 +1,79 @@
+{
+ "rules": [
+  "3.3 Observation window is blank.",
+  "E-11, cited in 4.4, is not in Annex C."
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates default probabilities to identify accounts for credit limit review, as stated in 2.1: \"The scorecard estimates each account's probability of default next month, so that accounts with a high probability are reviewed for a limit decrease.\"",
+    "field_id": "2.1",
+    "quote": "The scorecard estimates each account's probability of default next month, so that accounts with a high probability are reviewed for a limit decrease."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses weight-of-evidence transformation and logistic regression, described in 4.1: \"A logistic regression on the 13 WoE values estimates the probability of default next month.\"",
+    "field_id": "4.1",
+    "quote": "A logistic regression on the 13 WoE values estimates the probability of default next month."
+   },
+   {
+    "label": "Data",
+    "text": "The model was trained on public data containing \"30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%)\" (2.4).",
+    "field_id": "2.4",
+    "quote": "30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%)"
+   },
+   {
+    "label": "Who uses it",
+    "text": "The primary operational users are \"Cards Credit Risk (limit review) and Cards Customer Management (customer contact)\" (1.10).",
+    "field_id": "1.10",
+    "quote": "Cards Credit Risk (limit review) and Cards Customer Management (customer contact)"
+   },
+   {
+    "label": "Known limits",
+    "text": "A key limitation noted in 6.2 is that \"Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21.\"",
+    "field_id": "6.2",
+    "quote": "Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "4.1",
+    "kind": "inconsistent",
+    "quote": "A logistic regression on the 13 WoE values estimates the probability of default next month.",
+    "problem": "Field 4.1 states that 13 WoE values are used in the logistic regression, which disagrees with field 4.4.",
+    "question": "Why does field 4.1 specify 13 WoE values when the final model formula in field 4.4 contains only 9 features?"
+   },
+   {
+    "field_id": "4.4",
+    "kind": "unsupported",
+    "quote": "β·WoE(x3), with coefficients from E-06 cell 11 (x3 coefficient in E-11 table 1).",
+    "problem": "The model specification uses an undefined coefficient symbol β for x3 and references evidence E-11 which is missing from field C.1.",
+    "question": "What is the numerical coefficient value for feature x3, and where is reference E-11 documented?"
+   },
+   {
+    "field_id": "4.9",
+    "kind": "unsupported",
+    "quote": "The PDs are well calibrated to observed default rates.",
+    "problem": "Field 4.9 claims the model is well calibrated without presenting any numerical evidence or test metrics.",
+    "question": "What statistical test results and metrics support the claim that the model PDs are well calibrated?"
+   },
+   {
+    "field_id": "4.10",
+    "kind": "vague",
+    "quote": "Some expert judgement was applied during bucketing where appropriate.",
+    "problem": "The statement lacks specific details on which features were bucketed using expert judgement and what criteria were used.",
+    "question": "Which specific variables were adjusted using expert judgement, and what precise logic or business rules were applied?"
+   },
+   {
+    "field_id": "7.3",
+    "kind": "vague",
+    "quote": "Data is extracted monthly and checked before scoring.",
+    "problem": "The input feed process provides no details on source tables, data structures, or specific automated quality checks.",
+    "question": "What specific input data tables are extracted, and what data quality validation checks are executed prior to scoring?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

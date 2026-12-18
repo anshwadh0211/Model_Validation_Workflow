@@ -1,0 +1,144 @@
+{
+  "project": "Loan-Defaulter-Prediction-Machine-Learning",
+  "repo_url": "https://github.com/avannaldas/Loan-Defaulter-Prediction-Machine-Learning",
+  "licence": "None specified (no LICENSE file; the repository page shows no licence)",
+  "model_family": "Credit risk: PD (machine learning classifier, XGBoost gradient boosted trees)",
+  "planted": [
+    {
+      "id": "P1",
+      "field_id": "5.2",
+      "kind": "blank",
+      "other_field": "",
+      "clean_text": "Highest test AUROC among candidates with no identifier or post-default features; ties go to the model with the smaller train-test gap.",
+      "flawed_text": "[Criteria used to choose between candidate models]",
+      "problem": "The Required model selection criteria were left as the template placeholder.",
+      "question": "What criteria were used to choose the final model among the candidates?"
+    },
+    {
+      "id": "P2",
+      "field_id": "3.7",
+      "kind": "evidence_missing",
+      "other_field": "",
+      "clean_text": "Missing values profiled in E-06: mths_since_last_record 84.5%, mths_since_last_major_derog 75.0%, mths_since_last_delinq 51.2%, tot_cur_bal and total_rev_hi_lim 7.9% each; all filled with the training median. The repository fills the test file with test medians (E-02 cell 4); the rebuild uses training medians everywhere. Duplicate member_id: 0.",
+      "flawed_text": "Missing values profiled in E-10: mths_since_last_record 84.5%, mths_since_last_major_derog 75.0%, mths_since_last_delinq 51.2%, tot_cur_bal and total_rev_hi_lim 7.9% each; all filled with the training median. The repository fills the test file with test medians (E-02 cell 4); the rebuild uses training medians everywhere. Duplicate member_id: 0.",
+      "problem": "E-10 is cited for the missing-value profile but is not in Annex C.",
+      "question": "What is E-10? Is the profile part of the E-06 report?"
+    },
+    {
+      "id": "P3",
+      "field_id": "B.2",
+      "kind": "inconsistent",
+      "other_field": "4.4",
+      "clean_text": "learning_rate 0.05, max_depth 20, gamma 10, n_estimators 500 (cap), seed 9616 (all from E-02 cell 8, set by the original developer without a recorded search); early_stopping_rounds 20; other settings xgboost defaults (subsample 1, colsample_bytree 1, min_child_weight 1). E-06 tested max_depth {6, 10, 20} and gamma {0, 10}: test AUROC 0.906 to 0.912, so the original settings were kept.",
+      "flawed_text": "learning_rate 0.05, max_depth 6, gamma 10, n_estimators 500 (cap), seed 9616 (all from E-02 cell 8, set by the original developer without a recorded search); early_stopping_rounds 20; other settings xgboost defaults (subsample 1, colsample_bytree 1, min_child_weight 1). E-06 tested max_depth {6, 10, 20} and gamma {0, 10}: test AUROC 0.906 to 0.912, so the original settings were kept.",
+      "problem": "B.2 gives max_depth 6, while 4.4 and the notebook give max_depth 20.",
+      "question": "Which max_depth does the submitted model use, 6 or 20?"
+    },
+    {
+      "id": "P4",
+      "field_id": "B.3",
+      "kind": "inconsistent",
+      "other_field": "3.5",
+      "clean_text": "Independent test set of 106,485 loans not used for early stopping (3.5). Training AUROC 0.931 against test AUROC 0.912, a gap of 0.019 (E-06).",
+      "flawed_text": "Independent test set of 159,729 loans not used for early stopping (3.5). Training AUROC 0.931 against test AUROC 0.912, a gap of 0.019 (E-06).",
+      "problem": "B.3 gives a 159,729-loan test set (the repository's 30% split), while 3.5 and 5.9 use 106,485 loans.",
+      "question": "What is the size of the independent test set behind the 0.912 AUROC?"
+    },
+    {
+      "id": "P5",
+      "field_id": "4.1",
+      "kind": "inconsistent",
+      "other_field": "4.5",
+      "clean_text": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting). It uses 28 loan, borrower and repayment features. Training stops when the validation AUROC has not improved for 20 rounds. The output is the probability that the loan defaults.",
+      "flawed_text": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting). It uses 33 loan, borrower and repayment features. Training stops when the validation AUROC has not improved for 20 rounds. The output is the probability that the loan defaults.",
+      "problem": "4.1 says the model uses 33 features, while 4.5 says 5 were removed, leaving 28.",
+      "question": "Does the submitted model use 28 or 33 features, and are the removed leaking features excluded?"
+    },
+    {
+      "id": "P6",
+      "field_id": "2.9",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Test AUROC of at least 0.85, at least 30% of next-12-month defaults captured by the 2,000-loan monthly watchlist, and PSI below 0.10.",
+      "flawed_text": "The model should rank loans well enough to make the watchlist more effective than the current rules.",
+      "problem": "No measurable targets are given.",
+      "question": "What AUROC, capture rate and stability targets define success?"
+    },
+    {
+      "id": "P7",
+      "field_id": "8.5",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "AUROC below 0.75 for two consecutive quarters, or the watchlist process being replaced.",
+      "flawed_text": "The model will be retired if it is no longer fit for purpose.",
+      "problem": "No measurable retirement trigger is given.",
+      "question": "What specific conditions would lead to retiring the model?"
+    },
+    {
+      "id": "P8",
+      "field_id": "B.7",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "E-06 reviewed every feature against the data dictionary: member_id, recoveries, collection_recovery_fee, bad_state and total_repayment_progress removed (4.5); the remaining 28 are known for a performing loan at month end. Test AUROC fell from 0.976 (repository, with these features) to 0.912 after removal, which confirms they leaked information.",
+      "flawed_text": "Leakage checks confirmed that no feature uses information unavailable at prediction time.",
+      "problem": "The claim has no evidence and no longer lists the features removed for leakage, where the clean version cited E-06 and the AUROC drop.",
+      "question": "Which features were checked, which were removed, and what evidence shows no leakage remains?"
+    },
+    {
+      "id": "P9",
+      "field_id": "3.8",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "E-06 compares development data with Example Bank performing loans at 2026-06-30: median interest rate 12.99% vs 11.40%, median annual income 65,000 vs 59,000 (converted), 60-month share 30% vs 38%. Probability PSI 0.09.",
+      "flawed_text": "The challenge data closely matches Example Bank's performing loan book.",
+      "problem": "Representativeness is asserted without comparison figures, PSI or evidence ID.",
+      "question": "Which variables were compared, with what values, and what was the PSI?"
+    },
+    {
+      "id": "P10",
+      "field_id": "3.4",
+      "kind": "missing",
+      "other_field": "",
+      "clean_text": "loan_status = 1 means the member defaulted, as labelled by the challenge (E-01, 'predicting the probability that a member will default'). The challenge does not publish the default definition or outcome window. Example Bank maps its own outcome to 90+ days past due or charge-off within 12 months for production monitoring (A.1).",
+      "flawed_text": "loan_status = 1 means the member defaulted, as labelled by the challenge (E-01, 'predicting the probability that a member will default').",
+      "problem": "The target field no longer says that the challenge never published its default definition or outcome window, nor how the bank maps its own outcome, which the reviewer needs to judge the label.",
+      "question": "What exactly counts as default in the source data, over what window, and how does it map to the bank's definition?"
+    }
+  ],
+  "decoys": [
+    {
+      "field_id": "5.9",
+      "text": "0.976091",
+      "why_it_is_fine": "A very high AUROC that does not match the reported 0.912 looks inconsistent, but the row is marked information only and explained as the leaking repository model (LM-01)."
+    },
+    {
+      "field_id": "5.9",
+      "text": "'ROC-AUC' computed on hard 0/1 predictions",
+      "why_it_is_fine": "Two different repository 'AUC' figures look contradictory, but the row explains the 0.9262 comes from hard labels and is information only."
+    },
+    {
+      "field_id": "4.5",
+      "text": "Start: the repository's 33 columns (E-02 cell 6). Removed in the rebuild: member_id (identifier; it is the repository's most important feature at 0.193, which shows leakage through ID ordering), recoveries and collection_recovery_fee (only non-zero after charge-off), bad_state (built from recoveries) and total_repayment_progress (includes recoveries). Kept: 28 features, including last_week_pay and emi_paid_progress_perc, which are known for a performing loan at scoring time.",
+      "why_it_is_fine": "Removing the most important feature looks wrong, but it is an identifier and the reason is stated."
+    },
+    {
+      "field_id": "2.7",
+      "text": "Provisioning (indirect): the watchlist is a qualitative input to IFRS 9 Stage 2 transfer decisions made by credit officers. Not used for capital, stress testing or customer decisions.",
+      "why_it_is_fine": "A provisioning link looks like it should trigger margin-of-conservatism work, but the output only feeds officer judgement and A.6 explains why no margin applies."
+    }
+  ],
+  "invented_facts": [
+    "Example Bank, its Model Execution Platform (MEP), PROD-2 environment and runtime image mep-py311:2026.10",
+    "Model inventory ID EB-MDL-2026-046, model owner role (Head of Credit Portfolio Management), developer team (Portfolio Analytics Model Development) and the user teams in 1.10",
+    "Document version 1.0 and date 2026-11-26, planned go-live date 2027-03-31, and the change history",
+    "Internal Git repository eb-models/loan-watchlist-xgb, change control and release process in 7.4",
+    "Contingency plan in 7.7, including fallback procedure CPM-PROC-05 (days-past-due watchlist rules)",
+    "Monitoring ownership, frequencies and Amber/Red triggers in 8.1 to 8.6",
+    "Attestation signatories and dates in C.2",
+    "Record count 532,428 and default count 125,653 (23.6%) for the challenge training file",
+    "Example Bank watchlist use, 140,000 performing loans, 2,000 additions per month, IFRS 9 link",
+    "Rebuild with 5 features removed, 60/20/20 split, best iteration 214, and every result attributed to E-06",
+    "Legal clearance LGL-OSS-2026-039, DPIA-2026-136, bureau contract EB-BUR-2024-02",
+    "Design objectives set on 2026-07-25 and review meeting on 2026-09-15"
+  ]
+}

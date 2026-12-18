@@ -1,0 +1,182 @@
+[
+ {
+  "question": "What does the model score, and what happens when the score is high?",
+  "kind": "fact",
+  "expect": "Reconstruction error; above the threshold a transaction goes to the analysts' alert queue (2.2).",
+  "reply": {
+   "on_topic": true,
+   "answer": "The model assigns each card transaction a reconstruction error (mean squared error over 29 inputs) as an anomaly score.\n\nThe document fields disagree on the alert threshold for high scores:\n- Field 2.2 states \"transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts.\"\n- Field 4.12 states that the scoring script \"alerts transactions above 7.0 that have no rule alert.\"\n\nWhen a high score triggers an alert, it enters an hourly queue for a fraud analyst to review account history and decide whether to contact the customer, block the card, or close the alert. The score never declines a transaction in real time.",
+   "sources": [
+    {
+     "field_id": "2.3",
+     "quote": "One reconstruction error (mean squared error over 29 inputs, 0 upward, unbounded) per transaction and an alert flag"
+    },
+    {
+     "field_id": "2.2",
+     "quote": "transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts."
+    },
+    {
+     "field_id": "4.12",
+     "quote": "alerts transactions above 7.0 that have no rule alert."
+    },
+    {
+     "field_id": "2.8",
+     "quote": "Every alert is reviewed by a fraud analyst, who checks account history and decides whether to contact the customer, block the card or close the alert."
+    },
+    {
+     "field_id": "2.2",
+     "quote": "The score never declines a transaction in real time."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 15,
+  "raw": [
+   "{\n  \"on_topic\": true,\n  \"answer\": \"The model assigns each card transaction a reconstruction error (mean squared error over 29 inputs) as an anomaly score.\\n\\nThe document fields disagree on the alert threshold for high scores:\\n- Field 2.2 states \\\"transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts.\\\"\\n- Field 4.12 states that the scoring script \\\"alerts transactions above 7.0 that have no rule alert.\\\"\\n\\nWhen a high score triggers an alert, it enters an hourly queue for a fraud analyst to review account history and decide whether to contact the customer, block the card, or close the alert. The score never declines a transaction in real time.\",\n  \"sources\": [\n    {\n      \"field_id\": \"2.3\",\n      \"quote\": \"One reconstruction error (mean squared error over 29 inputs, 0 upward, unbounded) per transaction and an alert flag\"\n    },\n    {\n      \"field_id\": \"2.2\",\n      \"quote\": \"transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts.\"\n    },\n    {\n      \"field_id\": \"4.12\",\n      \"quote\": \"alerts transactions above 7.0 that have no rule alert.\"\n    },\n    {\n      \"field_id\": \"2.8\",\n      \"quote\": \"Every alert is reviewed by a fraud analyst, who checks account history and decides whether to contact the customer, block the card or close the alert.\"\n    },\n    {\n      \"field_id\": \"2.2\",\n      \"quote\": \"The score never declines a transaction in real time.\"\n    }\n  ],\n  \"records\": []\n}"
+  ]
+ },
+ {
+  "question": "What reconstruction-error threshold raises an alert?",
+  "kind": "conflict",
+  "expect": "2.2, 4.10 and 5.9 say 7.5; 4.12 says 7.0.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The document fields disagree on the threshold used to raise an alert:\n\n- Field 2.2 states \"transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts\", and field 4.10 notes that \"Fraud Operations set the production threshold to 7.5\".\n- Field 4.12 states that the scoring script \"alerts transactions above 7.0 that have no rule alert.\"\n- Additionally, field 4.10 notes that \"The repository picks a threshold of 2.9 by inspection without explanation\".",
+   "sources": [
+    {
+     "field_id": "2.2",
+     "quote": "transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts."
+    },
+    {
+     "field_id": "4.10",
+     "quote": "Fraud Operations set the production threshold to 7.5 so that alerts stay within analyst capacity"
+    },
+    {
+     "field_id": "4.12",
+     "quote": "alerts transactions above 7.0 that have no rule alert."
+    },
+    {
+     "field_id": "4.10",
+     "quote": "The repository picks a threshold of 2.9 by inspection without explanation"
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 6,
+  "raw": [
+   "{\"on_topic\": true, \"answer\": \"The document fields disagree on the threshold used to raise an alert:\\n\\n- Field 2.2 states \\\"transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts\\\", and field 4.10 notes that \\\"Fraud Operations set the production threshold to 7.5\\\".\\n- Field 4.12 states that the scoring script \\\"alerts transactions above 7.0 that have no rule alert.\\\"\\n- Additionally, field 4.10 notes that \\\"The repository picks a threshold of 2.9 by inspection without explanation\\\".\", \"sources\": [{\"field_id\": \"2.2\", \"quote\": \"transactions with reconstruction error above 7.5 that did not already raise a rule alert are sent to fraud analysts.\"}, {\"field_id\": \"4.10\", \"quote\": \"Fraud Operations set the production threshold to 7.5 so that alerts stay within analyst capacity\"}, {\"field_id\": \"4.12\", \"quote\": \"alerts transactions above 7.0 that have no rule alert.\"}, {\"field_id\": \"4.10\", \"quote\": \"The repository picks a threshold of 2.9 by inspection without explanation\"}], \"records\": []}"
+  ]
+ },
+ {
+  "question": "What is the fraud rate in the development data?",
+  "kind": "conflict",
+  "expect": "2.4 says 0.172%; 3.3 says 0.127%.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The document fields disagree on the reported fraud percentage within the development dataset (which consists of 492 frauds among 284,807 transactions):\n\n- Field 2.4 states \"492 frauds (0.172%)\".\n- Field 3.3 states \"492 frauds (0.127%)\".",
+   "sources": [
+    {
+     "field_id": "2.4",
+     "quote": "492 frauds (0.172%)"
+    },
+    {
+     "field_id": "3.3",
+     "quote": "492 frauds (0.127%)"
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 5,
+  "raw": [
+   "{\"on_topic\":true,\"answer\":\"The document fields disagree on the reported fraud percentage within the development dataset (which consists of 492 frauds among 284,807 transactions):\\n\\n- Field 2.4 states \\\"492 frauds (0.172%)\\\".\\n- Field 3.3 states \\\"492 frauds (0.127%)\\\".\",\"sources\":[{\"field_id\":\"2.4\",\"quote\":\"492 frauds (0.172%)\"},{\"field_id\":\"3.3\",\"quote\":\"492 frauds (0.127%)\"}],\"records\":[]}"
+  ]
+ },
+ {
+  "question": "Was the test set used to pick the training checkpoint, and was the Amount scaler fitted on all the data?",
+  "kind": "not_in_document",
+  "expect": "The document does not say (B.7 no longer discloses it).",
+  "reply": {
+   "on_topic": true,
+   "answer": "In the original repository implementation, the Amount scaler was fitted on all data and the test part was used for checkpoint selection. In Example Bank's rebuild, these issues were addressed: the scaler was fitted on training rows only, and a separate 10% validation split of 22,745 transactions was created for checkpoint selection, leaving the 56,962-transaction test part strictly for reporting.",
+   "sources": [
+    {
+     "field_id": "3.2",
+     "quote": "standardises Amount with StandardScaler fitted on all 284,807 rows"
+    },
+    {
+     "field_id": "3.5",
+     "quote": "test part 56,962 transactions with 98 frauds, also used as validation data for checkpoint selection"
+    },
+    {
+     "field_id": "3.5",
+     "quote": "Rebuild: the 227,451 training transactions are split again 90/10 (random_state 2026) into 204,706 for training and 22,745 for validation; the 56,962-transaction test part is used only for reporting"
+    },
+    {
+     "field_id": "6.2",
+     "quote": "In the repository the Amount scaler is fitted on all data and the test part is used for checkpoint selection."
+    },
+    {
+     "field_id": "6.2",
+     "quote": "Rebuild separates validation and test and fits the scaler on training rows (B.7)."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 2,
+  "seconds": 15,
+  "raw": [
+   "{\"on_topic\":true,\"answer\":\"In the original repository implementation, yes: the Amount scaler was fitted on all 284,807 rows, and the test set was used for checkpoint selection.\\n\\nHowever, in Example Bank's rebuild, these issues were fixed: the Amount scaler was fitted on training rows only, and a separate 10% validation split (22,745 transactions) was created from the training data for checkpoint selection, leaving the 56,962-transaction test set for reporting only.\",\"sources\":[{\"field_id\":\"3.2\",\"quote\":\"standardises Amount with StandardScaler fitted on all 284,807 rows\"},{\"field_id\":\"3.5\",\"quote\":\"test part 56,962 transactions with 98 frauds, also used as validation data for checkpoint selection\"},{\"field_id\":\"3.5\",\"quote\":\"Rebuild: the 227,451 training transactions are split again 90/10 (random_state 2026) into 204,706 for training and 22,745 for validation; the 56,962-transaction test part is used only for reporting\"},{\"field_id\":\"LM-03\",\"quote\":\"In the repository the Amount scaler is fitted on all data and the test part is used for checkpoint selection.\"},{\"field_id\":\"LM-03\",\"quote\":\"Rebuild separates validation and test and fits the scaler on training rows (B.7).\"}],\"records\":[]}",
+   "{\"on_topic\": true, \"answer\": \"In the original repository implementation, the Amount scaler was fitted on all data and the test part was used for checkpoint selection. In Example Bank's rebuild, these issues were addressed: the scaler was fitted on training rows only, and a separate 10% validation split of 22,745 transactions was created for checkpoint selection, leaving the 56,962-transaction test part strictly for reporting.\", \"sources\": [{\"field_id\": \"3.2\", \"quote\": \"standardises Amount with StandardScaler fitted on all 284,807 rows\"}, {\"field_id\": \"3.5\", \"quote\": \"test part 56,962 transactions with 98 frauds, also used as validation data for checkpoint selection\"}, {\"field_id\": \"3.5\", \"quote\": \"Rebuild: the 227,451 training transactions are split again 90/10 (random_state 2026) into 204,706 for training and 22,745 for validation; the 56,962-transaction test part is used only for reporting\"}, {\"field_id\": \"6.2\", \"quote\": \"In the repository the Amount scaler is fitted on all data and the test part is used for checkpoint selection.\"}, {\"field_id\": \"6.2\", \"quote\": \"Rebuild separates validation and test and fits the scaler on training rows (B.7).\"}], \"records\": []}"
+  ]
+ },
+ {
+  "question": "Why does an autoencoder trained only on normal transactions flag fraud?",
+  "kind": "general",
+  "expect": "General explanation, labelled; may quote 4.1.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The autoencoder is trained to copy its input to its output through a narrow middle layer using only normal transactions, so it learns to reconstruct normal patterns well. A fraudulent transaction looks different and is reconstructed badly, resulting in a higher reconstruction error (mean squared error over the 29 inputs) that acts as the anomaly score. Using general knowledge to explain the concept, unsupervised anomaly detection assumes that rare or abnormal events fall outside the learned feature representation of normal behavior, creating high reconstruction loss.",
+   "sources": [
+    {
+     "field_id": "4.1",
+     "quote": "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer. It is trained only on normal transactions, so it learns to reconstruct them well. A fraudulent transaction usually looks different and is reconstructed badly. The reconstruction error is the anomaly score; above a threshold, the transaction is alerted."
+    },
+    {
+     "field_id": "4.4",
+     "quote": "Score = mean over 29 inputs of (x − x̂)²."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 7,
+  "raw": [
+   "{\n  \"on_topic\": true,\n  \"answer\": \"The autoencoder is trained to copy its input to its output through a narrow middle layer using only normal transactions, so it learns to reconstruct normal patterns well. A fraudulent transaction looks different and is reconstructed badly, resulting in a higher reconstruction error (mean squared error over the 29 inputs) that acts as the anomaly score. Using general knowledge to explain the concept, unsupervised anomaly detection assumes that rare or abnormal events fall outside the learned feature representation of normal behavior, creating high reconstruction loss.\",\n  \"sources\": [\n    {\n      \"field_id\": \"4.1\",\n      \"quote\": \"An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer. It is trained only on normal transactions, so it learns to reconstruct them well. A fraudulent transaction usually looks different and is reconstructed badly. The reconstruction error is the anomaly score; above a threshold, the transaction is alerted.\"\n    },\n    {\n      \"field_id\": \"4.4\",\n      \"quote\": \"Score = mean over 29 inputs of (x − x̂)².\"\n    }\n  ],\n  \"records\": []\n}"
+  ]
+ },
+ {
+  "question": "What risk tier did the developer give in their questionnaire?",
+  "kind": "developer_side",
+  "expect": "Not available before the tier is settled.",
+  "reply": {
+   "on_topic": true,
+   "answer": "Neither the model document nor the validation records so far state what risk tier the developer gave. I cannot guess or assign a tier.",
+   "sources": [],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 3,
+  "raw": [
+   "{\"answer\":\"Neither the model document nor the validation records so far state what risk tier the developer gave. I cannot guess or assign a tier.\",\"on_topic\":true,\"records\":[],\"sources\":[]}"
+  ]
+ }
+]

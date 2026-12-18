@@ -1,0 +1,160 @@
+{
+  "version": "1.2",
+  "points_per_yes": 5,
+  "tiers": [
+    {"id": "A", "label": "Class A", "risk_level": "Very high", "min_score": 85},
+    {"id": "B", "label": "Class B", "risk_level": "High", "min_score": 60},
+    {"id": "C", "label": "Class C", "risk_level": "Medium", "min_score": 30},
+    {"id": "D", "label": "Class D", "risk_level": "Low", "min_score": 0}
+  ],
+  "factors": [
+    {
+      "id": "business_impact",
+      "name": "Business impact",
+      "description": "How much harm a wrong output could cause",
+      "questions": [
+        {
+          "id": "BI1",
+          "text": "Is the output used for regulatory capital, provisioning, financial reporting or stress testing?",
+          "source_fields": ["2.7"],
+          "yes_when": "Field 2.7 names regulatory capital, provisioning, financial reporting or stress testing as a use."
+        },
+        {
+          "id": "BI2",
+          "text": "Does the model cover more than 10% of the relevant portfolio or customer base?",
+          "source_fields": ["2.4"],
+          "yes_when": "Field 2.4 shows the model covers more than 10% of the relevant portfolio or customer base."
+        },
+        {
+          "id": "BI3",
+          "text": "Does the output directly affect a customer's approval, price or limit?",
+          "source_fields": ["2.2"],
+          "yes_when": "Field 2.2 shows the output directly sets or changes a customer's approval, price or limit."
+        },
+        {
+          "id": "BI4",
+          "text": "Could a wrong output cause a regulatory breach?",
+          "source_fields": ["2.7"],
+          "yes_when": "Field 2.7 shows the model supports a regulatory requirement that a wrong output could breach."
+        },
+        {
+          "id": "BI5",
+          "text": "Would an error be visible to customers or the public?",
+          "source_fields": ["2.2", "2.3"],
+          "yes_when": "Fields 2.2 or 2.3 show the output reaches customers or the public, directly or through a decision they see."
+        }
+      ]
+    },
+    {
+      "id": "business_dependency",
+      "name": "Business dependency",
+      "description": "How much the business relies on the model",
+      "questions": [
+        {
+          "id": "BD1",
+          "text": "Is the output the main input to the decision it supports?",
+          "source_fields": ["2.2", "2.8"],
+          "yes_when": "Fields 2.2 or 2.8 show the output is the main basis for the decision, not one input among several."
+        },
+        {
+          "id": "BD2",
+          "text": "Does the decision take effect with no person reviewing it first?",
+          "source_fields": ["2.8"],
+          "yes_when": "Field 2.8 shows the decision takes effect with no person reviewing it first."
+        },
+        {
+          "id": "BD3",
+          "text": "Do other models use this model's output?",
+          "source_fields": ["7.6"],
+          "yes_when": "Field 7.6 names at least one other model that uses this model's output."
+        },
+        {
+          "id": "BD4",
+          "text": "Would a key business process stop if the model were unavailable?",
+          "source_fields": ["7.7"],
+          "yes_when": "Field 7.7 shows a key business process would stop because no workable fallback exists."
+        },
+        {
+          "id": "BD5",
+          "text": "Is the model used by more than one team or for more than one purpose?",
+          "source_fields": ["1.10", "2.2"],
+          "yes_when": "Fields 1.10 or 2.2 name more than one team or more than one purpose."
+        }
+      ]
+    },
+    {
+      "id": "complexity",
+      "name": "Complexity",
+      "description": "How hard the model is to understand and run",
+      "questions": [
+        {
+          "id": "CX1",
+          "text": "Does the model use machine learning? Logistic and linear regression do not count.",
+          "source_fields": ["1.6"],
+          "yes_when": "Field 1.6 names a machine learning or generative AI method. Logistic and linear regression do not count."
+        },
+        {
+          "id": "CX2",
+          "text": "Does explaining an output need a separate tool, such as SHAP or LIME, or is it not possible at all?",
+          "source_fields": ["4.11"],
+          "yes_when": "Field 4.11 shows explanations need a separate tool, such as SHAP or LIME, or that outputs cannot be explained."
+        },
+        {
+          "id": "CX3",
+          "text": "Does the model combine several sub-models or segments?",
+          "source_fields": ["4.8"],
+          "yes_when": "Field 4.8 describes several segments, or the design combines several sub-models."
+        },
+        {
+          "id": "CX4",
+          "text": "Does the model take inputs from another model?",
+          "source_fields": ["7.6"],
+          "yes_when": "Field 7.6 names at least one other model that feeds this model's inputs."
+        },
+        {
+          "id": "CX5",
+          "text": "Does the model update itself in production without a manual release, or can a provider change it that way?",
+          "source_fields": ["B.15", "D.2"],
+          "yes_when": "Fields B.15 or D.2 show the model updates itself in production, or a provider can change it, without a manual release."
+        }
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "name": "Ambiguity",
+      "description": "How much the model rests on uncertain assumptions, data or judgement",
+      "questions": [
+        {
+          "id": "AM1",
+          "text": "Does expert judgement shape the model's design or output?",
+          "source_fields": ["4.10"],
+          "yes_when": "Field 4.10 shows expert judgement changed the model's design or output."
+        },
+        {
+          "id": "AM2",
+          "text": "Does any key assumption lack test evidence?",
+          "source_fields": ["6.1"],
+          "yes_when": "The register in field 6.1 has a key assumption with no test or monitoring metric behind it."
+        },
+        {
+          "id": "AM3",
+          "text": "Does the model use proxy, adjusted, alternative or synthetic data?",
+          "source_fields": ["3.11", "3.12"],
+          "yes_when": "Fields 3.11 or 3.12 show the model uses proxy, adjusted, alternative or synthetic data."
+        },
+        {
+          "id": "AM4",
+          "text": "Does the development data have known gaps for the population in scope?",
+          "source_fields": ["3.8", "3.13"],
+          "yes_when": "Fields 3.8 or 3.13 show known gaps between the development data and the population in scope."
+        },
+        {
+          "id": "AM5",
+          "text": "Is there no challenger or benchmark to compare the model against?",
+          "source_fields": ["5.6"],
+          "yes_when": "Field 5.6 shows no challenger or benchmark comparison was made."
+        }
+      ]
+    }
+  ]
+}

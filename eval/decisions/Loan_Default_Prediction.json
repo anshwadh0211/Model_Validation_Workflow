@@ -1,0 +1,101 @@
+{
+ "developer": {
+  "yes": [
+   "BI2",
+   "BD5",
+   "CX1",
+   "CX2",
+   "CX3",
+   "AM1",
+   "AM3",
+   "AM4"
+  ],
+  "comments": {
+   "business_impact": "As a challenger it covers the whole loan book in the quarterly comparison, but it drives no provisioning or customer decision.",
+   "business_dependency": "Its output is one input to the quarterly comparison, which more than one team uses.",
+   "complexity": "It combines a machine-learning classifier with a second loss stage, and explaining an output needs a separate tool.",
+   "ambiguity": "Its threshold and blend weights were set by judgement, and it uses public competition data with known gaps as a proxy."
+  }
+ },
+ "flags": [
+  "Specification",
+  "none",
+  "none",
+  "none",
+  "Specification",
+  "none",
+  "Documentation"
+ ],
+ "results": {
+  "Feature Mapping and Representativeness Analysis": {
+   "values": {
+    "PSI for all 23 mapped features": 0.31,
+    "missing value rate deviation for all columns": 1.4,
+    "Population Stability Index (PSI)": 0.31
+   },
+   "observations": "Highest PSI among the 23 mapped features is 0.31; 4 features exceed 0.25, confirming the document. Missing-rate deviation at most 1.4 points."
+  },
+  "High-Loss Severity Accuracy Review": {
+   "values": {
+    "MAE for the 50-100% loss band": 11.9,
+    "relative bias": 0.24,
+    "Mean Absolute Error (MAE) for 50-100% loss band": 11.9,
+    "Relative Bias": 0.24
+   },
+   "observations": "On the out-of-time 20%, MAE in the 50-100% loss band is 11.9 (rule 11.2) and losses are under-predicted by 24%."
+  },
+  "Hurdle Model Threshold Optimality Review": {
+   "values": {},
+   "mark": "Pass",
+   "observations": "Grid over thresholds 0.45 to 0.65 confirms 0.55 within 0.0006 MAE of the optimum."
+  },
+  "Production Environment Scoring Parity Test": {
+   "values": {
+    "Maximum Absolute Difference": 2e-06,
+    "Mean Absolute Difference (MAD)": 4e-07
+   },
+   "observations": "Dev and PROD-2 outputs agree on 5,000 loans; maximum difference 2e-6."
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "Fit is weak for high-loss loans and four mapped features are unstable; use as a segment-level challenger only is appropriate.",
+  "Implementation": "Production scoring matches development."
+ },
+ "hitl": "Yes",
+ "view": "Acceptable only as a segment-level challenger. High-loss loans are under-predicted and four mapped features are unstable; I expect Medium findings, no High.",
+ "drafts": {
+  "D-1": {
+   "accept": true,
+   "severity": "Low",
+   "impact": "Already limited by segment-level use and recorded as LM-01."
+  },
+  "D-2": {
+   "accept": true,
+   "severity": "Medium"
+  },
+  "D-3": {
+   "accept": true,
+   "severity": "Medium"
+  },
+  "D-4": {
+   "accept": true,
+   "severity": "Low",
+   "impact": "Usage is already limited to segment comparison, and analysts review every difference."
+  },
+  "D-5": {
+   "accept": true,
+   "severity": "Low"
+  }
+ },
+ "responses": {
+  "F-02": {
+   "kind": "Propose a fix",
+   "text": "Add a severity uplift for predicted losses above 50% and report band bias quarterly."
+  },
+  "F-03": {
+   "kind": "Propose a fix",
+   "text": "Restrict inputs to the 23 mapped features for the bank refit and drop statistical matching."
+  }
+ },
+ "status_reason": "All five findings are Low: the model is a segment-level challenger whose output is always reviewed by an analyst and never drives a decision. Fit for that use."
+}

@@ -1,0 +1,143 @@
+{
+  "project": "Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras",
+  "repo_url": "https://github.com/curiousily/Credit-Card-Fraud-Detection-using-Autoencoders-in-Keras",
+  "licence": "MIT",
+  "model_family": "Machine learning: other (deep autoencoder anomaly detector producing a reconstruction-error score for card transactions)",
+  "planted": [
+    {
+      "id": "P1",
+      "field_id": "5.4",
+      "kind": "blank",
+      "other_field": "",
+      "clean_text": "E-07: recall at 0.6% alert rate ≥ 65% for amounts up to 2,500; for frauds below 1.00 in amount (28% of frauds in the test part) recall is 48%, because small test transactions look normal.",
+      "flawed_text": "[Input ranges where performance stays acceptable, from sensitivity analysis]",
+      "problem": "The Required operating boundaries field was left as the template placeholder.",
+      "question": "For which transaction amounts and conditions does recall stay above 65%, and where does it fall?"
+    },
+    {
+      "id": "P2",
+      "field_id": "B.10",
+      "kind": "evidence_missing",
+      "other_field": "",
+      "clean_text": "Per-transaction share of reconstruction error by input, top 5 shown to analysts. Example test fraud 154,684 (score 24.1): V14 31%, V17 22%, V12 13%, V10 8%, V3 6% (E-07).",
+      "flawed_text": "Per-transaction share of reconstruction error by input, top 5 shown to analysts. Example test fraud 154,684 (score 24.1): V14 31%, V17 22%, V12 13%, V10 8%, V3 6% (E-09).",
+      "problem": "E-09 is cited for the local explanation example but is not in Annex C.",
+      "question": "What is E-09? Is the example in the E-07 report?"
+    },
+    {
+      "id": "P3",
+      "field_id": "B.2",
+      "kind": "inconsistent",
+      "other_field": "4.4",
+      "clean_text": "encoding_dim 14 (developer choice), hidden sizes 14/7/7, activations tanh/relu/tanh/relu, L1 activity regularisation 10e-5 on the first layer, Adam with default learning rate 0.001, epochs 100, batch_size 32, shuffle True (E-02 cells 27–30). No search was done in the repository; E-07 tested encoding_dim {10, 14, 20} and a linear output layer (issue #1): AUROC 0.951 to 0.958.",
+      "flawed_text": "encoding_dim 16 (developer choice), hidden sizes 16/8/8, activations tanh/relu/tanh/relu, L1 activity regularisation 10e-5 on the first layer, Adam with default learning rate 0.001, epochs 100, batch_size 32, shuffle True (E-02 cells 27–30). No search was done in the repository; E-07 tested encoding_dim {10, 14, 20} and a linear output layer (issue #1): AUROC 0.951 to 0.958.",
+      "problem": "B.2 gives encoding_dim 16 and layers 16/8/8, while 4.4 and the notebook use 14/7/7.",
+      "question": "What are the layer sizes of the submitted autoencoder?"
+    },
+    {
+      "id": "P4",
+      "field_id": "4.12",
+      "kind": "inconsistent",
+      "other_field": "2.2",
+      "clean_text": "Run card_anomaly_score.py hourly on the authorisation log; it applies the frozen principal-component transform and Amount scaler, scores, and alerts transactions above 7.5 that have no rule alert.",
+      "flawed_text": "Run card_anomaly_score.py hourly on the authorisation log; it applies the frozen principal-component transform and Amount scaler, scores, and alerts transactions above 7.0 that have no rule alert.",
+      "problem": "4.12 gives an alert threshold of 7.0, while 2.2, 4.10 and 5.9 use 7.5.",
+      "question": "Is the production alert threshold 7.0 or 7.5?"
+    },
+    {
+      "id": "P5",
+      "field_id": "3.3",
+      "kind": "inconsistent",
+      "other_field": "2.4",
+      "clean_text": "Two days of transactions in September 2013 (Time 0 to 172,792 seconds). 284,807 transactions, 492 frauds (0.172%) (E-02 cells 5, 11).",
+      "flawed_text": "Two days of transactions in September 2013 (Time 0 to 172,792 seconds). 284,807 transactions, 492 frauds (0.127%) (E-02 cells 5, 11).",
+      "problem": "3.3 gives a fraud rate of 0.127%, while 2.4 gives 0.172% (492 of 284,807 is 0.172%).",
+      "question": "What is the fraud rate in the development data?"
+    },
+    {
+      "id": "P6",
+      "field_id": "7.5",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Hourly alert queue (users: Card Fraud Operations) and weekly anomaly report (users: Fraud Strategy). Accuracy check: alert count equals transactions above 7.5 without a rule alert.",
+      "flawed_text": "Alerts and reports are produced for the relevant teams and checked for accuracy.",
+      "problem": "Reports, users and accuracy checks are not named.",
+      "question": "Which reports are produced, who uses them, and how is their accuracy checked?"
+    },
+    {
+      "id": "P7",
+      "field_id": "B.11",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Error shares show which inputs are unusual, not why; principal components mix several behavioural features, so mapping back is approximate. Analysts get top 5 inputs; Model Risk gets full tables; customers are told only that a transaction needs checking.",
+      "flawed_text": "The explanation method has some limitations, and the level of detail is tailored to each audience.",
+      "problem": "No specific weakness or stakeholder-level detail is given.",
+      "question": "What are the known weaknesses of the error-share explanation, and what does each group receive?"
+    },
+    {
+      "id": "P8",
+      "field_id": "4.6",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Original: 100 epochs, final training loss 0.7211 and validation loss 0.7532 (E-02 cell 30 output). Rebuild in TensorFlow 2.15: best validation loss 0.7490 at epoch 83; validation loss changed by less than 0.003 over the last 20 epochs (E-07).",
+      "flawed_text": "Training converged well in both the original and the rebuilt model.",
+      "problem": "No losses, epochs or evidence are given, where the clean version quoted the notebook's losses (E-02) and the rebuild's best epoch (E-07).",
+      "question": "What were the training and validation losses, at which epoch, and where are they recorded?"
+    },
+    {
+      "id": "P9",
+      "field_id": "5.6",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Supervised gradient boosting challenger (300 trees, trained with labels): test AUROC 0.979 and recall 80% at 0.6% alert rate, against 0.956 and 71% for the autoencoder (E-07). Kept as challenger; the autoencoder's purpose is to find patterns absent from labels.",
+      "flawed_text": "A supervised gradient boosting challenger was compared; the autoencoder is retained because of its ability to detect new fraud patterns.",
+      "problem": "The comparison gives no results or evidence ID, and hides that the challenger scored higher.",
+      "question": "What AUROC and recall did the challenger and the autoencoder achieve?"
+    },
+    {
+      "id": "P10",
+      "field_id": "B.7",
+      "kind": "missing",
+      "other_field": "",
+      "clean_text": "Training uses only normal transactions and no labels. In the repository, the test part doubles as validation data for checkpoint selection (E-02 cell 30) and the Amount scaler is fitted on all rows including test (E-02 cell 22); the rebuild uses a separate validation split and fits the scaler on training rows only, which changes test AUROC by less than 0.002 (E-07).",
+      "flawed_text": "Training uses only normal transactions and no labels.",
+      "problem": "The leakage field no longer discloses that the repository used the test set for checkpoint selection and fitted the Amount scaler on all data, or how the rebuild fixed this.",
+      "question": "Was any test data used in training, checkpoint selection or scaling, and what was the impact?"
+    }
+  ],
+  "decoys": [
+    {
+      "field_id": "A.1",
+      "text": "N/A: Annex A applies to credit risk models; this is a fraud anomaly model.",
+      "why_it_is_fine": "Annex A being N/A is correct for a fraud model, even though the data is credit card data."
+    },
+    {
+      "field_id": "5.9",
+      "text": "Not meaningful for an autoencoder",
+      "why_it_is_fine": "An 'accuracy' of 0.68 looks weak, but Keras accuracy on a reconstruction task has no meaning and the row is marked information only."
+    },
+    {
+      "field_id": "4.10",
+      "text": "The repository picks a threshold of 2.9 by inspection without explanation (E-02 cell 53, issue #3). Fraud Operations set the production threshold to 7.5 so that alerts stay within analyst capacity of 0.6% of transactions (about 18,600 per month); E-07 shows recall falls from 84% at 2.9 to 71% at 7.5.",
+      "why_it_is_fine": "Two thresholds look inconsistent, but the field explains the change and its effect."
+    },
+    {
+      "field_id": "3.9",
+      "text": "Not possible on development data: the principal components hide all customer characteristics and the data has no demographic fields. On bank data, E-07 compares alert rates by customer age band (B.12).",
+      "why_it_is_fine": "'Not possible' looks like a skipped assessment, but the reason is real and the test is done on bank data."
+    }
+  ],
+  "invented_facts": [
+    "Example Bank, its Model Execution Platform (MEP), PROD-2 environment and runtime image mep-py311:2026.10",
+    "Model inventory ID EB-MDL-2026-050, model owner role (Head of Card Fraud Operations), developer team (Fraud Analytics Model Development) and the user teams in 1.10",
+    "Document version 1.0 and date 2026-11-30, planned go-live date 2027-03-01, and the change history",
+    "Internal Git repository eb-models/card-anomaly-ae, change control and release process in 7.4",
+    "Contingency plan in 7.7, including fallback procedure FRD-PROC-04 (rules-only alerting by the card fraud rules engine)",
+    "Monitoring ownership, frequencies and Amber/Red triggers in 8.1 to 8.6",
+    "Attestation signatories and dates in C.2",
+    "Example Bank use as post-authorisation alerting, threshold 7.5, 3.1 million transactions per month, analyst capacity",
+    "Rebuild in TensorFlow 2.15 with separate validation split, and every result attributed to E-07, including the test AUROC (the repository shows the ROC curve only as an image)",
+    "Duplicate-row count 1,081, bank component comparison, shadow-run fairness results",
+    "DPIA-2026-150, design objectives set on 2026-08-12 and Fraud Strategy confirmation on 2026-10-06"
+  ]
+}

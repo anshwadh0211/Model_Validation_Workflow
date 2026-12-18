@@ -1,0 +1,65 @@
+{
+ "rules": [
+  "4.2 Theory and rationale is blank.",
+  "E-09, cited in 5.6, is not in Annex C."
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "This model estimates the loss on each loan as a percentage of the loan using an independent method to enable investigation of differences from production estimates.",
+    "field_id": "2.1",
+    "quote": "This model estimates the loss on each loan, as a percentage of the loan, using a different method, so that large differences from the production estimates can be investigated."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses a stage-1 gradient boosting classifier to predict whether a loan incurs loss, followed by a stage-2 blended regressor for loss severity.",
+    "field_id": "4.1",
+    "quote": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss."
+   },
+   {
+    "label": "Data",
+    "text": "The model was developed using a public competition dataset containing anonymised loan features.",
+    "field_id": "2.4",
+    "quote": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 150,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Credit Risk Methodology for challenger analysis and Model Risk Management for monitoring.",
+    "field_id": "1.10",
+    "quote": "Credit Risk Methodology (challenger analysis) and Model Risk Management (monitoring evidence)"
+   },
+   {
+    "label": "Known limits",
+    "text": "All model features are anonymised, creating risk around mapping to bank data and establishing economic rationale.",
+    "field_id": "6.2",
+    "quote": "All features are anonymised."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "2.4",
+    "kind": "inconsistent",
+    "quote": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 150,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07).",
+    "problem": "Field 2.4 states that the development file contains 150,471 loans, which disagrees with field 3.3.",
+    "question": "What is the correct loan count for the development training dataset: 150,471 or 105,471 loans?"
+   },
+   {
+    "field_id": "4.1",
+    "kind": "inconsistent",
+    "quote": "Loans with a probability above 0.5 go to stage 2; all others get a loss of 0.",
+    "problem": "Field 4.1 states that loans with a probability above 0.5 go to stage 2, which disagrees with field 4.4.",
+    "question": "Is the stage-1 decision threshold for passing loans to stage 2 set at 0.50 or 0.55?"
+   },
+   {
+    "field_id": "5.5",
+    "kind": "vague",
+    "quote": "The model responds sensibly to deteriorating conditions.",
+    "problem": "The statement that the model responds sensibly to deteriorating conditions lacks any underlying metrics, test details, or dates.",
+    "question": "What specific scenario tests were conducted to demonstrate forward-looking behaviour, and what were the numerical results?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

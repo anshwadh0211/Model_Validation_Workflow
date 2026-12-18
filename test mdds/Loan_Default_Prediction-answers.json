@@ -1,0 +1,144 @@
+{
+  "project": "Loan_Default_Prediction",
+  "repo_url": "https://github.com/freedomljc/Loan_Default_Prediction",
+  "licence": "BSD-3-Clause",
+  "model_family": "Credit risk: LGD (expected-loss challenger: machine learning default classifier followed by a blended loss-severity regression)",
+  "planted": [
+    {
+      "id": "P1",
+      "field_id": "4.2",
+      "kind": "blank",
+      "other_field": "",
+      "clean_text": "Two-stage (hurdle) models separate the probability of any loss from its size, which suits loss data with many zeros (Cragg, 1971; Bellotti and Crook, 2012, 'Loss given default models incorporating macroeconomic variables', International Journal of Forecasting). Blending different regressors reduces variance; log-transforming a long-tailed loss is standard (README, E-01).",
+      "flawed_text": "[Why this method suits the purpose, citing published research or accepted practice]",
+      "problem": "The Required theory and rationale field was left as the template placeholder.",
+      "question": "Why does a two-stage classifier-plus-regression method suit this loss data, and what research supports it?"
+    },
+    {
+      "id": "P2",
+      "field_id": "5.6",
+      "kind": "evidence_missing",
+      "other_field": "",
+      "clean_text": "Beta regression severity reference (same stage 1): out-of-time MAE 0.471 against 0.447 for the blend (E-07).",
+      "flawed_text": "Beta regression severity reference (same stage 1): out-of-time MAE 0.471 against 0.447 for the blend (E-09).",
+      "problem": "E-09 is cited for the benchmark comparison but is not in Annex C.",
+      "question": "What is E-09? Is the benchmark result in the E-07 report?"
+    },
+    {
+      "id": "P3",
+      "field_id": "4.1",
+      "kind": "inconsistent",
+      "other_field": "4.4",
+      "clean_text": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.55 go to stage 2; all others get a loss of 0. Stage 2: three regressors (support vector regression, Gaussian process regression and gradient boosting regression) each predict the log of the loss, and their back-transformed predictions are blended with weights 0.5, 0.2 and 0.3. Loans whose engineered feature 16 is 1 or more are set to 0 loss.",
+      "flawed_text": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.5 go to stage 2; all others get a loss of 0. Stage 2: three regressors (support vector regression, Gaussian process regression and gradient boosting regression) each predict the log of the loss, and their back-transformed predictions are blended with weights 0.5, 0.2 and 0.3. Loans whose engineered feature 16 is 1 or more are set to 0 loss.",
+      "problem": "4.1 gives a stage-1 threshold of 0.5, while 4.4, B.2 and the code use 0.55.",
+      "question": "Which probability threshold sends a loan to stage 2, 0.5 or 0.55?"
+    },
+    {
+      "id": "P4",
+      "field_id": "B.2",
+      "kind": "inconsistent",
+      "other_field": "4.4",
+      "clean_text": "Stage 1: n_estimators 3,000, max_depth 8 (and 9 for the GP branch), other GBM defaults; threshold 0.55. SVR: C 16, kernel rbf, gamma 0.000122. GP: theta0 1e-3, thetaL 1e-5, thetaU 10, absolute_exponential. GBR: n_estimators 1,300, max_depth 4, subsample 0.5, learning_rate 0.05. Blend 0.5/0.2/0.3. All set by the original developer (E-02); the repository imports GridSearchCV but no search is coded.",
+      "flawed_text": "Stage 1: n_estimators 3,000, max_depth 8 (and 9 for the GP branch), other GBM defaults; threshold 0.55. SVR: C 16, kernel rbf, gamma 0.000122. GP: theta0 1e-3, thetaL 1e-5, thetaU 10, absolute_exponential. GBR: n_estimators 1,300, max_depth 4, subsample 0.5, learning_rate 0.05. Blend 0.5/0.3/0.2. All set by the original developer (E-02); the repository imports GridSearchCV but no search is coded.",
+      "problem": "B.2 gives blend weights 0.5/0.3/0.2 (GP 0.3, GBR 0.2), while 4.1, 4.4 and the code use 0.5/0.2/0.3.",
+      "question": "What are the blend weights for the GP and GBR components?"
+    },
+    {
+      "id": "P5",
+      "field_id": "2.4",
+      "kind": "inconsistent",
+      "other_field": "3.3",
+      "clean_text": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 105,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07). Production: Example Bank unsecured loan book, about 260,000 loans, for challenger comparison only.",
+      "flawed_text": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 150,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07). Production: Example Bank unsecured loan book, about 260,000 loans, for challenger comparison only.",
+      "problem": "2.4 gives 150,471 training loans while 3.3 gives 105,471 (and 9,783 is 9.28% of 105,471, not of 150,471).",
+      "question": "How many loans are in the development training file?"
+    },
+    {
+      "id": "P6",
+      "field_id": "7.3",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Quarter-end extract of 769 mapped features from the feature store. Controls: column count and order check against features.py indices, share of missing values per column within ±2 points of development, and row count against the loan ledger.",
+      "flawed_text": "Features are extracted from the feature store each quarter with standard data quality controls.",
+      "problem": "The controls are not described; 'standard' is not evidence.",
+      "question": "Which checks are run on the quarterly extract, with what tolerances?"
+    },
+    {
+      "id": "P7",
+      "field_id": "5.5",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "E-07: raising the defaulted share from 9.3% to 14% by resampling (downturn proxy) raises predicted mean loss from 0.79 to 1.18 percentage points against a realised 1.23, with MAE 0.58.",
+      "flawed_text": "The model responds sensibly to deteriorating conditions.",
+      "problem": "No scenario, shock size or result is given.",
+      "question": "What downturn scenario was tested, and what were predicted versus realised losses?"
+    },
+    {
+      "id": "P8",
+      "field_id": "B.3",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Out-of-time test of 21,095 loans (3.5). Training MAE 0.381 against out-of-time MAE 0.447, a gap of 0.066; stage-1 training AUROC 0.996 against test 0.988 (E-07).",
+      "flawed_text": "The model does not overfit: out-of-time results are in line with training results.",
+      "problem": "No training or test metrics or evidence ID support the claim.",
+      "question": "What were the training and out-of-time MAE and AUROC values?"
+    },
+    {
+      "id": "P9",
+      "field_id": "4.6",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Original: Python 2.7, scikit-learn 0.14 (2014). Port: Python 3.11, scikit-learn 1.5.2, with GaussianProcess replaced by GaussianProcessRegressor using an equivalent absolute-exponential (Matern ν = 0.5) kernel. GBM classifiers: training deviance decreased monotonically over 3,000 iterations; GP optimiser converged (L-BFGS-B, 41 iterations); SVR converged within the default tolerance (E-07).",
+      "flawed_text": "Original: Python 2.7, scikit-learn 0.14 (2014). Port: Python 3.11, scikit-learn 1.5.2, with GaussianProcess replaced by GaussianProcessRegressor using an equivalent kernel. All components converged.",
+      "problem": "The convergence claim gives no evidence, iteration counts or source, where the clean version cited E-07 for each component.",
+      "question": "What evidence shows each component converged?"
+    },
+    {
+      "id": "P10",
+      "field_id": "7.9",
+      "kind": "missing",
+      "other_field": "",
+      "clean_text": "Open-source code (BSD-3-Clause). Libraries: scikit-learn, numpy, scipy at the versions in 5.3. The original code uses sklearn.gaussian_process.GaussianProcess, sklearn.cross_validation and sklearn.grid_search, all removed from scikit-learn after version 0.20; the port replaces them (4.6) and the replacement is tested by the comparison in 7.2.",
+      "flawed_text": "Open-source code (BSD-3-Clause). Libraries: scikit-learn, numpy, scipy at the versions in 5.3.",
+      "problem": "The third-party field no longer discloses that the original code depends on scikit-learn classes removed after version 0.20, and that the port replaces them.",
+      "question": "Do all original library classes still exist, and if not, what replaced them and how was the replacement tested?"
+    }
+  ],
+  "decoys": [
+    {
+      "field_id": "2.7",
+      "text": "None: the output is used only as a benchmark for the production LGD model's monitoring; it does not feed capital, provisioning, stress testing, financial reporting or any customer decision.",
+      "why_it_is_fine": "A loss model with no regulatory use looks odd, but it is a challenger and 2.2 and 2.6 say so consistently."
+    },
+    {
+      "field_id": "B.8",
+      "text": "Economic rationale cannot be given for individual features because they are anonymised (f1 to f778 in the competition). The strongest stage-1 driver is the engineered difference of two features, which E-07 maps with 0.97 correlation to the bank's 'months since last payment' field.",
+      "why_it_is_fine": "A missing economic rationale looks like a gap, but the reason is genuine, the main driver is mapped, and LM-01 limits the use."
+    },
+    {
+      "field_id": "5.9",
+      "text": "MAE, loss in percentage points (public competition private leaderboard, rank 2 of 677)",
+      "why_it_is_fine": "Rank 2 of 677 sounds like marketing, but it comes straight from the README and the score is backed by the port replication."
+    },
+    {
+      "field_id": "4.7",
+      "text": "The Gaussian process is trained on 70% of defaulted loans (about 6,850) because full training needs more than 96 GB of memory (README). E-07 shows MAE 0.4471 with 70% and 0.4466 with 100% on a 256 GB server, so the approximation costs 0.0005 MAE.",
+      "why_it_is_fine": "Training on part of the data looks like a shortcut, but it is disclosed and its impact is measured."
+    }
+  ],
+  "invented_facts": [
+    "Example Bank, its Model Execution Platform (MEP), PROD-2 environment and runtime image mep-py311:2026.10",
+    "Model inventory ID EB-MDL-2026-047, model owner role (Head of Credit Risk Methodology), developer team (Credit Risk Methodology Model Development) and the user teams in 1.10",
+    "Document version 1.0 and date 2026-11-28, planned go-live date 2027-04-30, and the change history",
+    "Internal Git repository eb-models/el-challenger, change control and release process in 7.4",
+    "Contingency plan in 7.7, including fallback procedure CRM-PROC-09 (challenger comparison skipped for the quarter and noted in the monitoring report)",
+    "Monitoring ownership, frequencies and Amber/Red triggers in 8.1 to 8.6",
+    "Attestation signatories and dates in C.2",
+    "Example Bank challenger use for LGD model EB-MDL-2020-007, 260,000-loan book and 20% investigation trigger",
+    "Defaulted-loan count 9,783 (9.28%) and missing-cell share 2.1%",
+    "Python 3.11 port, out-of-time split, replacement Gaussian process, and every result attributed to E-07 (the repository reports only the private leaderboard score)",
+    "All-zero benchmark MAE 0.81 and beta regression reference",
+    "DPIA-2026-140, design objectives set on 2026-08-01, 256 GB batch server"
+  ]
+}

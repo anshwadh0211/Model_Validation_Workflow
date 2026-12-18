@@ -1,0 +1,81 @@
+{
+  "developer": {
+    "yes": [
+      "BD5",
+      "CX1",
+      "CX2",
+      "CX4",
+      "AM2",
+      "AM3",
+      "AM4"
+    ],
+    "comments": {
+      "business_impact": "It is a prototype on synthetic data and drives no customer, pricing or capital decision.",
+      "business_dependency": "Its scores are shared with more than one team for exploration, with no automatic decision.",
+      "complexity": "It is a graph neural network that takes scores from another model, and its outputs need a separate tool to explain.",
+      "ambiguity": "It was trained only on synthetic data, and key assumptions about the network have no test evidence."
+    }
+  },
+  "flags": [],
+  "results": {
+    "Development vs Production Population Representativeness Analysis": {
+      "values": {
+        "PSI": 0.38,
+        "KS p-value": 0.0001,
+        "PSI per feature": 0.38
+      },
+      "observations": "Simulator versus bank 2025 referred applicants: credit_score PSI 0.38 (means 680 vs 641), KS p-value below 0.001. Matches LM-02; the refit on bank data is required."
+    },
+    "Row-Order Permutation Sensitivity Analysis on Chain Graph": {
+      "values": {
+        "Maximum absolute PD change per borrower": 0.0,
+        "Spearman rank correlation": 1.0,
+        "percentage of borrowers changing decile": 0.0
+      },
+      "observations": "Ten random row orders give identical PDs to 4 decimals."
+    },
+    "GNN Performance Gain over Logistic Regression Benchmark": {
+      "values": {
+        "AUROC": 0.81,
+        "AUPRC": 0.21
+      },
+      "mark": "Fail",
+      "observations": "GraphSAGE test AUROC 0.81 is below the logistic regression benchmark of 0.82 on the same 750 borrowers, so the graph layers add no ranking power on this data."
+    },
+    "Production Re-indexing and ID Mapping Validation": {
+      "values": {},
+      "mark": "Pass",
+      "observations": "All 750 test borrowers map to the same node IDs in PROD-2; maximum PD difference 0.0000 (field 7.2)."
+    }
+  },
+  "conclusions": {
+    "Conceptual soundness": "The graph model does not beat a simple logistic regression and was built on simulated data, so its added complexity is not justified yet.",
+    "Implementation": "Scoring and ID mapping replicate exactly."
+  },
+  "hitl": "Yes",
+  "view": "The graph model does not beat logistic regression and was built on simulated data, so I expect a High finding on conceptual soundness and a refit condition before any use.",
+  "drafts": {
+    "D-1": {
+      "accept": true,
+      "severity": "High"
+    },
+    "D-2": {
+      "accept": true,
+      "severity": "Medium"
+    }
+  },
+  "responses": {
+    "F-01": {
+      "kind": "Propose a fix",
+      "text": "Refit the GraphSAGE model on 2025 referred applicants from bank data and rerun the PSI and KS checks before any production use."
+    },
+    "F-02": {
+      "kind": "Accept",
+      "text": "Agreed. The logistic regression benchmark will be the production model unless the refit GNN beats it on bank data."
+    }
+  },
+  "conditions": {
+    "F-01": "Before go-live, refit the model on bank data and show PSI at most 0.25 and KS p-value at least 0.01 against referred applicants."
+  },
+  "status_reason": "Both findings drop one level because every referral is reviewed by an underwriter. The data finding (F-01) stays Medium, so use is conditional on the refit on bank data; the benchmark finding (F-02) is Low."
+}

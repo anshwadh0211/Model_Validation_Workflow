@@ -1,0 +1,20 @@
+# The look of the app. Colours here, everything else (fonts, glass, spacing) in ui/look.py.
+[theme]
+base = "dark"
+primaryColor = "#258465"
+backgroundColor = "#071B17"
+secondaryBackgroundColor = "#10352B"
+textColor = "#F4F7F5"
+borderColor = "#1F3F37"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+linkColor = "#B7E4CB"
+
+[theme.sidebar]
+backgroundColor = "#05140F"
+secondaryBackgroundColor = "#0B2520"
+textColor = "#F4F7F5"
+borderColor = "#16302A"
+
+[client]
+toolbarMode = "minimal"

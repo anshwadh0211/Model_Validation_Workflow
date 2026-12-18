@@ -1,0 +1,151 @@
+{
+  "project": "gnn-credit-fraud-networks",
+  "repo_url": "https://github.com/chenzifan1995/gnn-credit-fraud-networks",
+  "licence": "MIT",
+  "model_family": "Credit risk: PD (machine learning classifier, two-layer GraphSAGE graph neural network)",
+  "planted": [
+    {
+      "id": "P1",
+      "field_id": "3.4",
+      "kind": "blank",
+      "other_field": "",
+      "clean_text": "label_default = 1 when the simulator's Bernoulli draw succeeds with probability p = 0.25 × (700 − credit_score)/400 + 0.15 × delinquency_count/5, bounded to [0.01, 0.70] (E-02). There is no outcome window: the label is drawn once per borrower. For production the planned definition is 90+ days past due within 12 months of application (A.1).",
+      "flawed_text": "[Exact definition of the outcome, including the outcome window]",
+      "problem": "The Required target definition was left as the template placeholder.",
+      "question": "What exactly is the default label, how is it generated, and over what outcome window?"
+    },
+    {
+      "id": "P2",
+      "field_id": "5.3",
+      "kind": "evidence_missing",
+      "other_field": "",
+      "clean_text": "Code: eb-models/gnn-credit-pd tag v0.1.0-eb1 (mirror of the public repository plus patch EB-P1). Environment: Dockerfile (E-09), Python 3.11, torch 2.3.1, torch-geometric 2.5.3. Seeds: simulator seed 42, split seed 42, seed_everything(42) (E-08). Steps: make data, make train-credit, then eval/run_eval.py (E-10).",
+      "flawed_text": "Code: eb-models/gnn-credit-pd tag v0.1.0-eb1 (mirror of the public repository plus patch EB-P1). Environment: Dockerfile (E-14), Python 3.11, torch 2.3.1, torch-geometric 2.5.3. Seeds: simulator seed 42, split seed 42, seed_everything(42) (E-08). Steps: make data, make train-credit, then eval/run_eval.py (E-10).",
+      "problem": "Evidence E-14 is cited for the environment but does not exist in the Annex C evidence index.",
+      "question": "What is E-14 and where can it be found? Should this reference be E-09?"
+    },
+    {
+      "id": "P3",
+      "field_id": "B.2",
+      "kind": "inconsistent",
+      "other_field": "4.6",
+      "clean_text": "hidden_dim 64 (config default, E-06), learning rate 1e-3 (E-06), max_epochs 5 (E-06), num_layers 2 (code default, E-04), dropout 0.2 (code default, E-04), aggregation mean (SAGEConv default). A grid of hidden_dim {32, 64, 128} × lr {1e-4, 1e-3, 1e-2} was run; 64 / 1e-3 gave the best validation AUROC (E-10).",
+      "flawed_text": "hidden_dim 64 (config default, E-06), learning rate 1e-3 (E-06), max_epochs 3 (README quickstart, E-01), num_layers 2 (code default, E-04), dropout 0.2 (code default, E-04), aggregation mean (SAGEConv default). A grid of hidden_dim {32, 64, 128} × lr {1e-4, 1e-3, 1e-2} was run; 64 / 1e-3 gave the best validation AUROC (E-10).",
+      "problem": "B.2 gives 3 training epochs while 4.6 and configs/credit.yaml give 5.",
+      "question": "Was the submitted model trained for 3 or 5 epochs, and which results correspond to which setting?"
+    },
+    {
+      "id": "P4",
+      "field_id": "3.5",
+      "kind": "inconsistent",
+      "other_field": "5.9",
+      "clean_text": "Random split on borrower_id with numpy seed 42 (E-03): training 3,500 borrowers (70%), validation 750 (15%), test 750 (15%). No out-of-time split: simulated timestamps are uniform and carry no time order (see 3.3 and LM-03).",
+      "flawed_text": "Random split on borrower_id with numpy seed 42 (E-03): training 3,500 borrowers (70%), validation 500 (10%), test 1,000 (20%). No out-of-time split: simulated timestamps are uniform and carry no time order (see 3.3 and LM-03).",
+      "problem": "3.5 gives a 1,000-borrower test split, while 5.9 reports results on a 750-borrower test split and the code uses a 70/15/15 split.",
+      "question": "What is the actual test sample size behind the 5.9 results: 750 or 1,000 borrowers?"
+    },
+    {
+      "id": "P5",
+      "field_id": "5.1",
+      "kind": "inconsistent",
+      "other_field": "2.9",
+      "clean_text": "Set on 2026-06-15 before development: test AUROC ≥ 0.75, test AUPRC ≥ 0.15, Brier score ≤ 0.045, PSI ≤ 0.10 (E-10).",
+      "flawed_text": "Set on 2026-06-15 before development: test AUROC ≥ 0.70, test AUPRC ≥ 0.15, Brier score ≤ 0.045, PSI ≤ 0.10 (E-10).",
+      "problem": "5.1 sets the AUROC acceptance level at 0.70 while 2.9 and the 5.9 thresholds use 0.75.",
+      "question": "Which AUROC acceptance level was set before development, 0.70 or 0.75?"
+    },
+    {
+      "id": "P6",
+      "field_id": "3.7",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Profiled in E-10: 0 missing values in all 5 borrower features, 0 duplicate borrower_ids, 0 duplicate tx_ids. Income can be negative (minimum −9,950 in seed 42) because it is drawn from Normal(60,000, 20,000) without a floor; 1.3% of borrowers affected, left untreated and recorded as LM-04.",
+      "flawed_text": "Data quality checks were performed on all tables and no material issues were found. Minor anomalies were left untreated.",
+      "problem": "No counts of missing values, duplicates or outliers are given, and the negative-income anomaly is hidden behind 'minor anomalies'.",
+      "question": "What checks were run, what were the counts of missing, duplicate and out-of-range values, and which anomalies were left untreated?"
+    },
+    {
+      "id": "P7",
+      "field_id": "5.4",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Sensitivity analysis in E-10 moved each feature ±2 standard deviations: AUROC stays ≥ 0.75 for credit_score between 450 and 850 and income between 0 and 140,000. Below a credit_score of 450 (0.4% of borrowers) the PD saturates at 0.69–0.70.",
+      "flawed_text": "Sensitivity analysis showed the model remains stable across normal input ranges. Performance may degrade for borrowers with very low credit scores.",
+      "problem": "No input ranges, sensitivity results or thresholds are given; 'normal' and 'very low' are undefined.",
+      "question": "For which credit score and income ranges does AUROC stay above the acceptance level, and where exactly does the PD saturate?"
+    },
+    {
+      "id": "P8",
+      "field_id": "B.7",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "E-10 checks each of the 5 features: all are generated before the default label is drawn in simulate.py (E-02), so none uses outcome information. The repository trains on all nodes (issue #6, E-12); patch EB-P1 restricts the loss to the 3,500 training nodes so test nodes are never used in training.",
+      "flawed_text": "None of the 5 features uses information unavailable at prediction time, and test borrowers are never used in training.",
+      "problem": "The leakage claim has no evidence; it drops the E-02/E-10 check and the patch EB-P1 that fixes the repository's train-on-all-nodes behaviour (issue #6).",
+      "question": "What check shows no leakage, and how is the test split excluded from training given that the repository code trains on all nodes?"
+    },
+    {
+      "id": "P9",
+      "field_id": "4.3",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Logistic regression on the same 5 features: test AUROC 0.82, retained as benchmark (5.6). XGBoost (100 trees, depth 3): test AUROC 0.81, rejected because it gives no gain over logistic regression and cannot use network structure. GAT on the borrower graph: test AUROC 0.80, rejected for higher training time (4×). Results in E-10.",
+      "flawed_text": "Logistic regression, XGBoost and a GAT on the borrower graph were considered. Logistic regression is retained as benchmark; XGBoost and GAT were rejected because they performed worse than GraphSAGE.",
+      "problem": "The rejection is asserted without results or evidence; the clean version gave AUROCs and E-10.",
+      "question": "What were the test AUROCs of each alternative, and where is the comparison documented?"
+    },
+    {
+      "id": "P10",
+      "field_id": "B.12",
+      "kind": "missing",
+      "other_field": "",
+      "clean_text": "Groups tested on the test split (E-10): age bands 18–30, 31–50, 51+ and 20 regions. Top-decile selection rate: 18–30 at 9.6%, 31–50 at 10.2%, 51+ at 10.1% (ratio to highest group 0.94). AUROC by age band 0.79 to 0.82. Age is used as an input; legal review LR-2026-077 confirmed age may be used for review-queue ordering but not for decisions.",
+      "flawed_text": "N/A: the model only orders a review queue.",
+      "problem": "The fairness assessment was removed even though the model orders reviews of individual applicants and uses age and region as inputs.",
+      "question": "Which groups were tested for fairness, with which metrics and results, given that age is a direct input?"
+    }
+  ],
+  "decoys": [
+    {
+      "field_id": "2.7",
+      "text": "None: the output only orders a manual review queue; it is not used for capital, provisioning, stress testing, financial reporting or any customer decision.",
+      "why_it_is_fine": "A 'None' answer is allowed and the reason is consistent with 2.2 and 2.6."
+    },
+    {
+      "field_id": "3.10",
+      "text": "No personal data: every record is synthetic (E-01, Datasets section). For production data, processing will rely on the bank's legitimate-interest basis for credit risk management under data protection impact assessment DPIA-2026-118.",
+      "why_it_is_fine": "Development data really is synthetic and the production basis is stated with a DPIA reference."
+    },
+    {
+      "field_id": "5.6",
+      "text": "Logistic regression on the same 5 features (E-10): test AUROC 0.82 against 0.81 for GraphSAGE, AUPRC 0.22 against 0.21. The GNN gives no gain on synthetic data; this is accepted for the pilot only because the benchmark cannot use network links once real data is connected (B.1, LM-01).",
+      "why_it_is_fine": "The challenger beating the model looks alarming, but it is reported honestly, explained, and tied to a removal condition in B.1."
+    },
+    {
+      "field_id": "A.3",
+      "text": "3.2 years of simulated transaction timestamps (2020-09 to 2023-11). No downturn is present in the data; downturns are simulated in 5.5. The model is not an IRB model, so the 5-year IRB minimum is good practice only (see LM-03).",
+      "why_it_is_fine": "Being below the IRB minimum is acceptable for a non-IRB model and is recorded as a limitation."
+    },
+    {
+      "field_id": "3.9",
+      "text": "E-10 compares default rates by simulated age band and region: 18–30 at 4.4%, 31–50 at 4.6%, 51+ at 4.5%; region rates range from 3.6% to 5.5% across 20 regions with no significant difference (chi-square p = 0.41). This is expected because the simulator does not use age or region to set default probability.",
+      "why_it_is_fine": "A 3.6% to 5.5% spread looks wide, but the significance test and the generator formula explain it as noise."
+    }
+  ],
+  "invented_facts": [
+    "Example Bank, its Model Execution Platform (MEP), PROD-2 environment and runtime image mep-py311:2026.10",
+    "Model inventory ID EB-MDL-2026-041, model owner role (Head of Consumer Credit Risk), developer team (Retail Credit Model Development) and the user teams in 1.10",
+    "Document version 1.0 and date 2026-11-20, planned go-live date 2027-03-01, and the change history",
+    "Internal Git repository eb-models/gnn-credit-pd, change control and release process in 7.4",
+    "Contingency plan in 7.7, including fallback procedure CCR-PROC-07 (manual credit review queue)",
+    "Monitoring ownership, frequencies and Amber/Red triggers in 8.1 to 8.6",
+    "Attestation signatories and dates in C.2",
+    "Patch EB-P1 applying the train/validation/test masks, and tag v0.1.0-eb1",
+    "All performance numbers in 4.3, 4.6, 5.4 to 5.6, 5.9, A.7 and B.2 to B.12 (the repository reports no metrics); the default count 226 (4.52%) was derived from the simulator formula with seed 42",
+    "Example Bank evaluation report eval/report_2026-11-12.html (E-10)",
+    "Referred-applicant mean bureau score 641, about 5,000 referrals per year, 400 per month",
+    "Referral scorecard EB-MDL-2019-003, DPIA-2026-118, legal review LR-2026-077, policy review meeting on 2026-09-03",
+    "Production data sources (loan origination system, card transaction warehouse) and the 90+ DPD production default definition",
+    "Design objectives set on 2026-06-15 and the success criteria in 2.9"
+  ]
+}

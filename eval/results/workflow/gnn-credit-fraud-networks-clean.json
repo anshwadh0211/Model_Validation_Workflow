@@ -1,0 +1,40 @@
+{
+ "rules": [],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates each borrower's probability of default so that the manual review queue can be ordered by risk and the highest-risk 20% reviewed first.",
+    "field_id": "2.1",
+    "quote": "The model estimates each borrower's probability of default (PD) so that the referred queue can be ordered by risk and the highest-risk 20% reviewed first."
+   },
+   {
+    "label": "Method",
+    "text": "Each borrower is represented as a node with five numeric features processed through two GraphSAGE layers and a linear layer to output a probability of default.",
+    "field_id": "4.1",
+    "quote": "Each borrower is a node with five numeric features. Two GraphSAGE layers combine each borrower's features with those of linked borrowers. A linear layer turns the result into one logit, and the sigmoid of the logit is the PD."
+   },
+   {
+    "label": "Data",
+    "text": "The data sources include synthetic borrower, merchant, and transaction tables produced by the simulator, with planned production data coming from the Example Bank loan origination system and card transaction warehouse.",
+    "field_id": "3.1",
+    "quote": "(1) Synthetic borrower, merchant and transaction tables produced by gnn_credit_fraud/data/simulate.py (E-02), owned by Retail Credit Model Development, internal. (2) For production: Example Bank loan origination system (owner: Consumer Lending Operations, internal) and card transaction warehouse (owner: Cards Data Office, internal), mapped to the same schema as examples/data_schema.sql (E-11)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model is used by Consumer Credit Underwriting for manual review queue prioritisation and Consumer Credit Risk Analytics for portfolio reporting.",
+    "field_id": "1.10",
+    "quote": "Consumer Credit Underwriting (manual review queue prioritisation) and Consumer Credit Risk Analytics (portfolio reporting)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Known limits include the use of synthetic data that does not match the bank's population, lack of time order for testing, and the presence of negative incomes.",
+    "field_id": "3.13",
+    "quote": "Synthetic data that does not match the bank's population (LM-02); no time order, so no out-of-time test (LM-03); negative incomes (LM-04)."
+   }
+  ],
+  "flags": []
+ },
+ "model": "gemini-flash-lite-latest",
+ "tries": 1
+}

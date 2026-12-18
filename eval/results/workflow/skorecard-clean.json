@@ -1,0 +1,62 @@
+{
+ "rules": [],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates each account's probability of default next month so that high-risk accounts can be reviewed for a credit card limit decrease.",
+    "field_id": "2.1",
+    "quote": "The scorecard estimates each account's probability of default next month, so that accounts with a high probability are reviewed for a limit decrease."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses weight-of-evidence logistic regression on nine binned account characteristics to estimate probability of default.",
+    "field_id": "4.1",
+    "quote": "A logistic regression on the 9 WoE values estimates the probability of default next month."
+   },
+   {
+    "label": "Data",
+    "text": "The model was developed on a public dataset of 30,000 Taiwanese credit card accounts from April to September 2005.",
+    "field_id": "2.4",
+    "quote": "30,000 Taiwanese credit card accounts, April to September 2005, 6,636 defaults (22.1%) (E-02, E-03)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Cards Credit Risk for limit reviews and Cards Customer Management for customer contact.",
+    "field_id": "1.10",
+    "quote": "Cards Credit Risk (limit review) and Cards Customer Management (customer contact)"
+   },
+   {
+    "label": "Known limits",
+    "text": "The model was trained on 2005 Taiwanese credit card data that shows significant population shift compared to Example Bank's active portfolio.",
+    "field_id": "6.2",
+    "quote": "Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "4.4",
+    "kind": "vague",
+    "quote": "β·WoE(x3)",
+    "problem": "The mathematical model specification leaves the regression coefficient for variable x3 (EDUCATION) represented as an unspecified symbol rather than a numerical value.",
+    "question": "What is the exact numerical coefficient for WoE(x3) in the final scorecard formula?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "inconsistent",
+    "quote": "PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).",
+    "problem": "Field 3.8 designates a population PSI of 0.21 as Amber, whereas Field 5.9 classifies the same 0.21 PSI result as Fail against a threshold of 0.10.",
+    "question": "Is a population PSI of 0.21 classified as Amber or a test Failure under the bank's monitoring and validation standards?"
+   },
+   {
+    "field_id": "8.6",
+    "kind": "missing",
+    "quote": "",
+    "problem": "The monitoring pack lacks an actual-versus-expected default rate calibration metric by PD band, despite recalibration criteria in Field 8.3 depending on this metric.",
+    "question": "Will an actual-versus-expected calibration metric by PD band be added to the regular monitoring pack to track the trigger specified in Section 8.3?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

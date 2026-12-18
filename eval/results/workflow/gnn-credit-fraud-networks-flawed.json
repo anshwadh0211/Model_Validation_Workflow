@@ -1,0 +1,65 @@
+{
+ "rules": [
+  "3.4 Target definition is blank.",
+  "E-14, cited in 5.3, is not in Annex C."
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates each borrower's probability of default so that the manual credit review queue can be ordered by risk.",
+    "field_id": "2.1",
+    "quote": "The model estimates each borrower's probability of default (PD) so that the referred queue can be ordered by risk and the highest-risk 20% reviewed first."
+   },
+   {
+    "label": "Method",
+    "text": "A two-layer GraphSAGE network combines borrower features with linked neighbours to produce a logit converted to a PD via a sigmoid function.",
+    "field_id": "4.1",
+    "quote": "Each borrower is a node with five numeric features. Two GraphSAGE layers combine each borrower's features with those of linked borrowers. A linear layer turns the result into one logit, and the sigmoid of the logit is the PD. The model is trained by minimising binary cross-entropy against the default label."
+   },
+   {
+    "label": "Data",
+    "text": "The development data consists of synthetic borrower, merchant, and transaction tables, while production uses data mapped from the bank's loan origination system and card warehouse.",
+    "field_id": "3.1",
+    "quote": "(1) Synthetic borrower, merchant and transaction tables produced by gnn_credit_fraud/data/simulate.py (E-02), owned by Retail Credit Model Development, internal. (2) For production: Example Bank loan origination system (owner: Consumer Lending Operations, internal) and card transaction warehouse (owner: Cards Data Office, internal), mapped to the same schema as examples/data_schema.sql (E-11)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "Consumer Credit Underwriting uses it for manual review queue prioritisation, and Consumer Credit Risk Analytics uses it for monthly portfolio reporting.",
+    "field_id": "1.10",
+    "quote": "Consumer Credit Underwriting (manual review queue prioritisation) and Consumer Credit Risk Analytics (portfolio reporting)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Key limitations include using an arbitrary chain graph by row order instead of real links, relying entirely on synthetic development data, having no out-of-time test, allowing negative incomes, and treating region as a numeric feature.",
+    "field_id": "6.2",
+    "quote": "ID: LM-01; Limitation: The credit task uses a chain graph by row order instead of real borrower-merchant links (E-05, issues #17 and #18).; Risk it creates: Neighbour information is arbitrary; reordering rows changes PDs.; Mitigant or control: Pilot restricted to queue ordering; real graph construction required before production refit (B.1).; Owner: Model Development Lead"
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "3.7",
+    "kind": "vague",
+    "quote": "Data quality checks were performed on all tables and no material issues were found. Minor anomalies were left untreated.",
+    "problem": "The statement is vague because it lacks numbers, dates, specific test names, or details about the minor anomalies.",
+    "question": "What specific data quality checks were performed on each table, and what were the exact minor anomalies that were left untreated?"
+   },
+   {
+    "field_id": "5.4",
+    "kind": "unsupported",
+    "quote": "Sensitivity analysis showed the model remains stable across normal input ranges.",
+    "problem": "The claim of stability is unsupported because it lacks numerical test results, metrics, or evidence.",
+    "question": "What specific numerical metrics and test results from the sensitivity analysis demonstrate that the model remains stable across normal input ranges?"
+   },
+   {
+    "field_id": "5.9",
+    "kind": "inconsistent",
+    "quote": "Test split, 750 borrowers, seed 42",
+    "problem": "Field 5.9 reports the test split has 750 borrowers, which disagrees with field 3.5 stating the test split has 1,000 borrowers.",
+    "question": "What is the correct size of the test split, and how can the inconsistency between the 750 borrowers in field 5.9 and 1,000 borrowers in field 3.5 be resolved?"
+   }
+  ]
+ },
+ "model": "gemini-flash-lite-latest",
+ "tries": 1
+}

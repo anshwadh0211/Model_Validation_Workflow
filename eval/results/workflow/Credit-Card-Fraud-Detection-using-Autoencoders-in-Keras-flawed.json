@@ -1,0 +1,79 @@
+{
+ "rules": [
+  "5.4 Operating boundaries is blank.",
+  "E-09, cited in B.10, is not in Annex C."
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model generates anomaly scores for credit card transactions after authorisation to identify potential fraud missed by rule checks.",
+    "field_id": "2.1",
+    "quote": "The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses a deep neural network autoencoder trained on normal transactions to identify anomalies via reconstruction error.",
+    "field_id": "4.1",
+    "quote": "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer."
+   },
+   {
+    "label": "Data",
+    "text": "Development relied on a public dataset of European cardholder transactions, while production runs on bank transaction log data.",
+    "field_id": "2.4",
+    "quote": "Development: public competition 'Credit Card Fraud Detection' data (ULB Machine Learning Group), 284,807 European cardholder transactions over two days in September 2013, 492 frauds (0.172%) (E-03)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by operational alert review analysts and fraud strategy teams.",
+    "field_id": "1.10",
+    "quote": "Card Fraud Operations (alert review) and Fraud Strategy (rule tuning)"
+   },
+   {
+    "label": "Known limits",
+    "text": "The model has reduced effectiveness on small transaction amounts, card-testing patterns, and periods of rapid shift in normal customer behaviour.",
+    "field_id": "5.7",
+    "quote": "Very small-amount frauds (recall 48%), card-testing bursts (many small identical transactions), and any period where normal behaviour shifts quickly, such as seasonal peaks (5.5)."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "4.12",
+    "kind": "inconsistent",
+    "quote": "alerts transactions above 7.0 that have no rule alert.",
+    "problem": "The user instructions specify an alert threshold of 7.0, which contradicts the threshold of 7.5 stated in field 2.2 and field 4.10.",
+    "question": "Which threshold value, 7.0 or 7.5, is actually configured and intended for production alerting?"
+   },
+   {
+    "field_id": "B.2",
+    "kind": "inconsistent",
+    "quote": "encoding_dim 16 (developer choice), hidden sizes 16/8/8, activations tanh/relu/tanh/relu",
+    "problem": "Field B.2 states hidden layer sizes of 16/8/8, whereas field 4.4 specifies hidden layer sizes of 14, 7, and 7.",
+    "question": "What are the exact hidden layer dimensions and total parameters of the final model architecture?"
+   },
+   {
+    "field_id": "3.3",
+    "kind": "inconsistent",
+    "quote": "284,807 transactions, 492 frauds (0.127%) (E-02 cells 5, 11).",
+    "problem": "Field 3.3 reports the fraud percentage as 0.127%, which disagrees with the 0.172% calculation reported in field 2.4 for the same 492 frauds out of 284,807 transactions.",
+    "question": "What is the correct fraud rate percentage in the dataset?"
+   },
+   {
+    "field_id": "B.11",
+    "kind": "vague",
+    "quote": "The explanation method has some limitations, and the level of detail is tailored to each audience.",
+    "problem": "The field provides a generic claim about explainability limitations without referencing any specific tools, metrics, or evaluation evidence.",
+    "question": "What specific limitations exist for the local explainability tools and how were they evaluated for end users?"
+   },
+   {
+    "field_id": "4.6",
+    "kind": "vague",
+    "quote": "Training converged well in both the original and the rebuilt model.",
+    "problem": "The claim that training converged well lacks numeric metrics, loss values, or epoch benchmarks.",
+    "question": "What specific loss values or stability metrics demonstrate that model training reached convergence?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

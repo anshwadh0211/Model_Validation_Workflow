@@ -1,0 +1,90 @@
+{
+ "rules": [],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates the loss on each loan as a percentage of the loan to serve as an independent challenger for investigating differences from production estimates.",
+    "field_id": "2.1",
+    "quote": "This model estimates the loss on each loan, as a percentage of the loan, using a different method, so that large differences from the production estimates can be investigated."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses a two-stage hurdle approach where a gradient boosting classifier filters zero-loss loans and a blended ensemble of three regressors estimates loss severity.",
+    "field_id": "4.1",
+    "quote": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.55 go to stage 2; all others get a loss of 0."
+   },
+   {
+    "label": "Data",
+    "text": "Development uses a public competition dataset of 105,471 loans with 769 anonymized features, while production applies a mapped feature store to Example Bank's unsecured loan book.",
+    "field_id": "2.4",
+    "quote": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 105,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model is used by Credit Risk Methodology for challenger analysis and Model Risk Management for monitoring evidence.",
+    "field_id": "1.10",
+    "quote": "Credit Risk Methodology (challenger analysis) and Model Risk Management (monitoring evidence)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Key limitations include anonymized features that prevent economic interpretation, under-prediction of large losses, and an unpublished default outcome window.",
+    "field_id": "6.2",
+    "quote": "All features are anonymised."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "6.1",
+    "kind": "unsupported",
+    "quote": "Rationale: 23 features mapped with known meaning; the rest by statistical matching.",
+    "problem": "The claim that 746 anonymized features can be validly mapped to internal bank data using statistical matching lacks empirical evidence or quantitative validation metrics.",
+    "question": "What validation methodology and quality metrics demonstrate that the statistical matching of the 746 anonymized features produces meaningful inputs for bank loans?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "inconsistent",
+    "quote": "PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25.",
+    "problem": "The report that four mapped features exhibit a PSI above 0.25 conflicts with the monitoring controls in field 8.6 where a PSI of 0.25 represents a red breach requiring review.",
+    "question": "How will feature mapping instability be addressed given that four mapped features already exceed the red monitoring threshold prior to model launch?"
+   },
+   {
+    "field_id": "3.5",
+    "kind": "unsupported",
+    "quote": "Example Bank added a time-ordered split (first 80% for training, last 20%, 21,095 loans, as out-of-time test) and 5-fold CV (E-07).",
+    "problem": "Constructing an out-of-time test split based on dataset row index is unsupported because field 3.3 explicitly notes that the source data contains no date fields.",
+    "question": "How did the development team confirm that row index order in train_v2.csv represents a true chronological timeline for out-of-time testing?"
+   },
+   {
+    "field_id": "3.4",
+    "kind": "missing",
+    "quote": "The outcome window is not published by the competition (LM-03).",
+    "problem": "The document lacks the outcome observation period required to determine if the target variable matches Example Bank's definition of loss given default.",
+    "question": "What outcome window was assumed for default loss measurement, and how was it benchmarked against the bank's standard LGD observation period?"
+   },
+   {
+    "field_id": "5.4",
+    "kind": "inconsistent",
+    "quote": "MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71.",
+    "problem": "The observed MAE of 0.71 in segments with default rates above 16% violates the model success criteria specified in field 2.9 requiring an MAE of at most 0.50.",
+    "question": "What operational controls or segment exclusions will prevent using challenger predictions in high-default segments where accuracy exceeds the acceptable 0.50 MAE limit?"
+   },
+   {
+    "field_id": "4.10",
+    "kind": "unsupported",
+    "quote": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02).",
+    "problem": "Relying on public competition leaderboard scores to fix ensemble blend weights and classification thresholds is unsupported for banking production use.",
+    "question": "What objective optimization process on representative bank portfolio data supports using the competition leaderboard weights and threshold?"
+   },
+   {
+    "field_id": "3.9",
+    "kind": "vague",
+    "quote": "a check on bank data by age band is planned at first annual review.",
+    "problem": "The proposed bias evaluation is vague because it lacks defined statistical metrics, target thresholds, and pre-deployment testing schedules.",
+    "question": "Which specific fairness metrics and acceptance criteria will be used during the annual age band bias review?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

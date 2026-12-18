@@ -1,0 +1,87 @@
+{
+ "developer": {
+  "yes": [
+   "BI2",
+   "BD1",
+   "BD5",
+   "CX1",
+   "CX2",
+   "AM3",
+   "AM4"
+  ],
+  "comments": {
+   "business_impact": "It scores the whole loan book, but it only adds loans to a watchlist and sets no price, limit or capital figure.",
+   "business_dependency": "Its score is the main input to the watchlist, which more than one team uses.",
+   "complexity": "It is an XGBoost model, so explaining a score needs SHAP.",
+   "ambiguity": "It was trained on hackathon data standing in for our portfolio, with known gaps for the population in scope."
+  }
+ },
+ "flags": [
+  "Documentation",
+  "Documentation",
+  "none"
+ ],
+ "results": {
+  "Outcome definition and population alignment test": {
+   "values": {
+    "AUROC": 0.83,
+    "000 capture rate (%)": 27,
+    "Top-2,000 capture rate (%)": 27
+   },
+   "observations": "On bank loans with the 90+ DPD or charge-off outcome, AUROC is 0.83 and top-2,000 capture is 27%, both below rule (0.85, 30%). The challenge label does not line up fully with the bank outcome (AS-01)."
+  },
+  "SHAP explanation stability analysis": {
+   "values": {
+    "Percentage of cases where the top 1 driver changes": 6,
+    "mean rank correlation": 0.93,
+    "Mean Spearman rank correlation of SHAP values across all features per loan": 0.93
+   },
+   "observations": "Top driver changes for 6% of loans across reruns; mean rank correlation 0.93."
+  },
+  "Missing data imputation sensitivity analysis": {
+   "values": {
+    "000 overlap percentage": 96.5,
+    "Top-2,000 overlap percentage": 96.5
+   },
+   "observations": "Switching the 5 zero-filled columns to median fill keeps 96.5% of the top-2,000 list."
+  },
+  "Production scoring replication test": {
+   "values": {
+    "Maximum absolute difference": 1e-06,
+    "Maximum absolute difference in probability scores": 1e-06
+   },
+   "observations": "Production and rebuild scores agree to 1e-6."
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "Model performance on the bank outcome falls short of the success criteria because the training label differs from the bank default definition.",
+  "Implementation": "Scoring replicates; explanations are stable."
+ },
+ "hitl": "Yes",
+ "view": "The main problem is that the training label does not match the bank default definition, so performance on bank outcomes misses the success criteria. Likely a High finding; implementation is fine.",
+ "drafts": {
+  "D-1": {
+   "accept": true,
+   "severity": "High",
+   "impact": "The watchlist would miss more bank defaults than the 30% capture target allows, so credit officers review the wrong loans."
+  },
+  "D-2": {
+   "accept": true,
+   "severity": "Low"
+  },
+  "D-3": {
+   "accept": true,
+   "severity": "Low"
+  }
+ },
+ "responses": {
+  "F-01": {
+   "kind": "Dispute",
+   "text": "The 0.83 AUROC is within sampling error of 0.85 on 4,000 bank loans; we propose a 6-month parallel run rather than a refit."
+  }
+ },
+ "conditions": {
+  "F-01": "Run the model in parallel for 6 months on bank loans and show AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list."
+ },
+ "status_reason": "One Medium finding remains open: performance on the bank default definition is below the success criteria. Use is allowed under the parallel-run condition, since credit officers review every watchlist loan."
+}

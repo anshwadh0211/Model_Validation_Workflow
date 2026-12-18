@@ -1,0 +1,3311 @@
+{
+ "id": "MV-0003",
+ "created": "2026-12-07T13:43:35",
+ "source": "upload",
+ "model_name": "Two-Stage Expected Loss Challenger Model (public competition Loan Default Prediction solution, freedomljc/Loan_Default_Prediction)",
+ "validation_type": "New model",
+ "change_scope": "",
+ "versions": [
+  {
+   "number": 1,
+   "filename": "Loan_Default_Prediction-flawed.docx",
+   "uploaded": "2026-12-07T13:43:36",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Two-Stage Expected Loss Challenger Model (public competition Loan Default Prediction solution, freedomljc/Loan_Default_Prediction)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-047"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "predict.py and features.py at repository master (2014), ported by Example Bank to Python 3.11 as el-challenger-1.0.0"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-11-28"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Credit risk: LGD (expected-loss challenger: machine learning default classifier followed by a blended loss-severity regression)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source public competition solution (BSD-3-Clause, copyright 2014 Junchao Lyu), ported in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Credit Risk Methodology, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Credit Risk Methodology Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Credit Risk Methodology (challenger analysis) and Model Risk Management (monitoring evidence)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-04-30"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "Example Bank's production IFRS 9 LGD model (EB-MDL-2020-007) needs an independent challenger. This model estimates the loss on each loan, as a percentage of the loan, using a different method, so that large differences from the production estimates can be investigated."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Quarterly comparison of challenger and production loss estimates by segment in the LGD model's monitoring pack. (2) Ad hoc investigation of segments where the two differ by more than 20% (relative). No financial figure, provision or customer decision uses the challenger output."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One expected-loss value per loan, as a percentage of the loan between 0 and 100 (clipped, E-02 output_preds), produced quarterly."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 150,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07). Production: Example Bank unsecured loan book, about 260,000 loans, for challenger comparison only."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "Secured lending (collateral is not represented in the features), business loans, and loans already in recovery."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "Any provisioning, capital, pricing or customer decision; replacement of the production LGD model; single-loan loss forecasts used outside the challenger comparison."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "None: the output is used only as a benchmark for the production LGD model's monitoring; it does not feed capital, provisioning, stress testing, financial reporting or any customer decision."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "A Credit Risk Methodology analyst reviews every quarterly comparison and decides whether a difference needs investigation; the challenger output is never used without that review."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Mean absolute error (MAE) of at most 0.50 on unseen data (loss in percentage points), default classifier AUROC of at least 0.95, and at least one segment-level difference investigated and explained per year."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) public competition 'Loan Default Prediction – Imperial College London' (2014), train_v2.csv and test_v2.csv, external; download link in README (E-01); files not stored in the repository. (2) For production: Example Bank loan, bureau and transaction attributes mapped into a 769-column feature store (owner: Retail Data Office, internal)."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "predict.py (E-02) loads the CSV files with numpy, replaces missing values with column means and infinite values with 0, uses columns 1–769 as features and the last column as loss, ranks features with f_regression, builds difference, sum, product, ratio and (a−b)×c features from the index lists in features.py (E-03), scales them, and applies log(1 − x) to one engineered column."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "The source has no dates; the README says the training data is sorted by time. 105,471 loans; 9,783 with loss above 0 (9.28%); loss of defaulted loans ranges from 1 to 100 (E-07)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "Stage 1 label: default = 1 if loss > 0 (toLabels in E-02). Stage 2 target: log(loss) for defaulted loans, where loss is the percentage of the loan not recovered (0–100). The outcome window is not published by the competition (LM-03)."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "The repository trains on all 105,471 loans and was scored by public competition on the private part of test_v2.csv (210,944 loans). The README says training data was shuffled for validation, but no validation code is in the repository. Example Bank added a time-ordered split (first 80% for training, last 20%, 21,095 loans, as out-of-time test) and 5-fold CV (E-07)."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "No loans are removed. Gaussian process training uses only the first 70% of defaulted training loans because of memory limits (E-02, gbc_gp_predict_part)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "Missing values: 2.1% of all cells (E-07), filled with column means; the repository computes test-file means separately from training means (load_test_fs, E-02), which the port replaces with training means (LM-04). Infinite values set to 0. 0 duplicate loan IDs."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "Features are anonymised, so direct comparison with bank data is only possible for the 23 features the bank could map to known meanings (E-07); PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25. The challenger is therefore used only for segment-level comparison (2.2), and LM-01 records the gap."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "Not possible on development data: the 769 features are anonymised and no protected attribute is identified. Because the output makes no decision about any customer (2.7), the risk of unfair treatment is limited; a check on bank data by age band is planned at first annual review."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is anonymised competition data. Production uses existing loan data within the bank's credit risk management purpose under DPIA-2026-140; outputs are not stored at customer level beyond 24 months."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "Mean fill for missing values and 0 for infinite values (3.7). Impact of using training means for the test file: MAE changed from 0.4452 to 0.4447 (E-07)."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no alternative, unstructured or synthetic data is used beyond the anonymised competition features."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "Anonymised features prevent mapping to bank data (LM-01); no published outcome window (LM-03); test-file imputation in the source (LM-04)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.5 go to stage 2; all others get a loss of 0. Stage 2: three regressors (support vector regression, Gaussian process regression and gradient boosting regression) each predict the log of the loss, and their back-transformed predictions are blended with weights 0.5, 0.2 and 0.3. Loans whose engineered feature 16 is 1 or more are set to 0 loss."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-07 on the out-of-time test: all-zero prediction MAE 0.81; stage-1 classifier with a single GBM severity regressor MAE 0.462; the full blend MAE 0.447. A beta regression severity model (as used in the production LGD model) gave MAE 0.471 and was kept as the reference."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "Stage 1: GradientBoostingClassifier(n_estimators 3,000, max_depth 8) on 16 top features plus engineered pairs (E-02 gbc_classify); a second classifier with max_depth 9 is trained for the Gaussian process branch. Threshold 0.55. Stage 2: SVR(C 16, rbf, gamma 0.000122) on 100 top features plus engineered features; GaussianProcess(theta0 1e-3, thetaL 1e-5, thetaU 10, absolute_exponential) on 70% of defaulted loans; GradientBoostingRegressor(n_estimators 1,300, max_depth 4, subsample 0.5, learning_rate 0.05). Output = 0.5 × SVR + 0.2 × GP + 0.3 × GBR, clipped to [0, 100]."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "Ranking by f_regression F-statistic against loss on all training loans, then hand-picked feature pairs listed in features.py (E-03), selected by Pearson correlation with loss (README, E-01). Final sets: 16 top features plus engineered pairs for stage 1; 100 top features plus engineered sets for SVR. Individual rationale cannot be given because features are anonymised (B.8)."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "Original: Python 2.7, scikit-learn 0.14 (2014). Port: Python 3.11, scikit-learn 1.5.2, with GaussianProcess replaced by GaussianProcessRegressor using an equivalent kernel. All components converged."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "The Gaussian process is trained on 70% of defaulted loans (about 6,850) because full training needs more than 96 GB of memory (README). E-07 shows MAE 0.4471 with 70% and 0.4466 with 100% on a 256 GB server, so the approximation costs 0.0005 MAE."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "Segmentation by stage: only loans with stage-1 probability above 0.55 receive a non-zero loss; loans with engineered feature 16 ≥ 1 are set to 0 (E-02). Rationale: separate the zero-loss mass from the severity distribution (4.2)."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "N/A: no separate calibration step; the blend weights were set by the original developer (4.10)."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02). E-07 grid over weights in steps of 0.1 and thresholds 0.45–0.65 found the optimum within 0.0006 MAE of these values."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Analysts see segment-level mean challenger and production loss, the difference, and the share of loans passing stage 1. Loan-level explanations are not provided because features are anonymised."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run el_challenger.py on the quarter-end feature extract (needs at least 128 GB RAM). Outputs are loss percentages; compare segment means with the production LGD × PD per the monitoring pack."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-08-01 before the port: out-of-time MAE ≤ 0.50, stage-1 AUROC ≥ 0.95, port-to-original difference on the public competition private score ≤ 0.002 MAE (E-07)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Lowest out-of-time MAE among candidates that can be run within the bank's 256 GB batch server limit."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Original code E-02 and E-03 (no random seeds set; shuffling described in README but not coded). Port: eb-models/el-challenger tag v1.0.0, Python 3.11, scikit-learn 1.5.2, numpy 1.26, random_state 2026 for all estimators. Rerun: python run_all.py with train_v2.csv and test_v2.csv (E-07)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-07: MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71. Severity errors are largest for losses above 50% (MAE among those loans 11.2 points)."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "The model responds sensibly to deteriorating conditions."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Beta regression severity reference (same stage 1): out-of-time MAE 0.471 against 0.447 for the blend (E-09)."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Segments with defaulted share above 16% (MAE 0.71), loans with losses above 50%, and any feature that cannot be mapped to bank data (LM-01)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Accuracy (unseen data); Metric: MAE, loss in percentage points (public competition private leaderboard, rank 2 of 677); Dataset and window: public competition private test set, test_v2.csv; Result: 0.44465; Threshold: ≤ 0.50; Outcome: Pass; Evidence: E-01\nTest: Accuracy (out-of-time); Metric: MAE; Dataset and window: Last 20% of time-sorted training file, 21,095 loans; Result: 0.447; Threshold: ≤ 0.50; Outcome: Pass; Evidence: E-07\nTest: Discrimination, stage 1 (out-of-time); Metric: AUROC; Dataset and window: 21,095 loans; Result: 0.988; Threshold: ≥ 0.95; Outcome: Pass; Evidence: E-07\nTest: Replication; Metric: Private score of port vs original; Dataset and window: public competition private test set; Result: 0.44491 vs 0.44465; Threshold: Difference ≤ 0.002; Outcome: Pass; Evidence: E-07\nTest: Stability; Metric: PSI of stage-1 probability, training vs out-of-time; Dataset and window: 84,376 vs 21,095 loans; Result: 0.04; Threshold: ≤ 0.10; Outcome: Pass; Evidence: E-07"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: Bank features can be mapped to the 769 competition features.; Rationale: 23 features mapped with known meaning; the rest by statistical matching.; Impact if wrong: Challenger estimates meaningless for unmapped segments.; How it is tested or monitored: Column-level missing share and PSI checks each quarter (7.3).\nID: AS-02; Assumption: Loss above 0 is a reasonable proxy for default.; Rationale: Most defaults produce some loss in unsecured lending.; Impact if wrong: Cures with no loss are treated as non-defaults; stage-1 rate understated.; How it is tested or monitored: Annual comparison with the bank's default flag.\nID: AS-03; Assumption: Blend weights fitted to the 2014 leaderboard remain near-optimal.; Rationale: Weight grid in 4.10 is flat around them.; Impact if wrong: MAE increase under 0.01.; How it is tested or monitored: Weight grid rerun at each annual refit."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: All features are anonymised.; Risk it creates: No economic rationale, no fairness test, and uncertain mapping to bank data.; Mitigant or control: Use limited to segment-level challenger comparison (2.2).; Owner: Head of Credit Risk Methodology\nID: LM-02; Limitation: Large losses (above 50%) are under-predicted (A.7).; Risk it creates: Challenger understates loss in severe segments.; Mitigant or control: Comparison focuses on segment means; severe segments flagged separately.; Owner: Model Development Lead\nID: LM-03; Limitation: Default event and workout period are not published by the competition.; Risk it creates: Loss definition may differ from the bank's LGD definition.; Mitigant or control: Annual check against bank-defined LGD (AS-02).; Owner: Model Development Lead\nID: LM-04; Limitation: The original code imputes the test file with test-file means and uses removed scikit-learn classes.; Risk it creates: Results cannot be reproduced on current libraries without changes.; Mitigant or control: Port uses training means and replacement classes, verified in 7.2.; Owner: Model Development Lead"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "Port output compared with the original 2014 submission file on the 210,944 public competition test loans on 2026-11-18: mean absolute difference 0.011 percentage points; private leaderboard re-score 0.44491 against 0.44465 (E-07)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Features are extracted from the feature store each quarter with standard data quality controls."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/el-challenger. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-047."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Challenger comparison table in the LGD monitoring pack (users: Credit Risk Methodology, Model Risk Management). Accuracy check: segment means recomputed independently from the loan-level file."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: feature store. Downstream: LGD model EB-MDL-2020-007 monitoring pack only. No other model uses the output."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CRM-PROC-09 (challenger comparison skipped for the quarter and noted in the monitoring report). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "N/A: users cannot override challenger output; they decide whether a difference needs investigation (2.8)."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "Open-source code (BSD-3-Clause). Libraries: scikit-learn, numpy, scipy at the versions in 5.3."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Credit Risk Methodology Model Development (also the developer); results are reviewed by the model owner (Head of Credit Risk Methodology)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Quarterly to the model owner and Model Risk Management, alongside the LGD model's monitoring; annually to the Model Risk Committee."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Out-of-time MAE on the latest year of bank losses above 0.55, or stage-1 AUROC below 0.93."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "MAE above 0.65, more than 50 of the 769 features unavailable, or a change in the production LGD model's segmentation."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "The production LGD model is replaced, or a better challenger is approved, or the feature mapping cannot be maintained."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: Out-of-time MAE on latest year of bank losses; Why this metric: Loss of accuracy; Frequency: Quarterly; Amber trigger: 0.50; Red trigger: 0.55; Action on breach: Model Development Lead investigates within 20 business days; Red triggers recalibration (8.3)\nMetric: Stage-1 AUROC; Why this metric: Loss of default discrimination; Frequency: Quarterly; Amber trigger: 0.95; Red trigger: 0.93; Action on breach: Diagnostics within 20 business days\nMetric: PSI of stage-1 probability; Why this metric: Population shift; Frequency: Quarterly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead reviews mapped features within 10 business days\nMetric: Number of unavailable features; Why this metric: Broken feature mapping; Frequency: Quarterly; Amber trigger: 20; Red trigger: 50; Action on breach: Data Engineer restores mapping within 10 business days; Red triggers redevelopment (8.4)"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "Default: any loss above 0 on the loan (3.4). Loss: percentage of the loan not recovered. The competition does not publish the default event or workout period; the Basel CRE36.69 reference definition (90+ days past due or unlikely to pay) cannot be confirmed (LM-03)."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "Six loss bands for reporting: 0, 0–1, 1–5, 5–20, 20–50, 50–100 percentage points."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "Unknown span (no dates in the data). Not an IRB model."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "Point-in-time: features describe loans at the observation point; no downturn adjustment."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "Expected loss = blended severity for loans passing stage 1, else 0 (4.1). No calibration (4.9)."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: no margin of conservatism, because the output is a challenger only and feeds no capital or provision (2.7)."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "Out-of-time test by band (E-07), mean predicted vs realised loss: band 0: 0.02 vs 0.00; 0–1: 0.48 vs 0.51; 1–5: 2.9 vs 3.1; 5–20: 10.4 vs 11.6; 20–50: 28.7 vs 33.0; 50–100: 51.2 vs 71.5. Large losses are under-predicted (LM-02)."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "Downturn proxy scenario in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: 9,783 loans with loss (9.28%) is not a low-default sample."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "Blend MAE 0.447 against 0.471 for the beta regression reference and 0.81 for all-zero (E-07). The gain matters because the challenger must be at least as accurate as the production model to be a credible benchmark."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "Stage 1: n_estimators 3,000, max_depth 8 (and 9 for the GP branch), other GBM defaults; threshold 0.55. SVR: C 16, kernel rbf, gamma 0.000122. GP: theta0 1e-3, thetaL 1e-5, thetaU 10, absolute_exponential. GBR: n_estimators 1,300, max_depth 4, subsample 0.5, learning_rate 0.05. Blend 0.5/0.3/0.2. All set by the original developer (E-02); the repository imports GridSearchCV but no search is coded."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "The model does not overfit: out-of-time results are in line with training results."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "Original: no seeds. Port: random_state 2026 for all estimators; data order as in train_v2.csv (time-sorted per README); code version eb-models/el-challenger tag v1.0.0."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "Five seeds gave out-of-time MAE 0.4462 to 0.4481 (E-07). Blend weights and threshold variation in 4.10 moved MAE by at most 0.006."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "769 numeric anonymised features; 2.1% missing cells; loss is long-tailed (median loss of defaulted loans 6, maximum 100). Bias sources cannot be assessed because features are anonymised (3.9)."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "Feature selection (f_regression) uses all training loans including the out-of-time part in the original code; the port reruns selection on the 80% training part only, and the selected top-16 set is unchanged (E-07). No feature is known to be recorded after the loss date, but this cannot be confirmed for anonymised features (LM-01)."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "Economic rationale cannot be given for individual features because they are anonymised (f1 to f778 in the competition). The strongest stage-1 driver is the engineered difference of two features, which E-07 maps with 0.97 correlation to the bank's 'months since last payment' field."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "Permutation importance on the out-of-time test (E-07): engineered feature 16 accounts for 58% of stage-1 AUROC loss when permuted; the next 15 features together 22%. For stage 2, the top 10 features explain 47% of MAE increase."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "N/A for users: loan-level explanations are not produced because features are anonymised and the output makes no loan-level decision (2.2). Model Risk can run TreeSHAP on the GBM components on request."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "Permutation importance is unreliable for correlated engineered features and gives no direction. Analysts receive segment-level results only; Model Risk receives the full importance tables."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "N/A: the model does not affect individuals; it produces benchmark figures only (2.7)."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "Quarterly PSI of stage-1 probability and of the 23 mapped features; Amber 0.10, Red 0.25, as in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "Annual refit on the latest 5 years of bank losses. Refit with the same features and settings is a recalibration; any change to features, threshold, blend or estimators is a model change."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the model does not update itself."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "Analysts review every comparison (2.8)."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "Model files, feature index lists and port code versioned in eb-models/el-challenger; each quarterly run logs extract ID and file hashes."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md (method, private score, rank, memory requirement); Type: Report; Location: README.md; Supports fields: 3.1, 3.5, 4.2, 4.5, 4.7, 5.9\nID: E-02; Title: Training and prediction script; Type: Code; Location: predict.py; Supports fields: 3.2, 3.4, 3.6, 3.7, 4.4, 4.8, 4.10, 5.3, B.2\nID: E-03; Title: Feature pair lists; Type: Code; Location: features.py; Supports fields: 3.2, 4.5, 5.3\nID: E-04; Title: Licence; Type: Report; Location: LICENSE; Supports fields: 1.7, 7.9\nID: E-05; Title: public competition competition page; Type: Data; Location: public competition data page (link in README); Supports fields: 3.1, 3.4\nID: E-06; Title: Repository home page (no issues); Type: Report; Location: repository home page; Supports fields: 1.3\nID: E-07; Title: Example Bank port and evaluation report; Type: Output; Location: eb-models/el-challenger/reports/eval_2026-11-18.html; Supports fields: 2.4, 3.3, 3.5, 3.7, 3.8, 3.11, 4.3, 4.6, 4.7, 4.10, 5.1, 5.3 to 5.6, 5.9, 7.2, A.7, B.1, B.3, B.5, B.7 to B.9"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Credit Risk Methodology Model Development; Date: 2026-11-28; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Credit Risk Methodology; Date: 2026-11-28; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Two-Stage Expected Loss Challenger Model is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "filename": "Loan_Default_Prediction-clean.docx",
+   "uploaded": "2026-12-07T13:44:21",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Two-Stage Expected Loss Challenger Model (public competition Loan Default Prediction solution, freedomljc/Loan_Default_Prediction)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-047"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "predict.py and features.py at repository master (2014), ported by Example Bank to Python 3.11 as el-challenger-1.0.0"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-11-28"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Credit risk: LGD (expected-loss challenger: machine learning default classifier followed by a blended loss-severity regression)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source public competition solution (BSD-3-Clause, copyright 2014 Junchao Lyu), ported in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Credit Risk Methodology, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Credit Risk Methodology Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Credit Risk Methodology (challenger analysis) and Model Risk Management (monitoring evidence)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-04-30"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "Example Bank's production IFRS 9 LGD model (EB-MDL-2020-007) needs an independent challenger. This model estimates the loss on each loan, as a percentage of the loan, using a different method, so that large differences from the production estimates can be investigated."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Quarterly comparison of challenger and production loss estimates by segment in the LGD model's monitoring pack. (2) Ad hoc investigation of segments where the two differ by more than 20% (relative). No financial figure, provision or customer decision uses the challenger output."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One expected-loss value per loan, as a percentage of the loan between 0 and 100 (clipped, E-02 output_preds), produced quarterly."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 105,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07). Production: Example Bank unsecured loan book, about 260,000 loans, for challenger comparison only."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "Secured lending (collateral is not represented in the features), business loans, and loans already in recovery."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "Any provisioning, capital, pricing or customer decision; replacement of the production LGD model; single-loan loss forecasts used outside the challenger comparison."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "None: the output is used only as a benchmark for the production LGD model's monitoring; it does not feed capital, provisioning, stress testing, financial reporting or any customer decision."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "A Credit Risk Methodology analyst reviews every quarterly comparison and decides whether a difference needs investigation; the challenger output is never used without that review."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Mean absolute error (MAE) of at most 0.50 on unseen data (loss in percentage points), default classifier AUROC of at least 0.95, and at least one segment-level difference investigated and explained per year."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) public competition 'Loan Default Prediction – Imperial College London' (2014), train_v2.csv and test_v2.csv, external; download link in README (E-01); files not stored in the repository. (2) For production: Example Bank loan, bureau and transaction attributes mapped into a 769-column feature store (owner: Retail Data Office, internal)."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "predict.py (E-02) loads the CSV files with numpy, replaces missing values with column means and infinite values with 0, uses columns 1–769 as features and the last column as loss, ranks features with f_regression, builds difference, sum, product, ratio and (a−b)×c features from the index lists in features.py (E-03), scales them, and applies log(1 − x) to one engineered column."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "The source has no dates; the README says the training data is sorted by time. 105,471 loans; 9,783 with loss above 0 (9.28%); loss of defaulted loans ranges from 1 to 100 (E-07)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "Stage 1 label: default = 1 if loss > 0 (toLabels in E-02). Stage 2 target: log(loss) for defaulted loans, where loss is the percentage of the loan not recovered (0–100). The outcome window is not published by the competition (LM-03)."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "The repository trains on all 105,471 loans and was scored by public competition on the private part of test_v2.csv (210,944 loans). The README says training data was shuffled for validation, but no validation code is in the repository. Example Bank added a time-ordered split (first 80% for training, last 20%, 21,095 loans, as out-of-time test) and 5-fold CV (E-07)."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "No loans are removed. Gaussian process training uses only the first 70% of defaulted training loans because of memory limits (E-02, gbc_gp_predict_part)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "Missing values: 2.1% of all cells (E-07), filled with column means; the repository computes test-file means separately from training means (load_test_fs, E-02), which the port replaces with training means (LM-04). Infinite values set to 0. 0 duplicate loan IDs."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "Features are anonymised, so direct comparison with bank data is only possible for the 23 features the bank could map to known meanings (E-07); PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25. The challenger is therefore used only for segment-level comparison (2.2), and LM-01 records the gap."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "Not possible on development data: the 769 features are anonymised and no protected attribute is identified. Because the output makes no decision about any customer (2.7), the risk of unfair treatment is limited; a check on bank data by age band is planned at first annual review."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is anonymised competition data. Production uses existing loan data within the bank's credit risk management purpose under DPIA-2026-140; outputs are not stored at customer level beyond 24 months."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "Mean fill for missing values and 0 for infinite values (3.7). Impact of using training means for the test file: MAE changed from 0.4452 to 0.4447 (E-07)."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no alternative, unstructured or synthetic data is used beyond the anonymised competition features."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "Anonymised features prevent mapping to bank data (LM-01); no published outcome window (LM-03); test-file imputation in the source (LM-04)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.55 go to stage 2; all others get a loss of 0. Stage 2: three regressors (support vector regression, Gaussian process regression and gradient boosting regression) each predict the log of the loss, and their back-transformed predictions are blended with weights 0.5, 0.2 and 0.3. Loans whose engineered feature 16 is 1 or more are set to 0 loss."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "Two-stage (hurdle) models separate the probability of any loss from its size, which suits loss data with many zeros (Cragg, 1971; Bellotti and Crook, 2012, 'Loss given default models incorporating macroeconomic variables', International Journal of Forecasting). Blending different regressors reduces variance; log-transforming a long-tailed loss is standard (README, E-01)."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-07 on the out-of-time test: all-zero prediction MAE 0.81; stage-1 classifier with a single GBM severity regressor MAE 0.462; the full blend MAE 0.447. A beta regression severity model (as used in the production LGD model) gave MAE 0.471 and was kept as the reference."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "Stage 1: GradientBoostingClassifier(n_estimators 3,000, max_depth 8) on 16 top features plus engineered pairs (E-02 gbc_classify); a second classifier with max_depth 9 is trained for the Gaussian process branch. Threshold 0.55. Stage 2: SVR(C 16, rbf, gamma 0.000122) on 100 top features plus engineered features; GaussianProcess(theta0 1e-3, thetaL 1e-5, thetaU 10, absolute_exponential) on 70% of defaulted loans; GradientBoostingRegressor(n_estimators 1,300, max_depth 4, subsample 0.5, learning_rate 0.05). Output = 0.5 × SVR + 0.2 × GP + 0.3 × GBR, clipped to [0, 100]."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "Ranking by f_regression F-statistic against loss on all training loans, then hand-picked feature pairs listed in features.py (E-03), selected by Pearson correlation with loss (README, E-01). Final sets: 16 top features plus engineered pairs for stage 1; 100 top features plus engineered sets for SVR. Individual rationale cannot be given because features are anonymised (B.8)."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "Original: Python 2.7, scikit-learn 0.14 (2014). Port: Python 3.11, scikit-learn 1.5.2, with GaussianProcess replaced by GaussianProcessRegressor using an equivalent absolute-exponential (Matern ν = 0.5) kernel. GBM classifiers: training deviance decreased monotonically over 3,000 iterations; GP optimiser converged (L-BFGS-B, 41 iterations); SVR converged within the default tolerance (E-07)."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "The Gaussian process is trained on 70% of defaulted loans (about 6,850) because full training needs more than 96 GB of memory (README). E-07 shows MAE 0.4471 with 70% and 0.4466 with 100% on a 256 GB server, so the approximation costs 0.0005 MAE."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "Segmentation by stage: only loans with stage-1 probability above 0.55 receive a non-zero loss; loans with engineered feature 16 ≥ 1 are set to 0 (E-02). Rationale: separate the zero-loss mass from the severity distribution (4.2)."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "N/A: no separate calibration step; the blend weights were set by the original developer (4.10)."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02). E-07 grid over weights in steps of 0.1 and thresholds 0.45–0.65 found the optimum within 0.0006 MAE of these values."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Analysts see segment-level mean challenger and production loss, the difference, and the share of loans passing stage 1. Loan-level explanations are not provided because features are anonymised."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run el_challenger.py on the quarter-end feature extract (needs at least 128 GB RAM). Outputs are loss percentages; compare segment means with the production LGD × PD per the monitoring pack."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-08-01 before the port: out-of-time MAE ≤ 0.50, stage-1 AUROC ≥ 0.95, port-to-original difference on the public competition private score ≤ 0.002 MAE (E-07)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Lowest out-of-time MAE among candidates that can be run within the bank's 256 GB batch server limit."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Original code E-02 and E-03 (no random seeds set; shuffling described in README but not coded). Port: eb-models/el-challenger tag v1.0.0, Python 3.11, scikit-learn 1.5.2, numpy 1.26, random_state 2026 for all estimators. Rerun: python run_all.py with train_v2.csv and test_v2.csv (E-07)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-07: MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71. Severity errors are largest for losses above 50% (MAE among those loans 11.2 points)."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-07: raising the defaulted share from 9.3% to 14% by resampling (downturn proxy) raises predicted mean loss from 0.79 to 1.18 percentage points against a realised 1.23, with MAE 0.58."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Beta regression severity reference (same stage 1): out-of-time MAE 0.471 against 0.447 for the blend (E-07)."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Segments with defaulted share above 16% (MAE 0.71), loans with losses above 50%, and any feature that cannot be mapped to bank data (LM-01)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Accuracy (unseen data); Metric: MAE, loss in percentage points (public competition private leaderboard, rank 2 of 677); Dataset and window: public competition private test set, test_v2.csv; Result: 0.44465; Threshold: ≤ 0.50; Outcome: Pass; Evidence: E-01\nTest: Accuracy (out-of-time); Metric: MAE; Dataset and window: Last 20% of time-sorted training file, 21,095 loans; Result: 0.447; Threshold: ≤ 0.50; Outcome: Pass; Evidence: E-07\nTest: Discrimination, stage 1 (out-of-time); Metric: AUROC; Dataset and window: 21,095 loans; Result: 0.988; Threshold: ≥ 0.95; Outcome: Pass; Evidence: E-07\nTest: Replication; Metric: Private score of port vs original; Dataset and window: public competition private test set; Result: 0.44491 vs 0.44465; Threshold: Difference ≤ 0.002; Outcome: Pass; Evidence: E-07\nTest: Stability; Metric: PSI of stage-1 probability, training vs out-of-time; Dataset and window: 84,376 vs 21,095 loans; Result: 0.04; Threshold: ≤ 0.10; Outcome: Pass; Evidence: E-07"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: Bank features can be mapped to the 769 competition features.; Rationale: 23 features mapped with known meaning; the rest by statistical matching.; Impact if wrong: Challenger estimates meaningless for unmapped segments.; How it is tested or monitored: Column-level missing share and PSI checks each quarter (7.3).\nID: AS-02; Assumption: Loss above 0 is a reasonable proxy for default.; Rationale: Most defaults produce some loss in unsecured lending.; Impact if wrong: Cures with no loss are treated as non-defaults; stage-1 rate understated.; How it is tested or monitored: Annual comparison with the bank's default flag.\nID: AS-03; Assumption: Blend weights fitted to the 2014 leaderboard remain near-optimal.; Rationale: Weight grid in 4.10 is flat around them.; Impact if wrong: MAE increase under 0.01.; How it is tested or monitored: Weight grid rerun at each annual refit."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: All features are anonymised.; Risk it creates: No economic rationale, no fairness test, and uncertain mapping to bank data.; Mitigant or control: Use limited to segment-level challenger comparison (2.2).; Owner: Head of Credit Risk Methodology\nID: LM-02; Limitation: Large losses (above 50%) are under-predicted (A.7).; Risk it creates: Challenger understates loss in severe segments.; Mitigant or control: Comparison focuses on segment means; severe segments flagged separately.; Owner: Model Development Lead\nID: LM-03; Limitation: Default event and workout period are not published by the competition.; Risk it creates: Loss definition may differ from the bank's LGD definition.; Mitigant or control: Annual check against bank-defined LGD (AS-02).; Owner: Model Development Lead\nID: LM-04; Limitation: The original code imputes the test file with test-file means and uses removed scikit-learn classes.; Risk it creates: Results cannot be reproduced on current libraries without changes.; Mitigant or control: Port uses training means and replacement classes, verified in 7.2.; Owner: Model Development Lead"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "Port output compared with the original 2014 submission file on the 210,944 public competition test loans on 2026-11-18: mean absolute difference 0.011 percentage points; private leaderboard re-score 0.44491 against 0.44465 (E-07)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Quarter-end extract of 769 mapped features from the feature store. Controls: column count and order check against features.py indices, share of missing values per column within ±2 points of development, and row count against the loan ledger."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/el-challenger. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-047."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Challenger comparison table in the LGD monitoring pack (users: Credit Risk Methodology, Model Risk Management). Accuracy check: segment means recomputed independently from the loan-level file."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: feature store. Downstream: LGD model EB-MDL-2020-007 monitoring pack only. No other model uses the output."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CRM-PROC-09 (challenger comparison skipped for the quarter and noted in the monitoring report). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "N/A: users cannot override challenger output; they decide whether a difference needs investigation (2.8)."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "Open-source code (BSD-3-Clause). Libraries: scikit-learn, numpy, scipy at the versions in 5.3. The original code uses sklearn.gaussian_process.GaussianProcess, sklearn.cross_validation and sklearn.grid_search, all removed from scikit-learn after version 0.20; the port replaces them (4.6) and the replacement is tested by the comparison in 7.2."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Credit Risk Methodology Model Development (also the developer); results are reviewed by the model owner (Head of Credit Risk Methodology)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Quarterly to the model owner and Model Risk Management, alongside the LGD model's monitoring; annually to the Model Risk Committee."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Out-of-time MAE on the latest year of bank losses above 0.55, or stage-1 AUROC below 0.93."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "MAE above 0.65, more than 50 of the 769 features unavailable, or a change in the production LGD model's segmentation."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "The production LGD model is replaced, or a better challenger is approved, or the feature mapping cannot be maintained."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: Out-of-time MAE on latest year of bank losses; Why this metric: Loss of accuracy; Frequency: Quarterly; Amber trigger: 0.50; Red trigger: 0.55; Action on breach: Model Development Lead investigates within 20 business days; Red triggers recalibration (8.3)\nMetric: Stage-1 AUROC; Why this metric: Loss of default discrimination; Frequency: Quarterly; Amber trigger: 0.95; Red trigger: 0.93; Action on breach: Diagnostics within 20 business days\nMetric: PSI of stage-1 probability; Why this metric: Population shift; Frequency: Quarterly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead reviews mapped features within 10 business days\nMetric: Number of unavailable features; Why this metric: Broken feature mapping; Frequency: Quarterly; Amber trigger: 20; Red trigger: 50; Action on breach: Data Engineer restores mapping within 10 business days; Red triggers redevelopment (8.4)"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "Default: any loss above 0 on the loan (3.4). Loss: percentage of the loan not recovered. The competition does not publish the default event or workout period; the Basel CRE36.69 reference definition (90+ days past due or unlikely to pay) cannot be confirmed (LM-03)."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "Six loss bands for reporting: 0, 0–1, 1–5, 5–20, 20–50, 50–100 percentage points."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "Unknown span (no dates in the data). Not an IRB model."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "Point-in-time: features describe loans at the observation point; no downturn adjustment."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "Expected loss = blended severity for loans passing stage 1, else 0 (4.1). No calibration (4.9)."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: no margin of conservatism, because the output is a challenger only and feeds no capital or provision (2.7)."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "Out-of-time test by band (E-07), mean predicted vs realised loss: band 0: 0.02 vs 0.00; 0–1: 0.48 vs 0.51; 1–5: 2.9 vs 3.1; 5–20: 10.4 vs 11.6; 20–50: 28.7 vs 33.0; 50–100: 51.2 vs 71.5. Large losses are under-predicted (LM-02)."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "Downturn proxy scenario in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: 9,783 loans with loss (9.28%) is not a low-default sample."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "Blend MAE 0.447 against 0.471 for the beta regression reference and 0.81 for all-zero (E-07). The gain matters because the challenger must be at least as accurate as the production model to be a credible benchmark."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "Stage 1: n_estimators 3,000, max_depth 8 (and 9 for the GP branch), other GBM defaults; threshold 0.55. SVR: C 16, kernel rbf, gamma 0.000122. GP: theta0 1e-3, thetaL 1e-5, thetaU 10, absolute_exponential. GBR: n_estimators 1,300, max_depth 4, subsample 0.5, learning_rate 0.05. Blend 0.5/0.2/0.3. All set by the original developer (E-02); the repository imports GridSearchCV but no search is coded."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "Out-of-time test of 21,095 loans (3.5). Training MAE 0.381 against out-of-time MAE 0.447, a gap of 0.066; stage-1 training AUROC 0.996 against test 0.988 (E-07)."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "Original: no seeds. Port: random_state 2026 for all estimators; data order as in train_v2.csv (time-sorted per README); code version eb-models/el-challenger tag v1.0.0."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "Five seeds gave out-of-time MAE 0.4462 to 0.4481 (E-07). Blend weights and threshold variation in 4.10 moved MAE by at most 0.006."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "769 numeric anonymised features; 2.1% missing cells; loss is long-tailed (median loss of defaulted loans 6, maximum 100). Bias sources cannot be assessed because features are anonymised (3.9)."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "Feature selection (f_regression) uses all training loans including the out-of-time part in the original code; the port reruns selection on the 80% training part only, and the selected top-16 set is unchanged (E-07). No feature is known to be recorded after the loss date, but this cannot be confirmed for anonymised features (LM-01)."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "Economic rationale cannot be given for individual features because they are anonymised (f1 to f778 in the competition). The strongest stage-1 driver is the engineered difference of two features, which E-07 maps with 0.97 correlation to the bank's 'months since last payment' field."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "Permutation importance on the out-of-time test (E-07): engineered feature 16 accounts for 58% of stage-1 AUROC loss when permuted; the next 15 features together 22%. For stage 2, the top 10 features explain 47% of MAE increase."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "N/A for users: loan-level explanations are not produced because features are anonymised and the output makes no loan-level decision (2.2). Model Risk can run TreeSHAP on the GBM components on request."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "Permutation importance is unreliable for correlated engineered features and gives no direction. Analysts receive segment-level results only; Model Risk receives the full importance tables."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "N/A: the model does not affect individuals; it produces benchmark figures only (2.7)."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "Quarterly PSI of stage-1 probability and of the 23 mapped features; Amber 0.10, Red 0.25, as in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "Annual refit on the latest 5 years of bank losses. Refit with the same features and settings is a recalibration; any change to features, threshold, blend or estimators is a model change."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the model does not update itself."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "Analysts review every comparison (2.8)."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "Model files, feature index lists and port code versioned in eb-models/el-challenger; each quarterly run logs extract ID and file hashes."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md (method, private score, rank, memory requirement); Type: Report; Location: README.md; Supports fields: 3.1, 3.5, 4.2, 4.5, 4.7, 5.9\nID: E-02; Title: Training and prediction script; Type: Code; Location: predict.py; Supports fields: 3.2, 3.4, 3.6, 3.7, 4.4, 4.8, 4.10, 5.3, B.2\nID: E-03; Title: Feature pair lists; Type: Code; Location: features.py; Supports fields: 3.2, 4.5, 5.3\nID: E-04; Title: Licence; Type: Report; Location: LICENSE; Supports fields: 1.7, 7.9\nID: E-05; Title: public competition competition page; Type: Data; Location: public competition data page (link in README); Supports fields: 3.1, 3.4\nID: E-06; Title: Repository home page (no issues); Type: Report; Location: repository home page; Supports fields: 1.3\nID: E-07; Title: Example Bank port and evaluation report; Type: Output; Location: eb-models/el-challenger/reports/eval_2026-11-18.html; Supports fields: 2.4, 3.3, 3.5, 3.7, 3.8, 3.11, 4.3, 4.6, 4.7, 4.10, 5.1, 5.3 to 5.6, 5.9, 7.2, A.7, B.1, B.3, B.5, B.7 to B.9"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Credit Risk Methodology Model Development; Date: 2026-11-28; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Credit Risk Methodology; Date: 2026-11-28; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Two-Stage Expected Loss Challenger Model is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  }
+ ],
+ "developer": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "no",
+     "BI4": "no",
+     "BI5": "no"
+    },
+    "comment": "As a challenger it covers the whole loan book in the quarterly comparison, but it drives no provisioning or customer decision."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "no",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "Its output is one input to the quarterly comparison, which more than one team uses."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "yes",
+     "CX2": "yes",
+     "CX3": "yes",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "It combines a machine-learning classifier with a second loss stage, and explaining an output needs a separate tool."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "yes",
+     "AM2": "no",
+     "AM3": "yes",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "Its threshold and blend weights were set by judgement, and it uses public competition data with known gaps as a proxy."
+   }
+  }
+ },
+ "awaiting_resubmission": false,
+ "returned_questions": [
+  "4.2 Theory and rationale is blank.",
+  "E-09, cited in 5.6, is not in Annex C.",
+  "2.4: What is the correct loan count for the development training dataset: 150,471 or 105,471 loans?",
+  "4.1: Is the stage-1 decision threshold for passing loans to stage 2 set at 0.50 or 0.55?",
+  "5.5: What specific scenario tests were conducted to demonstrate forward-looking behaviour, and what were the numerical results?"
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates the loss on each loan as a percentage of the loan to serve as an independent challenger for investigating differences from production estimates.",
+    "field_id": "2.1",
+    "quote": "This model estimates the loss on each loan, as a percentage of the loan, using a different method, so that large differences from the production estimates can be investigated."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses a two-stage hurdle approach where a gradient boosting classifier filters zero-loss loans and a blended ensemble of three regressors estimates loss severity.",
+    "field_id": "4.1",
+    "quote": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.55 go to stage 2; all others get a loss of 0."
+   },
+   {
+    "label": "Data",
+    "text": "Development uses a public competition dataset of 105,471 loans with 769 anonymized features, while production applies a mapped feature store to Example Bank's unsecured loan book.",
+    "field_id": "2.4",
+    "quote": "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 105,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model is used by Credit Risk Methodology for challenger analysis and Model Risk Management for monitoring evidence.",
+    "field_id": "1.10",
+    "quote": "Credit Risk Methodology (challenger analysis) and Model Risk Management (monitoring evidence)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Key limitations include anonymized features that prevent economic interpretation, under-prediction of large losses, and an unpublished default outcome window.",
+    "field_id": "6.2",
+    "quote": "All features are anonymised."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "6.1",
+    "kind": "unsupported",
+    "quote": "Rationale: 23 features mapped with known meaning; the rest by statistical matching.",
+    "problem": "The claim that 746 anonymized features can be validly mapped to internal bank data using statistical matching lacks empirical evidence or quantitative validation metrics.",
+    "question": "What validation methodology and quality metrics demonstrate that the statistical matching of the 746 anonymized features produces meaningful inputs for bank loans?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "inconsistent",
+    "quote": "PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25.",
+    "problem": "The report that four mapped features exhibit a PSI above 0.25 conflicts with the monitoring controls in field 8.6 where a PSI of 0.25 represents a red breach requiring review.",
+    "question": "How will feature mapping instability be addressed given that four mapped features already exceed the red monitoring threshold prior to model launch?"
+   },
+   {
+    "field_id": "3.5",
+    "kind": "unsupported",
+    "quote": "Example Bank added a time-ordered split (first 80% for training, last 20%, 21,095 loans, as out-of-time test) and 5-fold CV (E-07).",
+    "problem": "Constructing an out-of-time test split based on dataset row index is unsupported because field 3.3 explicitly notes that the source data contains no date fields.",
+    "question": "How did the development team confirm that row index order in train_v2.csv represents a true chronological timeline for out-of-time testing?"
+   },
+   {
+    "field_id": "3.4",
+    "kind": "missing",
+    "quote": "The outcome window is not published by the competition (LM-03).",
+    "problem": "The document lacks the outcome observation period required to determine if the target variable matches Example Bank's definition of loss given default.",
+    "question": "What outcome window was assumed for default loss measurement, and how was it benchmarked against the bank's standard LGD observation period?"
+   },
+   {
+    "field_id": "5.4",
+    "kind": "inconsistent",
+    "quote": "MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71.",
+    "problem": "The observed MAE of 0.71 in segments with default rates above 16% violates the model success criteria specified in field 2.9 requiring an MAE of at most 0.50.",
+    "question": "What operational controls or segment exclusions will prevent using challenger predictions in high-default segments where accuracy exceeds the acceptable 0.50 MAE limit?"
+   },
+   {
+    "field_id": "4.10",
+    "kind": "unsupported",
+    "quote": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02).",
+    "problem": "Relying on public competition leaderboard scores to fix ensemble blend weights and classification thresholds is unsupported for banking production use.",
+    "question": "What objective optimization process on representative bank portfolio data supports using the competition leaderboard weights and threshold?"
+   },
+   {
+    "field_id": "3.9",
+    "kind": "vague",
+    "quote": "a check on bank data by age band is planned at first annual review.",
+    "problem": "The proposed bias evaluation is vague because it lacks defined statistical metrics, target thresholds, and pre-deployment testing schedules.",
+    "question": "Which specific fairness metrics and acceptance criteria will be used during the annual age band bias review?"
+   }
+  ]
+ },
+ "flag_decisions": [
+  "Specification",
+  "none",
+  "none",
+  "none",
+  "Specification",
+  "none",
+  "Documentation"
+ ],
+ "review_accepted": true,
+ "draft": {
+  "factors": [
+   {
+    "factor_id": "business_impact",
+    "answers": [
+     {
+      "question_id": "BI1",
+      "answer": "no",
+      "citations": [
+       "2.7"
+      ],
+      "evidence": "None: the output is used only as a benchmark for the production LGD model's monitoring; it does not feed capital, provisioning, stress testing, financial reporting or any customer decision.",
+      "reason": "The model output is not used for regulatory capital, provisioning, financial reporting, or stress testing."
+     },
+     {
+      "question_id": "BI2",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "The document does not provide the total size of the relevant portfolio or the percentage of it covered by the model."
+     },
+     {
+      "question_id": "BI3",
+      "answer": "no",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "No financial figure, provision or customer decision uses the challenger output.",
+      "reason": "The model output is not used for customer approvals, pricing, or setting limits."
+     },
+     {
+      "question_id": "BI4",
+      "answer": "no",
+      "citations": [
+       "2.7"
+      ],
+      "evidence": "None: the output is used only as a benchmark for the production LGD model's monitoring; it does not feed capital, provisioning, stress testing, financial reporting or any customer decision.",
+      "reason": "The model does not support any regulatory requirements where a wrong output could lead to a breach."
+     },
+     {
+      "question_id": "BI5",
+      "answer": "no",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "No financial figure, provision or customer decision uses the challenger output.",
+      "reason": "The model's output is not used for any customer-facing decisions or public financial reporting."
+     }
+    ],
+    "comment": "The model is used strictly as a benchmark for monitoring and does not influence financial reporting, capital, or customer decisions, as stated in fields 2.2 and 2.7."
+   },
+   {
+    "factor_id": "business_dependency",
+    "answers": [
+     {
+      "question_id": "BD1",
+      "answer": "no",
+      "citations": [
+       "2.8"
+      ],
+      "evidence": "A Credit Risk Methodology analyst reviews every quarterly comparison and decides whether a difference needs investigation; the challenger output is never used without that review.",
+      "reason": "The model output is reviewed by an analyst who then decides if an investigation is necessary, rather than the output being the sole basis for a decision."
+     },
+     {
+      "question_id": "BD2",
+      "answer": "no",
+      "citations": [
+       "2.8"
+      ],
+      "evidence": "A Credit Risk Methodology analyst reviews every quarterly comparison and decides whether a difference needs investigation; the challenger output is never used without that review.",
+      "reason": "All model outputs are reviewed by an analyst before any decision or investigation is initiated."
+     },
+     {
+      "question_id": "BD3",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "Downstream: LGD model EB-MDL-2020-007 monitoring pack only. No other model uses the output.",
+      "reason": "The model's output is used only in a monitoring pack and does not feed into other models."
+     },
+     {
+      "question_id": "BD4",
+      "answer": "no",
+      "citations": [
+       "7.7"
+      ],
+      "evidence": "If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CRM-PROC-09 (challenger comparison skipped for the quarter and noted in the monitoring report).",
+      "reason": "A manual fallback procedure exists that allows the business process to continue without the model's output."
+     },
+     {
+      "question_id": "BD5",
+      "answer": "yes",
+      "citations": [
+       "1.10"
+      ],
+      "evidence": "Credit Risk Methodology (challenger analysis) and Model Risk Management (monitoring evidence)",
+      "reason": "The model is used by both the Credit Risk Methodology team for challenger analysis and the Model Risk Management team for monitoring evidence."
+     }
+    ],
+    "comment": "The model's output is subject to manual review before use and has a defined manual fallback process, according to fields 2.8 and 7.7. It is used by both the Credit Risk Methodology and Model Risk Management teams as noted in field 1.10."
+   },
+   {
+    "factor_id": "complexity",
+    "answers": [
+     {
+      "question_id": "CX1",
+      "answer": "yes",
+      "citations": [
+       "1.6"
+      ],
+      "evidence": "Credit risk: LGD (expected-loss challenger: machine learning default classifier followed by a blended loss-severity regression)",
+      "reason": "The model uses machine learning methods for both its default classifier and loss-severity regression."
+     },
+     {
+      "question_id": "CX2",
+      "answer": "yes",
+      "citations": [
+       "B.10"
+      ],
+      "evidence": "Model Risk can run TreeSHAP on the GBM components on request.",
+      "reason": "Explaining the model's outputs requires the use of TreeSHAP, which is a separate tool."
+     },
+     {
+      "question_id": "CX3",
+      "answer": "yes",
+      "citations": [
+       "4.1"
+      ],
+      "evidence": "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.55 go to stage 2; all others get a loss of 0. Stage 2: three regressors (support vector regression, Gaussian process regression and gradient boosting regression) each predict the log of the loss, and their back-transformed predictions are blended with weights 0.5, 0.2 and 0.3.",
+      "reason": "The model architecture consists of a stage-1 classifier followed by a stage-2 blend of three different regression models."
+     },
+     {
+      "question_id": "CX4",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "Upstream: feature store. Downstream: LGD model EB-MDL-2020-007 monitoring pack only. No other model uses the output.",
+      "reason": "The document does not identify any other model that provides inputs to this model."
+     },
+     {
+      "question_id": "CX5",
+      "answer": "no",
+      "citations": [
+       "B.15"
+      ],
+      "evidence": "N/A: the model does not update itself.",
+      "reason": "The model does not have self-updating capabilities in the production environment."
+     }
+    ],
+    "comment": "The model uses a complex ensemble of machine learning algorithms including gradient boosting, SVR, and Gaussian processes, as detailed in fields 1.6 and 4.1. Explaining its outputs requires external tools like TreeSHAP according to field B.10."
+   },
+   {
+    "factor_id": "ambiguity",
+    "answers": [
+     {
+      "question_id": "AM1",
+      "answer": "yes",
+      "citations": [
+       "4.10"
+      ],
+      "evidence": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02).",
+      "reason": "The model's blend weights and classification threshold were manually set by the developer based on feedback."
+     },
+     {
+      "question_id": "AM2",
+      "answer": "no",
+      "citations": [
+       "6.1"
+      ],
+      "evidence": "ID: AS-01; Assumption: Bank features can be mapped to the 769 competition features.; Rationale: 23 features mapped with known meaning; the rest by statistical matching.; Impact if wrong: Challenger estimates meaningless for unmapped segments.; How it is tested or monitored: Column-level missing share and PSI checks each quarter (7.3).",
+      "reason": "All key assumptions listed in the document have associated testing or monitoring metrics."
+     },
+     {
+      "question_id": "AM3",
+      "answer": "yes",
+      "citations": [
+       "3.11"
+      ],
+      "evidence": "Mean fill for missing values and 0 for infinite values (3.7).",
+      "reason": "The model uses mean imputation for missing values and replaces infinite values with zero, which constitutes adjusted data."
+     },
+     {
+      "question_id": "AM4",
+      "answer": "yes",
+      "citations": [
+       "3.13"
+      ],
+      "evidence": "Anonymised features prevent mapping to bank data (LM-01); no published outcome window (LM-03); test-file imputation in the source (LM-04).",
+      "reason": "The document identifies several gaps, including anonymized features that prevent mapping to bank data and the lack of a published outcome window."
+     },
+     {
+      "question_id": "AM5",
+      "answer": "no",
+      "citations": [
+       "5.6"
+      ],
+      "evidence": "Beta regression severity reference (same stage 1): out-of-time MAE 0.471 against 0.447 for the blend (E-07).",
+      "reason": "The model was compared against a beta regression severity reference model."
+     }
+    ],
+    "comment": "Model design relies on expert-set weights and thresholds, and the development data contains significant gaps due to anonymization, as described in fields 4.10 and 3.13. Data adjustments such as mean imputation are also used, per field 3.11."
+   }
+  ]
+ },
+ "tier_review": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "no",
+     "BI4": "no",
+     "BI5": "no"
+    },
+    "comment": "The model is used strictly as a benchmark for monitoring and does not influence financial reporting, capital, or customer decisions, as stated in fields 2.2 and 2.7."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "no",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "The model's output is subject to manual review before use and has a defined manual fallback process, according to fields 2.8 and 7.7. It is used by both the Credit Risk Methodology and Model Risk Management teams as noted in field 1.10."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "yes",
+     "CX2": "yes",
+     "CX3": "yes",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "The model uses a complex ensemble of machine learning algorithms including gradient boosting, SVR, and Gaussian processes, as detailed in fields 1.6 and 4.1. Explaining its outputs requires external tools like TreeSHAP according to field B.10."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "yes",
+     "AM2": "no",
+     "AM3": "yes",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "Model design relies on expert-set weights and thresholds, and the development data contains significant gaps due to anonymization, as described in fields 4.10 and 3.13. Data adjustments such as mean imputation are also used, per field 3.11."
+   }
+  }
+ },
+ "plan": {
+  "validation_type": "New model",
+  "change_scope": "",
+  "cut_off": "2027-04-30",
+  "areas": [
+   "Documentation",
+   "Conceptual soundness",
+   "Data",
+   "Implementation",
+   "Outcomes analysis",
+   "Ongoing monitoring",
+   "Use and governance"
+  ],
+  "data_requests": [
+   {
+    "item": "Development, validation and test data, as used for the results in field 5.9",
+    "delivered": false
+   },
+   {
+    "item": "E-01: README.md (method, private score, rank, memory requirement) (README.md)",
+    "delivered": false
+   },
+   {
+    "item": "E-02: Training and prediction script (predict.py)",
+    "delivered": false
+   },
+   {
+    "item": "E-03: Feature pair lists (features.py)",
+    "delivered": false
+   },
+   {
+    "item": "E-04: Licence (LICENSE)",
+    "delivered": false
+   },
+   {
+    "item": "E-05: public competition competition page (public competition data page (link in README))",
+    "delivered": false
+   },
+   {
+    "item": "E-06: Repository home page (no issues) (repository home page)",
+    "delivered": false
+   },
+   {
+    "item": "E-07: Example Bank port and evaluation report (eb-models/el-challenger/reports/eval_2026-11-18.html)",
+    "delivered": false
+   }
+  ]
+ },
+ "suggestions": [
+  {
+   "title": "Feature Mapping and Representativeness Analysis",
+   "area": "Data",
+   "risk": "Feature mapping risk: the model may produce invalid estimates if the bank's features do not align with the anonymized competition features.",
+   "field_id": "6.1",
+   "quote": "Challenger estimates meaningless for unmapped segments.",
+   "test_item": "Stability and mapping of the 23 known features and the statistical matching of the remaining 746.",
+   "steps": [
+    "Extract the 769-column feature set from the bank's production environment for the current quarter.",
+    "Calculate the Population Stability Index (PSI) for the 23 features mapped to known meanings between the development data and production data.",
+    "Compare the missing value rates for all 769 columns in production against the 2.1% development baseline.",
+    "Review the statistical matching documentation for the 746 anonymized features to ensure consistency."
+   ],
+   "data_needed": "Development dataset (train_v2.csv) and the bank's quarterly feature store extract (769 columns).",
+   "metrics": [
+    "Population Stability Index (PSI)",
+    "Missing value percentage per column"
+   ],
+   "failure_looks_like": "PSI values for mapped features exceeding 0.25 or missing value rates for any column deviating by more than 2 percentage points from the development data."
+  },
+  {
+   "title": "High-Loss Severity Accuracy Review",
+   "area": "Outcomes analysis",
+   "risk": "Severity under-prediction risk: the model's systematic under-prediction of high-severity losses limits its effectiveness as a challenger for the production LGD model in stressed segments.",
+   "field_id": "6.2",
+   "quote": "Challenger understates loss in severe segments.",
+   "test_item": "Model accuracy (MAE) and bias specifically for loans with realized losses above 50%.",
+   "steps": [
+    "Filter the out-of-time test data (21,095 loans) into the six loss bands defined in field A.2.",
+    "Calculate the mean predicted loss and mean realized loss for the 50-100 percentage point band.",
+    "Calculate the Mean Absolute Error (MAE) specifically for loans in the 50-100 band.",
+    "Compare the segment-level bias against the 20% relative difference threshold used for monitoring investigations."
+   ],
+   "data_needed": "Out-of-time test set results (21,095 loans) including predicted and realized loss values.",
+   "metrics": [
+    "Mean Absolute Error (MAE) for high-loss loans",
+    "Mean Predicted vs Realized Loss"
+   ],
+   "failure_looks_like": "MAE for the 50-100% loss band exceeding 11.2 points or the mean predicted loss for that band falling significantly below the realized 71.5%."
+  },
+  {
+   "title": "Hurdle Model Threshold Optimality Review",
+   "area": "Conceptual soundness",
+   "risk": "The model's classification threshold was set based on external competition feedback rather than bank-specific data, potentially leading to suboptimal separation of zero-loss cases.",
+   "field_id": "4.10",
+   "quote": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02).",
+   "test_item": "The optimality of the 0.55 classification threshold for the bank's portfolio.",
+   "steps": [
+    "Generate stage-1 probabilities for the out-of-time test set.",
+    "Calculate the total MAE for the two-stage model while varying the threshold from 0.1 to 0.9 in 0.05 increments.",
+    "Compare the MAE of the 0.55 threshold against the minimum MAE found in the grid search."
+   ],
+   "data_needed": "Out-of-time test set (21,095 loans) with actual loss values.",
+   "metrics": [
+    "MAE per threshold",
+    "Stage-1 False Positive Rate",
+    "Stage-1 False Negative Rate"
+   ],
+   "failure_looks_like": "The 0.55 threshold results in an MAE that is >5% higher than the optimal threshold identified in the sensitivity analysis."
+  },
+  {
+   "title": "Production Environment Scoring Parity Test",
+   "area": "Implementation",
+   "risk": "Discrepancies between the development environment and the MEP production environment may lead to inconsistent scoring.",
+   "field_id": "7.2",
+   "quote": "Port output compared with the original 2014 submission file on the 210,944 public competition test loans on 2026-11-18: mean absolute difference 0.011 percentage points",
+   "test_item": "Consistency of model outputs between the development environment and the PROD-2 MEP environment.",
+   "steps": [
+    "Select a random sample of 5,000 loans from the production feature extract.",
+    "Execute the model (v1.0.0) on this sample in the development environment.",
+    "Execute the same model on the same sample in the MEP PROD-2 environment.",
+    "Calculate the difference between the two sets of outputs for every loan."
+   ],
+   "data_needed": "5,000 loan sample from the production feature extract; model code and weights from eb-models/el-challenger v1.0.0.",
+   "metrics": [
+    "Mean Absolute Difference (MAD)",
+    "Maximum Absolute Difference"
+   ],
+   "failure_looks_like": "Any loan-level difference in predicted loss percentage greater than 1e-5 (0.00001)."
+  }
+ ],
+ "rounds": 2,
+ "cards": [
+  {
+   "title": "Feature Mapping and Representativeness Analysis",
+   "area": "Data",
+   "risk": "Feature mapping risk: the model may produce invalid estimates if the bank's features do not align with the anonymized competition features.",
+   "question": "Are the bank's production features statistically representative of the development data, and is the mapping of the 23 known features stable?",
+   "data_and_window": "Development dataset (train_v2.csv) and the Example Bank quarterly feature store extract (769 columns) for the current production quarter.",
+   "method": "1. Extract the 769-column feature set from the production environment. 2. Calculate the Population Stability Index (PSI) for the 23 features mapped to known meanings between development and production. 3. Calculate the missing value rate for all 769 columns in production. 4. Compare production missing rates against the 2.1% development baseline. 5. Review the statistical matching documentation for the 746 anonymized features.",
+   "metrics": [
+    "Population Stability Index (PSI)",
+    "Missing value percentage per column"
+   ],
+   "edge_cases": "Features with zero variance in production, columns with 100% missing values, and segments with very low loan counts where PSI may be volatile.",
+   "pass_rule_kind": "number",
+   "pass_rule": "PSI for all 23 mapped features <= 0.25 and missing value rate deviation for all columns <= 2 percentage points from the 2.1% baseline.",
+   "evidence_to_keep": "PSI calculation spreadsheet, missing value report per column, and the statistical matching review notes.",
+   "checks": [
+    {
+     "metric": "PSI for all 23 mapped features",
+     "op": "<=",
+     "value": 0.25
+    },
+    {
+     "metric": "missing value rate deviation for all columns",
+     "op": "<=",
+     "value": 2.0
+    }
+   ]
+  },
+  {
+   "title": "High-Loss Severity Accuracy Review",
+   "area": "Outcomes analysis",
+   "risk": "Severity under-prediction risk: the model's systematic under-prediction of high-severity losses limits its effectiveness as a challenger for the production LGD model in stressed segments.",
+   "question": "Does the model maintain acceptable accuracy and bias for high-severity loss events (realized loss > 50%) compared to development benchmarks?",
+   "data_and_window": "Out-of-time test set results (21,095 loans) representing the last 20% of the time-sorted competition data.",
+   "method": "1. Filter the out-of-time test data into the six loss bands defined in field A.2. 2. Isolate the 50-100 percentage point band. 3. Calculate the Mean Absolute Error (MAE) for this segment. 4. Calculate the mean predicted loss and mean realized loss for this segment. 5. Calculate the relative bias as (Mean Realized - Mean Predicted) / Mean Realized.",
+   "metrics": [
+    "Mean Absolute Error (MAE) for 50-100% loss band",
+    "Mean Predicted Loss (50-100% band)",
+    "Mean Realized Loss (50-100% band)",
+    "Relative Bias"
+   ],
+   "edge_cases": "Loans with exactly 50% loss (boundary check), loans with 100% loss (maximum severity), and segments with very low volume of high-loss loans.",
+   "pass_rule_kind": "number",
+   "pass_rule": "MAE for the 50-100% loss band must be <= 11.2 points and the relative bias must be <= 0.20.",
+   "evidence_to_keep": "Segment-level performance table showing MAE, mean predicted, and mean realized loss for all six bands, with a focus on the 50-100% band.",
+   "checks": [
+    {
+     "metric": "MAE for the 50-100% loss band",
+     "op": "<=",
+     "value": 11.2
+    },
+    {
+     "metric": "relative bias",
+     "op": "<=",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "title": "Hurdle Model Threshold Optimality Review",
+   "area": "Conceptual soundness",
+   "risk": "The model's classification threshold (0.55) was inherited from a public competition leaderboard rather than being optimized for the bank's specific portfolio, which may lead to suboptimal Mean Absolute Error (MAE).",
+   "question": "Is the 0.55 classification threshold near-optimal for minimizing MAE on the bank's out-of-time test set compared to alternative thresholds?",
+   "data_and_window": "Out-of-time test set consisting of 21,095 loans, representing the last 20% of the time-sorted training file.",
+   "method": "1. Generate stage-1 default probabilities for the out-of-time test set using the gradient boosting classifier. 2. Perform a grid search by varying the classification threshold from 0.1 to 0.9 in increments of 0.05. 3. For each threshold, calculate the total model MAE, where loans below the threshold are assigned 0 loss and loans above are assigned the blended regressor output. 4. Identify the threshold that yields the minimum MAE. 5. Calculate the percentage difference between the MAE at the 0.55 threshold and the minimum MAE found in the grid search.",
+   "metrics": [
+    "MAE per threshold",
+    "Stage-1 False Positive Rate",
+    "Stage-1 False Negative Rate",
+    "Percentage MAE difference (0.55 vs optimal)"
+   ],
+   "edge_cases": "The test should specifically monitor performance in segments with defaulted shares above 16% and loans with losses above 50%, where the model is known to have higher error rates.",
+   "pass_rule_kind": "written",
+   "pass_rule": "The MAE at the 0.55 threshold must be within 5% of the minimum MAE identified in the grid search.",
+   "evidence_to_keep": "A table containing MAE, False Positive Rate, and False Negative Rate for each threshold in the grid search, and a sensitivity plot of MAE vs. Threshold.",
+   "checks": []
+  },
+  {
+   "title": "Production Environment Scoring Parity Test",
+   "area": "Implementation",
+   "risk": "Discrepancies between the development environment and the MEP production environment (PROD-2) may lead to inconsistent scoring, undermining the reliability of the challenger benchmark.",
+   "question": "Do model outputs generated in the MEP PROD-2 environment match those generated in the development environment for the same input data?",
+   "data_and_window": "A random sample of 5,000 loans from the Example Bank production feature extract (quarter-end extract as described in field 7.3).",
+   "method": "1. Extract a sample of 5,000 loans from the production feature store. 2. Execute the model (v1.0.0) on this sample in the development environment. 3. Execute the same model on the same sample in the MEP PROD-2 environment using the mep-py311:2026.10 runtime image. 4. Calculate the loan-level difference in predicted loss percentage between the two environments.",
+   "metrics": [
+    "Mean Absolute Difference (MAD)",
+    "Maximum Absolute Difference"
+   ],
+   "edge_cases": "Loans with missing values (imputed with training means), loans with infinite values (set to 0), and loans triggering the stage-1 threshold (0.55) or engineered feature 16 rule.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Maximum Absolute Difference <= 0.00001",
+   "evidence_to_keep": "CSV file containing loan IDs, dev scores, prod scores, and calculated differences; environment configuration logs for both environments.",
+   "checks": [
+    {
+     "metric": "Maximum Absolute Difference",
+     "op": "<=",
+     "value": 0.00001
+    }
+   ]
+  }
+ ],
+ "card_log": [
+  {
+   "draft": {
+    "title": "Feature Mapping and Representativeness Analysis",
+    "area": "Data",
+    "risk": "Feature mapping risk: the model may produce invalid estimates if the bank's features do not align with the anonymized competition features.",
+    "question": "Are the bank's production features statistically representative of the development data, and is the mapping of the 23 known features stable?",
+    "data_and_window": "Development dataset (train_v2.csv) and the Example Bank quarterly feature store extract (769 columns) for the current production quarter.",
+    "method": "1. Extract the 769-column feature set from the production environment. 2. Calculate the Population Stability Index (PSI) for the 23 features mapped to known meanings between development and production. 3. Calculate the missing value rate for all 769 columns in production. 4. Compare production missing rates against the 2.1% development baseline. 5. Review the statistical matching documentation for the 746 anonymized features.",
+    "metrics": [
+     "Population Stability Index (PSI)",
+     "Missing value percentage per column"
+    ],
+    "edge_cases": "Features with zero variance in production, columns with 100% missing values, and segments with very low loan counts where PSI may be volatile.",
+    "pass_rule_kind": "number",
+    "pass_rule": "PSI for all 23 mapped features <= 0.25 and missing value rate deviation for all columns <= 2 percentage points from the 2.1% baseline.",
+    "evidence_to_keep": "PSI calculation spreadsheet, missing value report per column, and the statistical matching review notes.",
+    "checks": [
+     {
+      "metric": "Max PSI of 23 mapped features",
+      "op": "<=",
+      "value": 0.25
+     },
+     {
+      "metric": "Max missing value rate deviation (percentage points)",
+      "op": "<=",
+      "value": 2.0
+     }
+    ],
+    "field_id": "3.8",
+    "quote": "Features are anonymised, so direct comparison with bank data is only possible for the 23 features the bank could map to known meanings (E-07); PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25."
+   },
+   "suggestion": "Feature Mapping and Representativeness Analysis",
+   "locked": {
+    "title": "Feature Mapping and Representativeness Analysis",
+    "area": "Data",
+    "risk": "Feature mapping risk: the model may produce invalid estimates if the bank's features do not align with the anonymized competition features.",
+    "question": "Are the bank's production features statistically representative of the development data, and is the mapping of the 23 known features stable?",
+    "data_and_window": "Development dataset (train_v2.csv) and the Example Bank quarterly feature store extract (769 columns) for the current production quarter.",
+    "method": "1. Extract the 769-column feature set from the production environment. 2. Calculate the Population Stability Index (PSI) for the 23 features mapped to known meanings between development and production. 3. Calculate the missing value rate for all 769 columns in production. 4. Compare production missing rates against the 2.1% development baseline. 5. Review the statistical matching documentation for the 746 anonymized features.",
+    "metrics": [
+     "Population Stability Index (PSI)",
+     "Missing value percentage per column"
+    ],
+    "edge_cases": "Features with zero variance in production, columns with 100% missing values, and segments with very low loan counts where PSI may be volatile.",
+    "pass_rule_kind": "number",
+    "pass_rule": "PSI for all 23 mapped features <= 0.25 and missing value rate deviation for all columns <= 2 percentage points from the 2.1% baseline.",
+    "evidence_to_keep": "PSI calculation spreadsheet, missing value report per column, and the statistical matching review notes.",
+    "checks": [
+     {
+      "metric": "PSI for all 23 mapped features",
+      "op": "<=",
+      "value": 0.25
+     },
+     {
+      "metric": "missing value rate deviation for all columns",
+      "op": "<=",
+      "value": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "High-Loss Severity Accuracy Review",
+    "area": "Outcomes analysis",
+    "risk": "Severity under-prediction risk: the model's systematic under-prediction of high-severity losses limits its effectiveness as a challenger for the production LGD model in stressed segments.",
+    "question": "Does the model maintain acceptable accuracy and bias for high-severity loss events (realized loss > 50%) compared to development benchmarks?",
+    "data_and_window": "Out-of-time test set results (21,095 loans) representing the last 20% of the time-sorted competition data.",
+    "method": "1. Filter the out-of-time test data into the six loss bands defined in field A.2. 2. Isolate the 50-100 percentage point band. 3. Calculate the Mean Absolute Error (MAE) for this segment. 4. Calculate the mean predicted loss and mean realized loss for this segment. 5. Calculate the relative bias as (Mean Realized - Mean Predicted) / Mean Realized.",
+    "metrics": [
+     "Mean Absolute Error (MAE) for 50-100% loss band",
+     "Mean Predicted Loss (50-100% band)",
+     "Mean Realized Loss (50-100% band)",
+     "Relative Bias"
+    ],
+    "edge_cases": "Loans with exactly 50% loss (boundary check), loans with 100% loss (maximum severity), and segments with very low volume of high-loss loans.",
+    "pass_rule_kind": "number",
+    "pass_rule": "MAE for the 50-100% loss band must be <= 11.2 points and the relative bias must be <= 0.20.",
+    "evidence_to_keep": "Segment-level performance table showing MAE, mean predicted, and mean realized loss for all six bands, with a focus on the 50-100% band.",
+    "checks": [
+     {
+      "metric": "MAE (50-100% band)",
+      "op": "<=",
+      "value": 11.2
+     },
+     {
+      "metric": "Relative Bias",
+      "op": "<=",
+      "value": 0.2
+     }
+    ],
+    "field_id": "3.5",
+    "quote": "Example Bank added a time-ordered split (first 80% for training, last 20%, 21,095 loans, as out-of-time test)"
+   },
+   "suggestion": "High-Loss Severity Accuracy Review",
+   "locked": {
+    "title": "High-Loss Severity Accuracy Review",
+    "area": "Outcomes analysis",
+    "risk": "Severity under-prediction risk: the model's systematic under-prediction of high-severity losses limits its effectiveness as a challenger for the production LGD model in stressed segments.",
+    "question": "Does the model maintain acceptable accuracy and bias for high-severity loss events (realized loss > 50%) compared to development benchmarks?",
+    "data_and_window": "Out-of-time test set results (21,095 loans) representing the last 20% of the time-sorted competition data.",
+    "method": "1. Filter the out-of-time test data into the six loss bands defined in field A.2. 2. Isolate the 50-100 percentage point band. 3. Calculate the Mean Absolute Error (MAE) for this segment. 4. Calculate the mean predicted loss and mean realized loss for this segment. 5. Calculate the relative bias as (Mean Realized - Mean Predicted) / Mean Realized.",
+    "metrics": [
+     "Mean Absolute Error (MAE) for 50-100% loss band",
+     "Mean Predicted Loss (50-100% band)",
+     "Mean Realized Loss (50-100% band)",
+     "Relative Bias"
+    ],
+    "edge_cases": "Loans with exactly 50% loss (boundary check), loans with 100% loss (maximum severity), and segments with very low volume of high-loss loans.",
+    "pass_rule_kind": "number",
+    "pass_rule": "MAE for the 50-100% loss band must be <= 11.2 points and the relative bias must be <= 0.20.",
+    "evidence_to_keep": "Segment-level performance table showing MAE, mean predicted, and mean realized loss for all six bands, with a focus on the 50-100% band.",
+    "checks": [
+     {
+      "metric": "MAE for the 50-100% loss band",
+      "op": "<=",
+      "value": 11.2
+     },
+     {
+      "metric": "relative bias",
+      "op": "<=",
+      "value": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Hurdle Model Threshold Optimality Review",
+    "area": "Conceptual soundness",
+    "risk": "The model's classification threshold (0.55) was inherited from a public competition leaderboard rather than being optimized for the bank's specific portfolio, which may lead to suboptimal Mean Absolute Error (MAE).",
+    "question": "Is the 0.55 classification threshold near-optimal for minimizing MAE on the bank's out-of-time test set compared to alternative thresholds?",
+    "data_and_window": "Out-of-time test set consisting of 21,095 loans, representing the last 20% of the time-sorted training file.",
+    "method": "1. Generate stage-1 default probabilities for the out-of-time test set using the gradient boosting classifier. 2. Perform a grid search by varying the classification threshold from 0.1 to 0.9 in increments of 0.05. 3. For each threshold, calculate the total model MAE, where loans below the threshold are assigned 0 loss and loans above are assigned the blended regressor output. 4. Identify the threshold that yields the minimum MAE. 5. Calculate the percentage difference between the MAE at the 0.55 threshold and the minimum MAE found in the grid search.",
+    "metrics": [
+     "MAE per threshold",
+     "Stage-1 False Positive Rate",
+     "Stage-1 False Negative Rate",
+     "Percentage MAE difference (0.55 vs optimal)"
+    ],
+    "edge_cases": "The test should specifically monitor performance in segments with defaulted shares above 16% and loans with losses above 50%, where the model is known to have higher error rates.",
+    "pass_rule_kind": "number",
+    "pass_rule": "The MAE at the 0.55 threshold must be within 5% of the minimum MAE identified in the grid search.",
+    "evidence_to_keep": "A table containing MAE, False Positive Rate, and False Negative Rate for each threshold in the grid search, and a sensitivity plot of MAE vs. Threshold.",
+    "checks": [
+     {
+      "metric": "Percentage MAE difference (0.55 vs optimal)",
+      "op": "<=",
+      "value": 5.0
+     }
+    ],
+    "field_id": "4.10",
+    "quote": "The blend weights 0.5/0.2/0.3 and the 0.55 threshold were set by the original developer from leaderboard feedback (E-02)."
+   },
+   "suggestion": "Hurdle Model Threshold Optimality Review",
+   "locked": {
+    "title": "Hurdle Model Threshold Optimality Review",
+    "area": "Conceptual soundness",
+    "risk": "The model's classification threshold (0.55) was inherited from a public competition leaderboard rather than being optimized for the bank's specific portfolio, which may lead to suboptimal Mean Absolute Error (MAE).",
+    "question": "Is the 0.55 classification threshold near-optimal for minimizing MAE on the bank's out-of-time test set compared to alternative thresholds?",
+    "data_and_window": "Out-of-time test set consisting of 21,095 loans, representing the last 20% of the time-sorted training file.",
+    "method": "1. Generate stage-1 default probabilities for the out-of-time test set using the gradient boosting classifier. 2. Perform a grid search by varying the classification threshold from 0.1 to 0.9 in increments of 0.05. 3. For each threshold, calculate the total model MAE, where loans below the threshold are assigned 0 loss and loans above are assigned the blended regressor output. 4. Identify the threshold that yields the minimum MAE. 5. Calculate the percentage difference between the MAE at the 0.55 threshold and the minimum MAE found in the grid search.",
+    "metrics": [
+     "MAE per threshold",
+     "Stage-1 False Positive Rate",
+     "Stage-1 False Negative Rate",
+     "Percentage MAE difference (0.55 vs optimal)"
+    ],
+    "edge_cases": "The test should specifically monitor performance in segments with defaulted shares above 16% and loans with losses above 50%, where the model is known to have higher error rates.",
+    "pass_rule_kind": "written",
+    "pass_rule": "The MAE at the 0.55 threshold must be within 5% of the minimum MAE identified in the grid search.",
+    "evidence_to_keep": "A table containing MAE, False Positive Rate, and False Negative Rate for each threshold in the grid search, and a sensitivity plot of MAE vs. Threshold.",
+    "checks": []
+   }
+  },
+  {
+   "draft": {
+    "title": "Production Environment Scoring Parity Test",
+    "area": "Implementation",
+    "risk": "Discrepancies between the development environment and the MEP production environment (PROD-2) may lead to inconsistent scoring, undermining the reliability of the challenger benchmark.",
+    "question": "Do model outputs generated in the MEP PROD-2 environment match those generated in the development environment for the same input data?",
+    "data_and_window": "A random sample of 5,000 loans from the Example Bank production feature extract (quarter-end extract as described in field 7.3).",
+    "method": "1. Extract a sample of 5,000 loans from the production feature store. 2. Execute the model (v1.0.0) on this sample in the development environment. 3. Execute the same model on the same sample in the MEP PROD-2 environment using the mep-py311:2026.10 runtime image. 4. Calculate the loan-level difference in predicted loss percentage between the two environments.",
+    "metrics": [
+     "Mean Absolute Difference (MAD)",
+     "Maximum Absolute Difference"
+    ],
+    "edge_cases": "Loans with missing values (imputed with training means), loans with infinite values (set to 0), and loans triggering the stage-1 threshold (0.55) or engineered feature 16 rule.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum Absolute Difference <= 0.00001",
+    "evidence_to_keep": "CSV file containing loan IDs, dev scores, prod scores, and calculated differences; environment configuration logs for both environments.",
+    "checks": [
+     {
+      "metric": "Maximum Absolute Difference",
+      "op": "<=",
+      "value": 0.00001
+     }
+    ],
+    "field_id": "7.2",
+    "quote": "Port output compared with the original 2014 submission file on the 210,944 public competition test loans on 2026-11-18: mean absolute difference 0.011 percentage points"
+   },
+   "suggestion": "Production Environment Scoring Parity Test",
+   "locked": {
+    "title": "Production Environment Scoring Parity Test",
+    "area": "Implementation",
+    "risk": "Discrepancies between the development environment and the MEP production environment (PROD-2) may lead to inconsistent scoring, undermining the reliability of the challenger benchmark.",
+    "question": "Do model outputs generated in the MEP PROD-2 environment match those generated in the development environment for the same input data?",
+    "data_and_window": "A random sample of 5,000 loans from the Example Bank production feature extract (quarter-end extract as described in field 7.3).",
+    "method": "1. Extract a sample of 5,000 loans from the production feature store. 2. Execute the model (v1.0.0) on this sample in the development environment. 3. Execute the same model on the same sample in the MEP PROD-2 environment using the mep-py311:2026.10 runtime image. 4. Calculate the loan-level difference in predicted loss percentage between the two environments.",
+    "metrics": [
+     "Mean Absolute Difference (MAD)",
+     "Maximum Absolute Difference"
+    ],
+    "edge_cases": "Loans with missing values (imputed with training means), loans with infinite values (set to 0), and loans triggering the stage-1 threshold (0.55) or engineered feature 16 rule.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum Absolute Difference <= 0.00001",
+    "evidence_to_keep": "CSV file containing loan IDs, dev scores, prod scores, and calculated differences; environment configuration logs for both environments.",
+    "checks": [
+     {
+      "metric": "Maximum Absolute Difference",
+      "op": "<=",
+      "value": 0.00001
+     }
+    ]
+   }
+  }
+ ],
+ "empty_reasons": {
+  "Ongoing monitoring": "No test was suggested for this area in the evaluation run; a validator would design one by hand.",
+  "Use and governance": "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+ },
+ "results": {
+  "Feature Mapping and Representativeness Analysis": {
+   "values": {
+    "PSI for all 23 mapped features": 0.31,
+    "missing value rate deviation for all columns": 1.4,
+    "Population Stability Index (PSI)": 0.31
+   },
+   "observations": "Highest PSI among the 23 mapped features is 0.31; 4 features exceed 0.25, confirming the document. Missing-rate deviation at most 1.4 points.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "High-Loss Severity Accuracy Review": {
+   "values": {
+    "MAE for the 50-100% loss band": 11.9,
+    "relative bias": 0.24,
+    "Mean Absolute Error (MAE) for 50-100% loss band": 11.9,
+    "Relative Bias": 0.24
+   },
+   "observations": "On the out-of-time 20%, MAE in the 50-100% loss band is 11.9 (rule 11.2) and losses are under-predicted by 24%.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Hurdle Model Threshold Optimality Review": {
+   "values": {},
+   "observations": "Grid over thresholds 0.45 to 0.65 confirms 0.55 within 0.0006 MAE of the optimum.",
+   "evidence": [],
+   "marked": "Pass",
+   "not_run_reason": ""
+  },
+  "Production Environment Scoring Parity Test": {
+   "values": {
+    "Maximum Absolute Difference": 2e-6,
+    "Mean Absolute Difference (MAD)": 4e-7
+   },
+   "observations": "Dev and PROD-2 outputs agree on 5,000 loans; maximum difference 2e-6.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "Fit is weak for high-loss loans and four mapped features are unstable; use as a segment-level challenger only is appropriate.",
+  "Implementation": "Production scoring matches development."
+ },
+ "monitoring_frequency": "Quarterly to the model owner and Model Risk Management, alongside the LGD model's monitoring; annually to the Model Risk Committee.",
+ "results_done": true,
+ "analysis": {
+  "summary": "testing suite yielded two passes and two failures across implementation, conceptual soundness, data, and outcomes analysis. While technical implementation parity and classification threshold optimality were confirmed, feature distribution instability and high-loss severity under-prediction resulted in test failures.",
+  "points": [
+   {
+    "kind": "meaning",
+    "text": "The High-Loss Severity Accuracy Review failed because the MAE for the 50-100% loss band reached 11.9 against the pass rule threshold of 11.2, and relative bias reached 0.24 against the threshold of 0.20. This confirms that losses in high-severity loss bands are under-predicted by 24%.",
+    "tests": [
+     "High-Loss Severity Accuracy Review"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "The test result of 11.9 MAE in the High-Loss Severity Accuracy Review exceeds the figure noted in section 5.4 of the model document.",
+    "tests": [
+     "High-Loss Severity Accuracy Review"
+    ],
+    "field_id": "5.4",
+    "quote": "Severity errors are largest for losses above 50% (MAE among those loans 11.2 points)."
+   },
+   {
+    "kind": "meaning",
+    "text": "The Feature Mapping and Representativeness Analysis failed because the highest PSI among the 23 mapped features reached 0.31, exceeding the 0.25 threshold. However, missing value rate deviation for all columns remained within limits at 1.4 percentage points.",
+    "tests": [
+     "Feature Mapping and Representativeness Analysis"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "The failure of the Feature Mapping and Representativeness Analysis aligns directly with section 3.8 of the model document.",
+    "tests": [
+     "Feature Mapping and Representativeness Analysis"
+    ],
+    "field_id": "3.8",
+    "quote": "PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25."
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "The outcome of the Hurdle Model Threshold Optimality Review validates the grid search findings reported in the model document.",
+    "tests": [
+     "Hurdle Model Threshold Optimality Review"
+    ],
+    "field_id": "4.10",
+    "quote": "E-07 grid over weights in steps of 0.1 and thresholds 0.45–0.65 found the optimum within 0.0006 MAE of these values."
+   },
+   {
+    "kind": "pattern",
+    "text": "Both failed tests highlight limitations when applying external anonymized features to portfolio performance. Population instability across 4 features (PSI up to 0.31) coincides with severe under-prediction in high-loss bands (24% relative bias).",
+    "tests": [
+     "Feature Mapping and Representativeness Analysis",
+     "High-Loss Severity Accuracy Review"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "follow_up",
+    "text": "A follow-up test evaluating alternative blend weightings for Stage 2 regressors specifically on high-loss segments could be conducted. This would help determine if the 24% under-prediction bias in the 50-100% loss band can be reduced without degrading overall MAE.",
+    "tests": [
+     "High-Loss Severity Accuracy Review"
+    ],
+    "field_id": "",
+    "quote": ""
+   }
+  ]
+ },
+ "initial_view": "Acceptable only as a segment-level challenger. High-loss loans are under-predicted and four mapped features are unstable; I expect Medium findings, no High.",
+ "hitl": true,
+ "drafts": [],
+ "wording_applied": true,
+ "draft_outcomes": [
+  {
+   "draft_id": "D-1",
+   "outcome": "edited",
+   "severity_matched_llm": false
+  },
+  {
+   "draft_id": "D-2",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-3",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-4",
+   "outcome": "edited",
+   "severity_matched_llm": false
+  },
+  {
+   "draft_id": "D-5",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "title": "High population instability in mapped features",
+   "category": "Data",
+   "description": "Four of the 23 mapped features exceeded the 0.25 Population Stability Index threshold, reaching a maximum PSI of 0.31. The missing value rate deviation remained within tolerance at 1.4 percentage points.",
+   "evidence": [
+    "Test: Feature Mapping and Representativeness Analysis",
+    "Model document field 3.8: \"PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25.\""
+   ],
+   "impact": "Already limited by segment-level use and recorded as LM-01.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "The developer should analyze the four unstable features and adjust feature selection or mapping to align with bank data.",
+   "owner": "Head of Credit Risk Methodology",
+   "source": "Test: Feature Mapping and Representativeness Analysis",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Data",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Feature instability risks generating unreliable challenger estimates, though impact is constrained to segment benchmark comparisons.",
+   "assessment": null
+  },
+  {
+   "id": "F-02",
+   "title": "Under-prediction of high-severity losses",
+   "category": "Methodology",
+   "description": "In the 50-100% loss band on the 20% out-of-time test, the model achieved an MAE of 11.9 against the limit of 11.2. High-severity losses were systematically under-predicted by 24%, exceeding the relative bias limit of 0.20.",
+   "evidence": [
+    "Test: High-Loss Severity Accuracy Review",
+    "Model document field 6.2: \"Large losses (above 50%) are under-predicted (A.7).\""
+   ],
+   "impact": "Systematic under-prediction of severe losses reduces the model's effectiveness as a challenger benchmark in stressed credit segments.",
+   "severity_before": "Medium",
+   "hitl": true,
+   "recommendation": "The developer should refine the stage 2 severity regression component to improve prediction accuracy for high-loss segments.",
+   "owner": "Head of Credit Risk Methodology",
+   "source": "Test: High-Loss Severity Accuracy Review",
+   "status": "Open",
+   "responses": [
+    {
+     "kind": "Propose a fix",
+     "text": "Add a severity uplift for predicted losses above 50% and report band bias quarterly.",
+     "on": "2026-12-08"
+    }
+   ],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Methodology",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Under-predicting high-severity losses harms benchmark accuracy in stressed segments, though direct financial loss is limited as output is non-operational.",
+   "assessment": {
+    "suggestion": "keep",
+    "reasoning": "The developer acknowledges the issue and proposes a fix, but a promise to add a severity uplift is not evidence that the under-prediction is resolved. The finding should remain open until the model's performance is re-tested against the established limits.",
+    "response_quote": "Add a severity uplift for predicted losses above 50% and report band bias quarterly.",
+    "evidence_needed": "The validator should check updated out-of-time test results to confirm the MAE is below 11.2 and the relative bias is within the 0.20 limit for the 50-100% loss band.",
+    "responses": 1
+   }
+  },
+  {
+   "id": "F-03",
+   "title": "Lack of evidence for statistical matching of anonymized features",
+   "category": "Specification",
+   "description": "The assumption that 746 anonymized features can be mapped to bank data using statistical matching lacks quantitative validation metrics or empirical evidence. Only 23 features have known mapped meanings.",
+   "evidence": [
+    "Model document field 6.1: \"Rationale: 23 features mapped with known meaning; the rest by statistical matching.\"",
+    "Model document field 6.1: \"Rationale: 23 features mapped with known meaning; the rest by statistical matching.\""
+   ],
+   "impact": "If statistical matching is inaccurate, challenger estimates for unmapped segments could become meaningless.",
+   "severity_before": "Medium",
+   "hitl": true,
+   "recommendation": "The developer should document the validation methodology and quality metrics demonstrating that statistical matching produces valid inputs for bank loans.",
+   "owner": "Head of Credit Risk Methodology",
+   "source": "Document review: field 6.1",
+   "status": "Open",
+   "responses": [
+    {
+     "kind": "Propose a fix",
+     "text": "Restrict inputs to the 23 mapped features for the bank refit and drop statistical matching.",
+     "on": "2026-12-08"
+    }
+   ],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Specification",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Unvalidated feature matching across 746 features could compromise model estimates for unmapped loan segments.",
+   "assessment": {
+    "suggestion": "keep",
+    "reasoning": "The developer proposes to resolve the issue by removing the statistical matching process and the 746 unmapped features. This response acknowledges the lack of validation by opting to eliminate the unmapped inputs entirely.",
+    "response_quote": "Restrict inputs to the 23 mapped features for the bank refit and drop statistical matching.",
+    "evidence_needed": "The validator should verify the updated model configuration and code to ensure that only the 23 mapped features are utilized and that statistical matching has been removed from the data pipeline.",
+    "responses": 1
+   }
+  },
+  {
+   "id": "F-04",
+   "title": "Accuracy threshold exceeded in high-default segments",
+   "category": "Specification",
+   "description": "In segments with default rates above 16%, the model's MAE rises to 0.71. This breaches the model success criterion defined in field 2.9 requiring an MAE of at most 0.50.",
+   "evidence": [
+    "Model document field 5.4: \"MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71.\"",
+    "Model document field 5.4: \"MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71.\""
+   ],
+   "impact": "Usage is already limited to segment comparison, and analysts review every difference.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "The developer should document segment exclusions or operational controls to prevent relying on challenger predictions where default rates exceed 16%.",
+   "owner": "Head of Credit Risk Methodology",
+   "source": "Document review: field 5.4",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Specification",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Exceeding accuracy limits in high-default segments impairs monitoring utility, but controls can restrict usage in those segments.",
+   "assessment": null
+  },
+  {
+   "id": "F-05",
+   "title": "Undefined criteria for annual bias review",
+   "category": "Documentation",
+   "description": "The planned annual review of bias by age band does not specify evaluation metrics, acceptance thresholds, or testing schedules. Field 3.9 states only that a check on bank data by age band is planned at the first annual review.",
+   "evidence": [
+    "Model document field 3.9: \"a check on bank data by age band is planned at first annual review.\"",
+    "Model document field 3.9: \"a check on bank data by age band is planned at first annual review.\""
+   ],
+   "impact": "Without defined fairness metrics and acceptance thresholds, the bank cannot effectively evaluate potential bias during annual reviews.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "The developer should specify the exact fairness metrics, acceptance criteria, and procedures for the annual age band bias review.",
+   "owner": "Head of Credit Risk Methodology",
+   "source": "Document review: field 3.9",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "Vague testing plans cause limited immediate harm because the model output is used solely as a benchmark and makes no customer decisions.",
+   "assessment": null
+  }
+ ],
+ "findings_done": true,
+ "conditions": [],
+ "status_reason": "All five findings are Low: the model is a segment-level challenger whose output is always reviewed by an analyst and never drives a decision. Fit for that use.",
+ "executive_summary": "The Two-Stage Expected Loss Challenger Model is a Class C (Medium) model used for quarterly segment-level comparisons and ad hoc investigations of loss estimates. Production scoring parity was confirmed with a maximum absolute difference of 2e-06 against development outputs.\n\nThe validation status is Recommended, following finding F-01 regarding high population instability in mapped features. Testing identified four features with a Population Stability Index above 0.25, with a maximum observed value of 0.31.\n\nOther material findings include a 24% under-prediction of high-severity losses and an MAE of 0.71 in high-default segments, which exceeds the 0.50 success threshold. The validation also noted a lack of evidence for statistical matching of anonymized features and undefined criteria for annual bias reviews.\n\nThere are no conditions for this model.",
+ "summary_drafted": "The Two-Stage Expected Loss Challenger Model is a Class C (Medium) model used for quarterly segment-level comparisons and ad hoc investigations of loss estimates. Production scoring parity was confirmed with a maximum absolute difference of 2e-06 against development outputs.\n\nThe validation status is Recommended, following finding F-01 regarding high population instability in mapped features. Testing identified four features with a Population Stability Index above 0.25, with a maximum observed value of 0.31.\n\nOther material findings include a 24% under-prediction of high-severity losses and an MAE of 0.71 in high-default segments, which exceeds the 0.50 success threshold. The validation also noted a lack of evidence for statistical matching of anonymized features and undefined criteria for annual bias reviews.\n\nThere are no conditions for this model.",
+ "status_given": "2026-12-08",
+ "report": [
+  {
+   "title": "Cover",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "Value"
+      ],
+      [
+       "Model",
+       "Two-Stage Expected Loss Challenger Model (public competition Loan Default Prediction solution, freedomljc/Loan_Default_Prediction)"
+      ],
+      [
+       "Validation ID",
+       "MV-0003"
+      ],
+      [
+       "Model document version",
+       "2 (Document version 1.0, 2026-11-28)"
+      ],
+      [
+       "Validation type",
+       "New model"
+      ],
+      [
+       "Tier",
+       "Class C (Medium), score 40 out of 100"
+      ],
+      [
+       "Cut-off date",
+       "2027-04-30"
+      ],
+      [
+       "Report date",
+       "2026-12-08"
+      ],
+      [
+       "Status",
+       "Recommended"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Executive summary",
+   "blocks": [
+    {
+     "p": "The Two-Stage Expected Loss Challenger Model is a Class C (Medium) model used for quarterly segment-level comparisons and ad hoc investigations of loss estimates. Production scoring parity was confirmed with a maximum absolute difference of 2e-06 against development outputs.\n\nThe validation status is Recommended, following finding F-01 regarding high population instability in mapped features. Testing identified four features with a Population Stability Index above 0.25, with a maximum observed value of 0.31.\n\nOther material findings include a 24% under-prediction of high-severity losses and an MAE of 0.71 in high-default segments, which exceeds the 0.50 success threshold. The validation also noted a lack of evidence for statistical matching of anonymized features and undefined criteria for annual bias reviews.\n\nThere are no conditions for this model."
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Status: Recommended. The status follows finding F-01 (Low): High population instability in mapped features."
+    },
+    {
+     "p": "5 findings: 0 High, 0 Medium, 5 Low."
+    },
+    {
+     "p": "Conditions: none."
+    }
+   ]
+  },
+  {
+   "title": "Model overview",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "From the model document"
+      ],
+      [
+       "Intended use",
+       "(1) Quarterly comparison of challenger and production loss estimates by segment in the LGD model's monitoring pack. (2) Ad hoc investigation of segments where the two differ by more than 20% (relative). No financial figure, provision or customer decision uses the challenger output."
+      ],
+      [
+       "Population",
+       "Development: public competition 'Loan Default Prediction – Imperial College London' training file train_v2.csv, 105,471 loans, 769 anonymised features, 9,783 loans with loss above 0 (9.28%) (E-07). Production: Example Bank unsecured loan book, about 260,000 loans, for challenger comparison only."
+      ],
+      [
+       "Method",
+       "Stage 1: a gradient boosting classifier estimates whether each loan will have any loss. Loans with a probability above 0.55 go to stage 2; all others get a loss of 0. Stage 2: three regressors (support vector regression, Gaussian process regression and gradient boosting regression) each predict the log of the loss, and their back-transformed predictions are blended with weights 0.5, 0.2 and 0.3. Loans whose engineered feature 16 is 1 or more are set to 0 loss."
+      ],
+      [
+       "Owner",
+       "Head of Credit Risk Methodology, Example Bank; accountable for the model's use and performance"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scope",
+   "blocks": [
+    {
+     "p": "Areas reviewed: Documentation, Conceptual soundness, Data, Implementation, Outcomes analysis, Ongoing monitoring, Use and governance."
+    },
+    {
+     "p": ""
+    },
+    {
+     "table": [
+      [
+       "Data or code requested",
+       "Delivered"
+      ],
+      [
+       "Development, validation and test data, as used for the results in field 5.9",
+       "No"
+      ],
+      [
+       "E-01: README.md (method, private score, rank, memory requirement) (README.md)",
+       "No"
+      ],
+      [
+       "E-02: Training and prediction script (predict.py)",
+       "No"
+      ],
+      [
+       "E-03: Feature pair lists (features.py)",
+       "No"
+      ],
+      [
+       "E-04: Licence (LICENSE)",
+       "No"
+      ],
+      [
+       "E-05: public competition competition page (public competition data page (link in README))",
+       "No"
+      ],
+      [
+       "E-06: Repository home page (no issues) (repository home page)",
+       "No"
+      ],
+      [
+       "E-07: Example Bank port and evaluation report (eb-models/el-challenger/reports/eval_2026-11-18.html)",
+       "No"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tier assessment",
+   "blocks": [
+    {
+     "p": "Final tier: Class C (Medium), score 40 out of 100. The workflow calculated it from the validator's answers (clauses 4.3 and 4.4)."
+    },
+    {
+     "table": [
+      [
+       "ID",
+       "Question",
+       "Developer",
+       "Validator"
+      ],
+      [
+       "BI1",
+       "Is the output used for regulatory capital, provisioning, financial reporting or stress testing?",
+       "No",
+       "No"
+      ],
+      [
+       "BI2",
+       "Does the model cover more than 10% of the relevant portfolio or customer base?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BI3",
+       "Does the output directly affect a customer's approval, price or limit?",
+       "No",
+       "No"
+      ],
+      [
+       "BI4",
+       "Could a wrong output cause a regulatory breach?",
+       "No",
+       "No"
+      ],
+      [
+       "BI5",
+       "Would an error be visible to customers or the public?",
+       "No",
+       "No"
+      ],
+      [
+       "BD1",
+       "Is the output the main input to the decision it supports?",
+       "No",
+       "No"
+      ],
+      [
+       "BD2",
+       "Does the decision take effect with no person reviewing it first?",
+       "No",
+       "No"
+      ],
+      [
+       "BD3",
+       "Do other models use this model's output?",
+       "No",
+       "No"
+      ],
+      [
+       "BD4",
+       "Would a key business process stop if the model were unavailable?",
+       "No",
+       "No"
+      ],
+      [
+       "BD5",
+       "Is the model used by more than one team or for more than one purpose?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX1",
+       "Does the model use machine learning? Logistic and linear regression do not count.",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX2",
+       "Does explaining an output need a separate tool, such as SHAP or LIME, or is it not possible at all?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX3",
+       "Does the model combine several sub-models or segments?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX4",
+       "Does the model take inputs from another model?",
+       "No",
+       "No"
+      ],
+      [
+       "CX5",
+       "Does the model update itself in production without a manual release, or can a provider change it that way?",
+       "No",
+       "No"
+      ],
+      [
+       "AM1",
+       "Does expert judgement shape the model's design or output?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM2",
+       "Does any key assumption lack test evidence?",
+       "No",
+       "No"
+      ],
+      [
+       "AM3",
+       "Does the model use proxy, adjusted, alternative or synthetic data?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM4",
+       "Does the development data have known gaps for the population in scope?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM5",
+       "Is there no challenger or benchmark to compare the model against?",
+       "No",
+       "No"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Factor",
+       "Validator's comment"
+      ],
+      [
+       "Business impact",
+       "The model is used strictly as a benchmark for monitoring and does not influence financial reporting, capital, or customer decisions, as stated in fields 2.2 and 2.7."
+      ],
+      [
+       "Business dependency",
+       "The model's output is subject to manual review before use and has a defined manual fallback process, according to fields 2.8 and 7.7. It is used by both the Credit Risk Methodology and Model Risk Management teams as noted in field 1.10."
+      ],
+      [
+       "Complexity",
+       "The model uses a complex ensemble of machine learning algorithms including gradient boosting, SVR, and Gaussian processes, as detailed in fields 1.6 and 4.1. Explaining its outputs requires external tools like TreeSHAP according to field B.10."
+      ],
+      [
+       "Ambiguity",
+       "Model design relies on expert-set weights and thresholds, and the development data contains significant gaps due to anonymization, as described in fields 4.10 and 3.13. Data adjustments such as mean imputation are also used, per field 3.11."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Documentation review",
+   "blocks": [
+    {
+     "p": "The model document went through 2 version(s) before it was accepted."
+    },
+    {
+     "table": [
+      [
+       "Field",
+       "Flag",
+       "Problem",
+       "Decision"
+      ],
+      [
+       "6.1",
+       "unsupported",
+       "The claim that 746 anonymized features can be validly mapped to internal bank data using statistical matching lacks empirical evidence or quantitative validation metrics.",
+       "Specification finding"
+      ],
+      [
+       "3.8",
+       "inconsistent",
+       "The report that four mapped features exhibit a PSI above 0.25 conflicts with the monitoring controls in field 8.6 where a PSI of 0.25 represents a red breach requiring review.",
+       "Not an issue"
+      ],
+      [
+       "3.5",
+       "unsupported",
+       "Constructing an out-of-time test split based on dataset row index is unsupported because field 3.3 explicitly notes that the source data contains no date fields.",
+       "Not an issue"
+      ],
+      [
+       "3.4",
+       "missing",
+       "The document lacks the outcome observation period required to determine if the target variable matches Example Bank's definition of loss given default.",
+       "Not an issue"
+      ],
+      [
+       "5.4",
+       "inconsistent",
+       "The observed MAE of 0.71 in segments with default rates above 16% violates the model success criteria specified in field 2.9 requiring an MAE of at most 0.50.",
+       "Specification finding"
+      ],
+      [
+       "4.10",
+       "unsupported",
+       "Relying on public competition leaderboard scores to fix ensemble blend weights and classification thresholds is unsupported for banking production use.",
+       "Not an issue"
+      ],
+      [
+       "3.9",
+       "vague",
+       "The proposed bias evaluation is vague because it lacks defined statistical metrics, target thresholds, and pre-deployment testing schedules.",
+       "Documentation finding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Required reviews",
+   "blocks": [
+    {
+     "p": "Conceptual soundness: Fit is weak for high-loss loans and four mapped features are unstable; use as a segment-level challenger only is appropriate."
+    },
+    {
+     "p": "Implementation: Production scoring matches development."
+    },
+    {
+     "p": "Monitoring frequency: Quarterly to the model owner and Model Risk Management, alongside the LGD model's monitoring; annually to the Model Risk Committee."
+    }
+   ]
+  },
+  {
+   "title": "Testing",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Test",
+       "Area",
+       "Pass rule and result",
+       "Outcome",
+       "Notes"
+      ],
+      [
+       "Feature Mapping and Representativeness Analysis",
+       "Data",
+       "PSI for all 23 mapped features <= 0.25 → 0.31; missing value rate deviation for all columns <= 2 → 1.4",
+       "Fail",
+       "Highest PSI among the 23 mapped features is 0.31; 4 features exceed 0.25, confirming the document. Missing-rate deviation at most 1.4 points."
+      ],
+      [
+       "High-Loss Severity Accuracy Review",
+       "Outcomes analysis",
+       "MAE for the 50-100% loss band <= 11.2 → 11.9; relative bias <= 0.2 → 0.24",
+       "Fail",
+       "On the out-of-time 20%, MAE in the 50-100% loss band is 11.9 (rule 11.2) and losses are under-predicted by 24%."
+      ],
+      [
+       "Hurdle Model Threshold Optimality Review",
+       "Conceptual soundness",
+       "The MAE at the 0.55 threshold must be within 5% of the minimum MAE identified in the grid search.",
+       "Pass",
+       "Grid over thresholds 0.45 to 0.65 confirms 0.55 within 0.0006 MAE of the optimum."
+      ],
+      [
+       "Production Environment Scoring Parity Test",
+       "Implementation",
+       "Maximum Absolute Difference <= 1e-05 → 2e-06",
+       "Pass",
+       "Dev and PROD-2 outputs agree on 5,000 loans; maximum difference 2e-6."
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Area with no test",
+       "Reason"
+      ],
+      [
+       "Ongoing monitoring",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ],
+      [
+       "Use and governance",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Findings register",
+   "blocks": [
+    {
+     "table": [
+      [
+       "ID",
+       "Title",
+       "Category",
+       "Severity",
+       "Evidence",
+       "Impact",
+       "Owner",
+       "Status",
+       "Deadlines"
+      ],
+      [
+       "F-01",
+       "High population instability in mapped features",
+       "Data",
+       "Low",
+       "Test: Feature Mapping and Representativeness Analysis; Model document field 3.8: \"PSI of those 23 ranges from 0.03 to 0.31, with 4 above 0.25.\"",
+       "Already limited by segment-level use and recorded as LM-01.",
+       "Head of Credit Risk Methodology",
+       "Open",
+       "Plan 2027-07-30, closure 2028-04-30"
+      ],
+      [
+       "F-02",
+       "Under-prediction of high-severity losses",
+       "Methodology",
+       "Medium → Low (HITL)",
+       "Test: High-Loss Severity Accuracy Review; Model document field 6.2: \"Large losses (above 50%) are under-predicted (A.7).\"",
+       "Systematic under-prediction of severe losses reduces the model's effectiveness as a challenger benchmark in stressed credit segments.",
+       "Head of Credit Risk Methodology",
+       "Open",
+       "Plan 2027-07-30, closure 2028-04-30"
+      ],
+      [
+       "F-03",
+       "Lack of evidence for statistical matching of anonymized features",
+       "Specification",
+       "Medium → Low (HITL)",
+       "Model document field 6.1: \"Rationale: 23 features mapped with known meaning; the rest by statistical matching.\"; Model document field 6.1: \"Rationale: 23 features mapped with known meaning; the rest by statistical matching.\"",
+       "If statistical matching is inaccurate, challenger estimates for unmapped segments could become meaningless.",
+       "Head of Credit Risk Methodology",
+       "Open",
+       "Plan 2027-07-30, closure 2028-04-30"
+      ],
+      [
+       "F-04",
+       "Accuracy threshold exceeded in high-default segments",
+       "Specification",
+       "Low",
+       "Model document field 5.4: \"MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71.\"; Model document field 5.4: \"MAE stays ≤ 0.50 when the share of defaulted loans in a segment is 4% to 16%; above 16% MAE rises to 0.71.\"",
+       "Usage is already limited to segment comparison, and analysts review every difference.",
+       "Head of Credit Risk Methodology",
+       "Open",
+       "Plan 2027-07-30, closure 2028-04-30"
+      ],
+      [
+       "F-05",
+       "Undefined criteria for annual bias review",
+       "Documentation",
+       "Low",
+       "Model document field 3.9: \"a check on bank data by age band is planned at first annual review.\"; Model document field 3.9: \"a check on bank data by age band is planned at first annual review.\"",
+       "Without defined fairness metrics and acceptance thresholds, the bank cannot effectively evaluate potential bias during annual reviews.",
+       "Head of Credit Risk Methodology",
+       "Open",
+       "Plan 2027-07-30, closure 2028-04-30"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Developer exchanges",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Finding",
+       "Response",
+       "Text",
+       "Date"
+      ],
+      [
+       "F-02",
+       "Propose a fix",
+       "Add a severity uplift for predicted losses above 50% and report band bias quarterly.",
+       "2026-12-08"
+      ],
+      [
+       "F-03",
+       "Propose a fix",
+       "Restrict inputs to the 23 mapped features for the bank refit and drop statistical matching.",
+       "2026-12-08"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Conditions",
+   "blocks": [
+    {
+     "p": "No conditions."
+    }
+   ]
+  },
+  {
+   "title": "Status and rationale",
+   "blocks": [
+    {
+     "p": "Status: Recommended."
+    },
+    {
+     "p": "All five findings are Low: the model is a segment-level challenger whose output is always reviewed by an analyst and never drives a decision. Fit for that use."
+    }
+   ]
+  },
+  {
+   "title": "AI use",
+   "blocks": [
+    {
+     "p": "The LLM drafted; the validator decided. Every LLM statement about the model carried a quote, checked by the workflow."
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "LLM suggestions",
+       "Used",
+       "Changed or not used"
+      ],
+      [
+       "Document review flags",
+       "7",
+       "3 kept as findings",
+       "4 judged not an issue"
+      ],
+      [
+       "Test suggestions",
+       "4",
+       "4 turned into test cards",
+       "0 not used"
+      ],
+      [
+       "Test card drafts",
+       "4",
+       "3 locked as drafted",
+       "1 edited before locking"
+      ],
+      [
+       "Finding drafts",
+       "5",
+       "3 accepted, 2 edited",
+       "0 rejected"
+      ],
+      [
+       "Results explanation",
+       "7",
+       "shown to the validator",
+       "explains only; pass and fail come from rules"
+      ],
+      [
+       "Severity suggestions",
+       "5",
+       "3 matched the validator's severity",
+       "2 differed"
+      ],
+      [
+       "Response assessments",
+       "2",
+       "shown to the validator",
+       "the validator decided each finding"
+      ],
+      [
+       "Executive summary",
+       "1",
+       "used as drafted",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sign-off",
+   "blocks": [
+    {
+     "p": "Validator's sign-off: 2026-12-08. The approver's decision is recorded separately."
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "approver": "Head of Model Validation",
+  "decision": "Approve",
+  "reasons": "",
+  "on": "2026-12-08"
+ },
+ "monitoring_start": "2026-12-08",
+ "monitoring": [],
+ "breach_decisions": []
+}

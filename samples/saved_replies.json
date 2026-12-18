@@ -1,0 +1,629 @@
+{
+  "tier": {
+    "factors": [
+      {
+        "factor_id": "business_impact",
+        "comment": "The score sets approval and price for every new application (2.2, 2.4), and applicants see the result online (2.3). Field 2.7 rules out capital, provisioning, reporting and stress testing, but it does not say whether a regulatory requirement applies.",
+        "answers": [
+          {
+            "question_id": "BI1",
+            "answer": "no",
+            "citations": [
+              "2.7"
+            ],
+            "evidence": "Not used for regulatory capital, provisioning, financial reporting or stress testing",
+            "reason": "Field 2.7 rules out all four uses."
+          },
+          {
+            "question_id": "BI2",
+            "answer": "yes",
+            "citations": [
+              "2.4"
+            ],
+            "evidence": "Every new unsecured personal loan application",
+            "reason": "The model scores every application for this product, so it covers more than 10%."
+          },
+          {
+            "question_id": "BI3",
+            "answer": "yes",
+            "citations": [
+              "2.2"
+            ],
+            "evidence": "sets the approve or decline decision and the interest rate band",
+            "reason": "The score directly sets a customer's approval and price."
+          },
+          {
+            "question_id": "BI4",
+            "answer": "cant_tell",
+            "citations": [],
+            "evidence": "",
+            "reason": "Field 2.7 names customer decisions but does not say whether a regulatory requirement applies."
+          },
+          {
+            "question_id": "BI5",
+            "answer": "yes",
+            "citations": [
+              "2.3"
+            ],
+            "evidence": "Applicants see the resulting decision and rate online",
+            "reason": "Customers see the decision the output drives."
+          }
+        ]
+      },
+      {
+        "factor_id": "business_dependency",
+        "comment": "The score is the main basis for the decision, and most applications get no human review (2.2, 2.8). Two teams use it (1.10), and manual underwriting is the fallback (7.7).",
+        "answers": [
+          {
+            "question_id": "BD1",
+            "answer": "yes",
+            "citations": [
+              "2.2"
+            ],
+            "evidence": "The score sets the approve or decline decision",
+            "reason": "The score is the basis of the decision, not one input among several."
+          },
+          {
+            "question_id": "BD2",
+            "answer": "yes",
+            "citations": [
+              "2.8"
+            ],
+            "evidence": "decided automatically, with no underwriter review",
+            "reason": "Most decisions take effect with no person reviewing them first."
+          },
+          {
+            "question_id": "BD3",
+            "answer": "no",
+            "citations": [
+              "7.6"
+            ],
+            "evidence": "Downstream: no other model uses this output",
+            "reason": "Field 7.6 says no other model uses the output."
+          },
+          {
+            "question_id": "BD4",
+            "answer": "no",
+            "citations": [
+              "7.7"
+            ],
+            "evidence": "applications go to manual underwriting",
+            "reason": "A manual fallback keeps the process running."
+          },
+          {
+            "question_id": "BD5",
+            "answer": "yes",
+            "citations": [
+              "1.10"
+            ],
+            "evidence": "Retail Credit Risk and Personal Loan Pricing teams",
+            "reason": "Two teams use the output."
+          }
+        ]
+      },
+      {
+        "factor_id": "complexity",
+        "comment": "The model uses gradient boosted trees (1.6), explained with SHAP in a separate tool (4.11), and takes inputs from the Income Estimation Model (7.6). Field B.15 is empty, so self-updating cannot be ruled out.",
+        "answers": [
+          {
+            "question_id": "CX1",
+            "answer": "yes",
+            "citations": [
+              "1.6"
+            ],
+            "evidence": "gradient boosted trees",
+            "reason": "Gradient boosted trees are a machine learning method."
+          },
+          {
+            "question_id": "CX2",
+            "answer": "yes",
+            "citations": [
+              "4.11"
+            ],
+            "evidence": "SHAP values, which a separate tool calculates",
+            "reason": "Explanations need a separate SHAP tool."
+          },
+          {
+            "question_id": "CX3",
+            "answer": "no",
+            "citations": [
+              "4.8"
+            ],
+            "evidence": "one model covers all applicants, with no segments",
+            "reason": "The stated reason for N/A settles the question."
+          },
+          {
+            "question_id": "CX4",
+            "answer": "yes",
+            "citations": [
+              "7.6"
+            ],
+            "evidence": "Upstream: credit bureau feed and the Income Estimation Model",
+            "reason": "Another model feeds this model's inputs."
+          },
+          {
+            "question_id": "CX5",
+            "answer": "cant_tell",
+            "citations": [],
+            "evidence": "",
+            "reason": "Field B.15 is empty, so the document does not say how the model is updated."
+          }
+        ]
+      },
+      {
+        "factor_id": "ambiguity",
+        "comment": "Expert judgement changed the feature set (4.10), and self-employed applicants are under-represented (3.8, 3.13). Field 6.1 points to a register that is not in the document, so assumption testing cannot be confirmed.",
+        "answers": [
+          {
+            "question_id": "AM1",
+            "answer": "yes",
+            "citations": [
+              "4.10"
+            ],
+            "evidence": "removed three bureau variables they judged unstable",
+            "reason": "Expert judgement changed the model's design."
+          },
+          {
+            "question_id": "AM2",
+            "answer": "cant_tell",
+            "citations": [],
+            "evidence": "",
+            "reason": "Field 6.1 points to a separate register that is not in the document."
+          },
+          {
+            "question_id": "AM3",
+            "answer": "no",
+            "citations": [
+              "3.11",
+              "3.12"
+            ],
+            "evidence": "no proxies or adjustments were used",
+            "reason": "Both fields say N/A and give a reason that settles the question."
+          },
+          {
+            "question_id": "AM4",
+            "answer": "yes",
+            "citations": [
+              "3.8",
+              "3.13"
+            ],
+            "evidence": "Self-employed applicants make up 6% of the sample but 14% of current applications",
+            "reason": "This group is under-represented in the development data."
+          },
+          {
+            "question_id": "AM5",
+            "answer": "no",
+            "citations": [
+              "5.6"
+            ],
+            "evidence": "Compared with the current logistic regression scorecard",
+            "reason": "A benchmark comparison was made."
+          }
+        ]
+      }
+    ]
+  },
+  "check": {
+    "summary": [
+      {
+        "label": "What it does",
+        "text": "It predicts whether a personal loan applicant will default within 12 months, and sets the decision and rate band.",
+        "field_id": "2.2",
+        "quote": "The score sets the approve or decline decision and the interest rate band"
+      },
+      {
+        "label": "Method",
+        "text": "A gradient boosted trees classifier, calibrated to observed default rates.",
+        "field_id": "1.6",
+        "quote": "gradient boosted trees classifier"
+      },
+      {
+        "label": "Data",
+        "text": "512,000 approved loans and 18,400 defaults from January 2021 to June 2024.",
+        "field_id": "3.3",
+        "quote": "512,000 approved loans and 18,400 defaults"
+      },
+      {
+        "label": "Who uses it",
+        "text": "Retail Credit Risk and Personal Loan Pricing, with most decisions made automatically.",
+        "field_id": "1.10",
+        "quote": "Retail Credit Risk and Personal Loan Pricing teams"
+      },
+      {
+        "label": "Known limits",
+        "text": "Self-employed applicants are under-represented, at 6% of the sample against 14% of applications.",
+        "field_id": "3.13",
+        "quote": "Self-employed applicants are under-represented"
+      }
+    ],
+    "flags": [
+      {
+        "field_id": "6.1",
+        "kind": "unsupported",
+        "quote": "See the separate assumptions register held by the model owner",
+        "problem": "The register is not in the document, so the key assumptions and how they are tested can't be reviewed.",
+        "question": "Please add each material assumption to field 6.1, with its impact and how it is tested."
+      },
+      {
+        "field_id": "5.4",
+        "kind": "vague",
+        "quote": "performs well across the normal range of inputs",
+        "problem": "It gives no input ranges and no test behind the claim.",
+        "question": "Which input ranges did the sensitivity analysis cover, and what were the results?"
+      },
+      {
+        "field_id": "2.9",
+        "kind": "inconsistent",
+        "quote": "Gini of at least 0.60",
+        "problem": "Field 2.9 asks for a Gini of at least 0.60, but field 5.1 sets the acceptance level at 0.55.",
+        "question": "Which Gini target applies, and which one was agreed before development started?"
+      },
+      {
+        "field_id": "7.2",
+        "kind": "unsupported",
+        "quote": "everything matched",
+        "problem": "It gives no sample size, tolerance or evidence ID.",
+        "question": "How many records were compared, what was the tolerance, and where is the evidence?"
+      },
+      {
+        "field_id": "B.15",
+        "kind": "missing",
+        "quote": "",
+        "problem": "Field B.15 is blank, so the document does not say whether the model updates itself in production.",
+        "question": "Does the model update itself in production? If so, please complete field B.15."
+      }
+    ]
+  },
+  "round.1": {
+    "on_topic": true,
+    "suggestions": [
+      {
+        "title": "Self-employed accuracy check",
+        "area": "Outcomes analysis",
+        "risk": "Scores may be less accurate for self-employed applicants, who are a much smaller share of the sample than of current applications.",
+        "field_id": "3.8",
+        "quote": "Self-employed applicants make up 6% of the sample but 14% of current applications",
+        "test_item": "Gini and calibration for self-employed applicants on the out-of-time sample",
+        "steps": [
+          "Split the out-of-time sample into self-employed and other applicants.",
+          "Calculate Gini and the actual-to-expected default rate for each group.",
+          "Compare the two groups, by score band where the numbers allow."
+        ],
+        "data_needed": "Out-of-time sample, July 2023 to June 2024, with employment type and the 12-month default flag",
+        "failure_looks_like": "Self-employed Gini well below the other group, or defaults far above estimates in the bands the lender approves",
+        "metrics": [
+          "Gini for each group",
+          "Actual-to-expected default rate for each group"
+        ]
+      },
+      {
+        "title": "Declined applicant bias check",
+        "area": "Data",
+        "risk": "The model scores every application but learned only from approved loans, so it may misjudge the kind of applicant who used to be declined.",
+        "field_id": "3.6",
+        "quote": "Declined applications have no outcome",
+        "test_item": "The effect of leaving declined applications out of development",
+        "steps": [
+          "Compare the score distributions of approved and declined applicants.",
+          "Find outcomes for declined applicants on loans from other lenders, using bureau data.",
+          "Compare their default rate with the model's estimate in each score band."
+        ],
+        "data_needed": "All applications from January 2021 to June 2023, approved and declined, with later bureau records",
+        "failure_looks_like": "Declined applicants default far more or less often than their scores suggest",
+        "metrics": [
+          "Estimated against observed default rate for declined applicants, by score band"
+        ]
+      }
+    ]
+  },
+  "round.2": {
+    "on_topic": true,
+    "suggestions": [
+      {
+        "title": "Production match test",
+        "area": "Implementation",
+        "risk": "The production model may not match the tested model, and the document gives no evidence that it does.",
+        "field_id": "7.2",
+        "quote": "Production scores were compared with development scores",
+        "test_item": "Scores from production against scores from the development code",
+        "steps": [
+          "Take a random sample of scored applications from the production logs.",
+          "Rerun the logged inputs through the development code at tag pl-2.1.",
+          "Compare the two scores for each record."
+        ],
+        "data_needed": "A random sample of applications from the last full month of production logs",
+        "failure_looks_like": "Scores differ beyond rounding on more than a handful of records",
+        "metrics": [
+          "Absolute score difference for each record",
+          "Share of records within tolerance"
+        ]
+      },
+      {
+        "title": "Need for complexity challenge",
+        "area": "Conceptual soundness",
+        "risk": "The gain over the scorecard may not justify a model that needs a separate tool to explain its decisions.",
+        "field_id": "B.1",
+        "quote": "Gini gain of 0.07 over the logistic scorecard",
+        "test_item": "The stated gain, rebuilt independently on the same data",
+        "steps": [
+          "Rebuild a logistic scorecard on the same variables.",
+          "Compare Gini, approval rate and expected defaults at the same cut-off.",
+          "Weigh the gain against the cost of harder explanations."
+        ],
+        "data_needed": "Out-of-time sample, July 2023 to June 2024",
+        "failure_looks_like": "The rebuilt gain is much smaller than 0.07, or too small to change decisions",
+        "metrics": [
+          "Gini gain over the rebuilt scorecard",
+          "Expected defaults at the same approval rate"
+        ]
+      }
+    ]
+  },
+  "card.Self-employed accuracy check": {
+    "title": "Self-employed accuracy check",
+    "area": "Outcomes analysis",
+    "risk": "Scores may be less accurate for self-employed applicants, who are a much smaller share of the sample than of current applications.",
+    "question": "Does the model rank applicants and estimate default as well for self-employed applicants as for others?",
+    "data_and_window": "Out-of-time sample, July 2023 to June 2024, with employment type and the 12-month default flag",
+    "edge_cases": "Self-employed applicants with under 12 months of bureau history, and applicants in the referral band.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Self-employed Gini of at least 0.50, and actual-to-expected default rate between 0.90 and 1.10",
+    "evidence_to_keep": "Calculation workbook, record counts by band and the data query",
+    "field_id": "3.5",
+    "quote": "Out-of-time: July 2023 to June 2024, 144,000 records.",
+    "method": "Split the out-of-time sample by employment type, then compare the two groups by score band where each band has at least 30 defaults.",
+    "metrics": [
+      "Gini for each group",
+      "Actual-to-expected default rate for each group"
+    ],
+    "checks": [
+      {
+        "metric": "actual-to-expected default rate",
+        "op": ">=",
+        "value": 0.9
+      },
+      {
+        "metric": "actual-to-expected default rate",
+        "op": "<=",
+        "value": 1.1
+      },
+      {
+        "metric": "Self-employed Gini",
+        "op": ">=",
+        "value": 0.5
+      }
+    ]
+  },
+  "card.Declined applicant bias check": {
+    "title": "Declined applicant bias check",
+    "area": "Data",
+    "risk": "The model scores every application but learned only from approved loans, so it may misjudge the kind of applicant who used to be declined.",
+    "question": "Would the model's decisions change if declined applicants had been part of development?",
+    "data_and_window": "All applications from January 2021 to June 2023, approved and declined, with later bureau records",
+    "edge_cases": "Applicants near the old approval cut-off, where the approved and declined groups overlap.",
+    "pass_rule_kind": "written",
+    "pass_rule": "Default rates for declined applicants sit close to the model's estimate in each band, or the developer shows why any gap does not change decisions.",
+    "evidence_to_keep": "Score distribution charts, the bureau match rate and the calculation workbook",
+    "field_id": "3.6",
+    "quote": "Declined applications have no outcome",
+    "method": "Compare score distributions for approved and declined applicants. Use bureau records to estimate the default rate of declined applicants by score band, and compare it with the model's estimate.",
+    "metrics": [
+      "Estimated against observed default rate for declined applicants, by score band"
+    ]
+  },
+  "card.Production match test": {
+    "title": "Production match test",
+    "area": "Implementation",
+    "risk": "The production model may not match the tested model, and the document gives no evidence that it does.",
+    "question": "Does production give the same score as the development code for the same inputs?",
+    "data_and_window": "A random sample of 5,000 applications from the last full month of production logs",
+    "edge_cases": "Applications with missing income, and applications at the capped income limit.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Absolute score difference under 0.001 on at least 99.9% of records",
+    "evidence_to_keep": "Sample query, comparison output and code tag",
+    "field_id": "7.1",
+    "quote": "Decision engine release 12.4",
+    "method": "Rerun each logged input through the development code at tag pl-2.1 and compare the scores.",
+    "metrics": [
+      "Absolute score difference for each record",
+      "Share of records within tolerance"
+    ],
+    "checks": [
+      {
+        "metric": "Absolute score difference",
+        "op": "<",
+        "value": 0.001
+      }
+    ]
+  },
+  "card.Need for complexity challenge": {
+    "title": "Need for complexity challenge",
+    "area": "Conceptual soundness",
+    "risk": "The gain over the scorecard may not justify a model that needs a separate tool to explain its decisions.",
+    "question": "Is the gain over the scorecard real, and does it justify the extra complexity?",
+    "data_and_window": "Out-of-time sample, July 2023 to June 2024",
+    "edge_cases": "None needed: this test compares two models on one sample, and other tests cover unusual inputs.",
+    "pass_rule_kind": "written",
+    "pass_rule": "The gain holds on the validator's own rebuild and is large enough to change decisions. The validator records why it outweighs harder explanations.",
+    "evidence_to_keep": "Rebuilt scorecard, code and comparison table",
+    "field_id": "3.5",
+    "quote": "Out-of-time: July 2023 to June 2024, 144,000 records.",
+    "method": "Rebuild a logistic scorecard on the same variables, then compare it with the model at the same cut-off.",
+    "metrics": [
+      "Gini gain over the rebuilt scorecard",
+      "Expected defaults at the same approval rate"
+    ]
+  },
+  "analysis": {
+    "summary": "Two of the four tests failed: the self-employed accuracy check and the need-for-complexity challenge. Production scoring matched development, and the declined-applicant check passed.",
+    "points": [
+      {
+        "kind": "meaning",
+        "tests": [
+          "Self-employed accuracy check"
+        ],
+        "field_id": "",
+        "quote": "",
+        "text": "For self-employed applicants the actual-to-expected default rate was 0.81, below the 0.90 floor, so the model overestimates their risk while still ranking them adequately (Gini 0.55 against a threshold of 0.50)."
+      },
+      {
+        "kind": "mdd_comparison",
+        "tests": [
+          "Self-employed accuracy check"
+        ],
+        "field_id": "3.8",
+        "quote": "Self-employed applicants make up 6% of the sample but 14% of current applications",
+        "text": "The document itself warns that self-employed applicants are 6% of the sample but 14% of current applications, so this calibration gap affects a growing share of decisions."
+      },
+      {
+        "kind": "mdd_comparison",
+        "tests": [
+          "Production match test"
+        ],
+        "field_id": "7.2",
+        "quote": "everything matched",
+        "text": "Production scoring matched development within the 0.001 tolerance, which now supports the document's claim that everything matched, a claim it gave no evidence for."
+      },
+      {
+        "kind": "mdd_comparison",
+        "tests": [
+          "Need for complexity challenge"
+        ],
+        "field_id": "B.1",
+        "quote": "Gini gain of 0.07 over the logistic scorecard",
+        "text": "The document claims a Gini gain of 0.07 over the logistic scorecard, but the validator's rebuild did not confirm that the gain justifies the harder explanations."
+      },
+      {
+        "kind": "pattern",
+        "tests": [
+          "Self-employed accuracy check",
+          "Need for complexity challenge"
+        ],
+        "field_id": "",
+        "quote": "",
+        "text": "Both failures raise the same question: whether the complex model earns its place, given it is least accurate for a segment that is growing."
+      },
+      {
+        "kind": "follow_up",
+        "tests": [
+          "Self-employed accuracy check"
+        ],
+        "field_id": "",
+        "quote": "",
+        "text": "Recalibrate on recent self-employed applications and retest the actual-to-expected rate in each score band, not only overall."
+      }
+    ]
+  },
+  "findings.wording": {
+    "wordings": [
+      {
+        "source": "Test: Self-employed accuracy check",
+        "title": "Default risk overestimated for self-employed applicants",
+        "description": "The actual-to-expected default rate for self-employed applicants was 0.81, below the floor of 0.9 in the pass rule, while their Gini of 0.55 met its threshold of 0.5.",
+        "impact": "Self-employed applicants, 14% of current applications, may be declined or priced too high, which means lost business and unfair outcomes for a growing segment.",
+        "recommendation": "Recalibrate the model for self-employed applicants and add a calibration check for them to the monitoring pack in field 8.6.",
+        "category": "Methodology",
+        "severity": "Medium",
+        "severity_reason": "It affects a whole segment, but an overlay or a usage limit can control it until recalibration.",
+        "field_id": "3.8",
+        "quote": "Self-employed applicants make up 6% of the sample but 14% of current applications"
+      },
+      {
+        "source": "Test: Need for complexity challenge",
+        "title": "Benefit of the complex model not confirmed",
+        "description": "The validator's rebuild did not confirm that the gain over the logistic scorecard is large enough to justify a model that needs a separate tool to explain its decisions.",
+        "impact": "If the gain is smaller than claimed, the bank carries the cost of explaining and maintaining a complex model for little benefit.",
+        "recommendation": "Show the comparison with the rebuilt scorecard on the same out-of-time data, or justify the extra complexity in field B.1.",
+        "category": "Methodology",
+        "severity": "Low",
+        "severity_reason": "The model still works; the open question is whether its complexity is justified.",
+        "field_id": "",
+        "quote": ""
+      },
+      {
+        "source": "Test: Declined applicant bias check",
+        "title": "Model may misjudge applicants who used to be declined",
+        "description": "The declined-applicant test failed its written rule: default rates for declined applicants did not sit close to the model's estimate in each band.",
+        "impact": "The model learned only from approved loans, so it may approve or decline the wrong applicants in the part of the population it knows least about.",
+        "recommendation": "Apply reject inference, or show that any gap does not change decisions.",
+        "category": "Data",
+        "severity": "Medium",
+        "severity_reason": "Wrong decisions are likely for one group of applicants, but conditions can limit them while the fix is made.",
+        "field_id": "",
+        "quote": ""
+      },
+      {
+        "source": "Test: Production match test",
+        "title": "Production scores differ from the validated model",
+        "description": "Production scoring did not match development within the tolerance in the pass rule: an absolute score difference under 0.001.",
+        "impact": "Customers could be scored by a model that is not the one that was validated.",
+        "recommendation": "Find and fix the difference, then repeat the match test on the full production sample.",
+        "category": "Implementation",
+        "severity": "High",
+        "severity_reason": "The model in use would not be the validated model, so it is not fit for use as it stands.",
+        "field_id": "",
+        "quote": ""
+      },
+      {
+        "source": "Document review: field 6.1",
+        "title": "Assumptions register missing from the document",
+        "description": "Field 6.1 points to a separate assumptions register instead of listing the assumptions, so they can't be reviewed.",
+        "impact": "Untested assumptions could fail without anyone noticing, and the validation can't confirm that they hold.",
+        "recommendation": "Add each material assumption to field 6.1, with its impact and how it is tested.",
+        "category": "Documentation",
+        "severity": "Low",
+        "severity_reason": "The register exists elsewhere, so the gap is in the document rather than in the model.",
+        "field_id": "6.1",
+        "quote": "See the separate assumptions register held by the model owner"
+      },
+      {
+        "source": "Document review: field 5.4",
+        "title": "Operating range not stated",
+        "description": "Field 5.4 says the model performs well across the normal range of inputs, without giving the ranges or the test behind the claim.",
+        "impact": "Users can't tell when an application falls outside the range the model was tested on.",
+        "recommendation": "State the input ranges the sensitivity analysis covered, and its results.",
+        "category": "Specification",
+        "severity": "Low",
+        "severity_reason": "The method may be sound; the document is too vague to confirm it.",
+        "field_id": "",
+        "quote": ""
+      },
+      {
+        "source": "Document review: field 2.9",
+        "title": "Two different Gini targets",
+        "description": "Field 2.9 asks for a Gini of at least 0.60, but field 5.1 sets the acceptance level at 0.55.",
+        "impact": "Without one agreed target, the model can't be judged against its own success criteria.",
+        "recommendation": "Confirm which target applies, and which one was agreed before development started.",
+        "category": "Specification",
+        "severity": "Low",
+        "severity_reason": "Both targets are met by the reported results, so the harm is limited.",
+        "field_id": "",
+        "quote": ""
+      },
+      {
+        "source": "Document review: field 7.2",
+        "title": "No evidence for the production match",
+        "description": "Field 7.2 says everything matched, but gives no sample size, tolerance or evidence ID.",
+        "impact": "The bank can't show that the production model is the one that was tested.",
+        "recommendation": "Add the number of records compared, the tolerance and the evidence ID to field 7.2.",
+        "category": "Documentation",
+        "severity": "Low",
+        "severity_reason": "The validator's own production match test now covers the gap.",
+        "field_id": "",
+        "quote": ""
+      },
+      {
+        "source": "Document review: field B.15",
+        "title": "Self-updating behaviour not described",
+        "description": "Field B.15 is blank, so the document does not say whether the model updates itself in production.",
+        "impact": "A model that changes itself could drift away from the validated version unnoticed.",
+        "recommendation": "Complete field B.15.",
+        "category": "Documentation",
+        "severity": "Low",
+        "severity_reason": "It is a gap in the document; nothing suggests the model does update itself.",
+        "field_id": "",
+        "quote": ""
+      }
+    ]
+  }
+}

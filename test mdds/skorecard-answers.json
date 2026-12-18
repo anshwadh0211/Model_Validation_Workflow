@@ -1,0 +1,148 @@
+{
+  "project": "skorecard",
+  "repo_url": "https://github.com/ing-bank/skorecard",
+  "licence": "MIT",
+  "model_family": "Credit risk: scorecard (behavioural PD scorecard, weight-of-evidence logistic regression built with the skorecard package)",
+  "planted": [
+    {
+      "id": "P1",
+      "field_id": "3.3",
+      "kind": "blank",
+      "other_field": "",
+      "clean_text": "Payment history April to September 2005; default measured in October 2005. 30,000 accounts; 6,636 defaults (22.1%); training event rate 22.26% (E-04 cell 37).",
+      "flawed_text": "[Start and end dates, record count and event count]",
+      "problem": "The Required observation window was left as the template placeholder.",
+      "question": "What period does the development data cover, and how many accounts and defaults does it contain?"
+    },
+    {
+      "id": "P2",
+      "field_id": "4.4",
+      "kind": "evidence_missing",
+      "other_field": "",
+      "clean_text": "logit PD = −1.2426 + 0.7639·WoE(x6) + 0.2691·WoE(x8) + 0.3390·WoE(x10) + 0.2418·WoE(x18) + 0.4094·WoE(x1) + 0.1919·WoE(x19) + 0.2822·WoE(x20) + 0.2278·WoE(x23) + β·WoE(x3), with coefficients from E-06 cell 11 (x3 coefficient in E-07 table 1). Features: x6 PAY_0 (September repayment status), x8 PAY_3, x10 PAY_5, x18 PAY_AMT1, x1 LIMIT_BAL, x19 PAY_AMT2, x20 PAY_AMT3, x23 PAY_AMT6, x3 EDUCATION.",
+      "flawed_text": "logit PD = −1.2426 + 0.7639·WoE(x6) + 0.2691·WoE(x8) + 0.3390·WoE(x10) + 0.2418·WoE(x18) + 0.4094·WoE(x1) + 0.1919·WoE(x19) + 0.2822·WoE(x20) + 0.2278·WoE(x23) + β·WoE(x3), with coefficients from E-06 cell 11 (x3 coefficient in E-11 table 1). Features: x6 PAY_0 (September repayment status), x8 PAY_3, x10 PAY_5, x18 PAY_AMT1, x1 LIMIT_BAL, x19 PAY_AMT2, x20 PAY_AMT3, x23 PAY_AMT6, x3 EDUCATION.",
+      "problem": "E-11 is cited for the x3 coefficient but is not in Annex C.",
+      "question": "What is E-11, and where is the x3 coefficient documented?"
+    },
+    {
+      "id": "P3",
+      "field_id": "4.1",
+      "kind": "inconsistent",
+      "other_field": "4.4",
+      "clean_text": "Each of 9 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 9 WoE values estimates the probability of default next month. Accounts with a PD of 0.45 or more are reviewed.",
+      "flawed_text": "Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 13 WoE values estimates the probability of default next month. Accounts with a PD of 0.45 or more are reviewed.",
+      "problem": "4.1 says the scorecard uses 13 characteristics, while 4.4 and 4.5 give 9.",
+      "question": "Does the final scorecard use 9 or 13 characteristics?"
+    },
+    {
+      "id": "P4",
+      "field_id": "A.7",
+      "kind": "inconsistent",
+      "other_field": "3.5",
+      "clean_text": "Test set of 7,500 accounts by band (E-07), mean PD vs realised: band 1 5.9% vs 6.3%; band 2 11.2% vs 10.7%; band 3 19.8% vs 20.5%; band 4 33.4% vs 32.1%; band 5 56.1% vs 54.8%; band 6 77.9% vs 79.2%.",
+      "flawed_text": "Test set of 6,000 accounts by band (E-07), mean PD vs realised: band 1 5.9% vs 6.3%; band 2 11.2% vs 10.7%; band 3 19.8% vs 20.5%; band 4 33.4% vs 32.1%; band 5 56.1% vs 54.8%; band 6 77.9% vs 79.2%.",
+      "problem": "A.7 gives a 6,000-account test set, while 3.5 and 5.9 give 7,500 (25% of 30,000).",
+      "question": "How many accounts are in the test set used for the band back-test?"
+    },
+    {
+      "id": "P5",
+      "field_id": "A.2",
+      "kind": "inconsistent",
+      "other_field": "2.2",
+      "clean_text": "Six PD bands: 1 < 0.08, 2 0.08–0.15, 3 0.15–0.25, 4 0.25–0.45, 5 0.45–0.70, 6 ≥ 0.70. Bands 5 and 6 form the review list.",
+      "flawed_text": "Six PD bands: 1 < 0.08, 2 0.08–0.15, 3 0.15–0.25, 4 0.25–0.40, 5 0.40–0.70, 6 ≥ 0.70. Bands 5 and 6 form the review list.",
+      "problem": "A.2 puts the review-list boundary at 0.40, while 2.2, 4.1 and 4.12 use PD 0.45.",
+      "question": "Is the review-list PD cut-off 0.40 or 0.45?"
+    },
+    {
+      "id": "P6",
+      "field_id": "4.10",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Bucket boundaries come from DecisionTreeBucketer (max_n_bins 5, min_bin_size 0.06) and OrdinalCategoricalBucketer (tol 0.05) without manual changes; the special bucket for x1 = 50,000 was set by the tutorial author for demonstration and is kept because it has a distinct default rate (26.4% vs 22.3%) (E-04 cell 20).",
+      "flawed_text": "Some expert judgement was applied during bucketing where appropriate.",
+      "problem": "It does not say who applied judgement, what was changed, or the effect.",
+      "question": "Which buckets were set by judgement, by whom, and what was the effect on the model?"
+    },
+    {
+      "id": "P7",
+      "field_id": "7.3",
+      "kind": "vague",
+      "other_field": "",
+      "clean_text": "Month-end extract from the cards data mart. Controls: 9 features present, values mapped to the frozen buckets (any value outside known categories goes to 'Other' and is counted), row count against the card ledger (tolerance 0.1%).",
+      "flawed_text": "Data is extracted monthly and checked before scoring.",
+      "problem": "The feeds and controls are not described.",
+      "question": "Which feed is used, and which checks with which tolerances are applied?"
+    },
+    {
+      "id": "P8",
+      "field_id": "4.9",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Fitted on unweighted data, so PD is calibrated to the development default rate: mean PD 22.2% against 21.7% observed on the test set; Hosmer-Lemeshow p = 0.14 on 10 deciles (E-07).",
+      "flawed_text": "The PDs are well calibrated to observed default rates.",
+      "problem": "No calibration statistic or evidence is given, where the clean version gave mean PD, observed rate, Hosmer-Lemeshow p and E-07.",
+      "question": "What calibration tests were run, and what were the results?"
+    },
+    {
+      "id": "P9",
+      "field_id": "4.6",
+      "kind": "unsupported",
+      "other_field": "",
+      "clean_text": "Skorecard (scikit-learn LogisticRegression with p-value reporting), lbfgs solver, on 22,500 training accounts. All 9 coefficients have p-values below 0.001 except x23 (0.0011) (E-06 cell 11). Converged in 12 iterations (E-07).",
+      "flawed_text": "Skorecard (scikit-learn LogisticRegression with p-value reporting), lbfgs solver, on 22,500 training accounts. The model converged and all coefficients are significant.",
+      "problem": "The claims of convergence and significance have no p-values, iteration count or evidence ID.",
+      "question": "What are the coefficient p-values and convergence details, and where are they recorded?"
+    },
+    {
+      "id": "P10",
+      "field_id": "3.9",
+      "kind": "missing",
+      "other_field": "",
+      "clean_text": "E-07 default rates by group in development data: education graduate school 19.2%, university 23.7%, high school 25.2%, other 7.1%; by sex 24.2% men, 20.8% women; by age band under 30 23.9%, 30–44 20.9%, 45+ 24.1%. Sex is not a model input; education is, and its effect on review-list selection is tested by Compliance (CMP-2026-066) with results in E-07: review-list rate 9.8% graduate, 12.9% university, 13.6% high school, with default rates among listed accounts of 47% to 52% in each group.",
+      "flawed_text": "Default rates were compared by age band in the development data: under 30 at 23.9%, 30–44 at 20.9%, 45+ at 24.1% (E-07).",
+      "problem": "The bias assessment no longer covers education, which is a model input, or sex, or the Compliance review of review-list rates by education.",
+      "question": "How do default and review-list rates differ by education, which is a model input, and was its use reviewed by Compliance?"
+    }
+  ],
+  "decoys": [
+    {
+      "field_id": "4.5",
+      "text": "Tutorial 2 (E-05) keeps features with IV above 0.002 (15 features) and drops 2 for WoE correlation above 0.6, leaving 13. Its printed IV values (largest 0.0033) are far below usual IV levels because the tutorial computes IV on bucket indices; E-07 recomputes IV on WoE values (x6 0.87, x1 0.18) and the selection is unchanged. Tutorial 3 (E-06) starts from a slightly different list loaded from file and removes x21, x16, x17 and x22 for p-values above 0.05, giving the 9 features in 4.4. SEX (x2), AGE (x5) and MARRIAGE (x4) are not in the final model.",
+      "why_it_is_fine": "Tiny IV values and two different feature lists look like errors, but the field explains both and how they were resolved."
+    },
+    {
+      "field_id": "A.3",
+      "text": "6 months of payment history (April to September 2005) and one outcome month; no downturn. Not an IRB model, so the 5-year minimum does not apply; recorded as LM-02.",
+      "why_it_is_fine": "Six months of data is far below the IRB minimum, but the model is not IRB and the gap is in the limitations register."
+    },
+    {
+      "field_id": "B.1",
+      "text": "N/A: logistic regression does not count as machine learning under this template (Annex B introduction).",
+      "why_it_is_fine": "The template excludes logistic regression from Annex B."
+    },
+    {
+      "field_id": "5.9",
+      "text": "0.000996 (x6)",
+      "why_it_is_fine": "A PSI this small looks implausible, but it is the repository's own train-versus-test value from a random split, where near-zero PSI is expected."
+    },
+    {
+      "field_id": "3.8",
+      "text": "E-07 compares development data with Example Bank active accounts at 2026-06-30: median limit 140,000 TWD vs 4,500 (converted share-of-income is similar, 1.9 vs 2.1 months), share with any arrears in the last 6 months 41% vs 18%. PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).",
+      "why_it_is_fine": "Limits of 140,000 versus 4,500 look like a units error, but one is in TWD and the field explains the comparable income-based measure."
+    }
+  ],
+  "invented_facts": [
+    "Example Bank, its Model Execution Platform (MEP), PROD-2 environment and runtime image mep-py311:2026.10",
+    "Model inventory ID EB-MDL-2026-053, model owner role (Head of Cards Credit Risk), developer team (Cards Model Development) and the user teams in 1.10",
+    "Document version 1.0 and date 2026-12-03, planned go-live date 2027-05-01, and the change history",
+    "Internal Git repository eb-models/card-limit-scorecard, change control and release process in 7.4",
+    "Contingency plan in 7.7, including fallback procedure CCR-PROC-21 (limit review list built from arrears status only)",
+    "Monitoring ownership, frequencies and Amber/Red triggers in 8.1 to 8.6",
+    "Attestation signatories and dates in C.2",
+    "Example Bank limit-review use, 380,000 accounts, PD 0.45 cut-off, six PD bands",
+    "Every result attributed to E-07: challenger AUROCs, recomputed IV values, calibration, band back-test, group rates, x3 coefficient, convergence, PSI against the bank book",
+    "Default count 6,636 (22.1%) for the full 30,000-account dataset, taken from the public dataset description rather than repository output",
+    "Compliance review CMP-2026-066, DPIA-2026-158, design objectives set on 2026-09-01"
+  ]
+}

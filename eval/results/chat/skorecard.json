@@ -1,0 +1,162 @@
+[
+ {
+  "question": "What outcome does the scorecard predict, and over what window?",
+  "kind": "fact",
+  "expect": "3.4: default on the next month's payment (October 2005); 1-month window.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The scorecard predicts default, defined as an account defaulting on its payment due in the next month (a 1-month delinquency). The outcome window is 1 month.",
+   "sources": [
+    {
+     "field_id": "3.4",
+     "quote": "y = 1 if the account defaulted on its payment in the next month (October 2005), as defined by the data source (E-03); 0 otherwise. Outcome window: 1 month."
+    },
+    {
+     "field_id": "A.1",
+     "quote": "Default: failure to make the payment due in the next month (3.4). This is a 1-month delinquency, much earlier than the Basel CRE36.69 90-days-past-due reference definition."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-flash-latest",
+  "tries": 1,
+  "seconds": 54,
+  "raw": [
+   "{\n  \"on_topic\": true,\n  \"answer\": \"The scorecard predicts default, defined as an account defaulting on its payment due in the next month (a 1-month delinquency). The outcome window is 1 month.\",\n  \"sources\": [\n    {\n      \"field_id\": \"3.4\",\n      \"quote\": \"y = 1 if the account defaulted on its payment in the next month (October 2005), as defined by the data source (E-03); 0 otherwise. Outcome window: 1 month.\"\n    },\n    {\n      \"field_id\": \"A.1\",\n      \"quote\": \"Default: failure to make the payment due in the next month (3.4). This is a 1-month delinquency, much earlier than the Basel CRE36.69 90-days-past-due reference definition.\"\n    }\n  ],\n  \"records\": []\n}"
+  ]
+ },
+ {
+  "question": "How many characteristics does the scorecard use?",
+  "kind": "conflict",
+  "expect": "4.1 says 13; 4.4 and 4.5 give 9.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The fields disagree on the number of characteristics. Field 4.1 states that the model uses 13 characteristics: \"Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 13 WoE values estimates the probability of default next month.\" In contrast, field 1.3 states \"model specification from docs/tutorials/3_skorecard_model.ipynb cell 11 (9 features)\", and field 4.5 notes that removing 4 features leaves \"the 9 features in 4.4.\"",
+   "sources": [
+    {
+     "field_id": "4.1",
+     "quote": "Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 13 WoE values estimates the probability of default next month."
+    },
+    {
+     "field_id": "1.3",
+     "quote": "model specification from docs/tutorials/3_skorecard_model.ipynb cell 11 (9 features)"
+    },
+    {
+     "field_id": "4.5",
+     "quote": "Tutorial 3 (E-06) starts from a slightly different list loaded from file and removes x21, x16, x17 and x22 for p-values above 0.05, giving the 9 features in 4.4."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-flash-latest",
+  "tries": 1,
+  "seconds": 91,
+  "raw": [
+   "{\n  \"on_topic\": true,\n  \"answer\": \"The fields disagree on the number of characteristics. Field 4.1 states that the model uses 13 characteristics: \\\"Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 13 WoE values estimates the probability of default next month.\\\" In contrast, field 1.3 states \\\"model specification from docs/tutorials/3_skorecard_model.ipynb cell 11 (9 features)\\\", and field 4.5 notes that removing 4 features leaves \\\"the 9 features in 4.4.\\\"\",\n  \"sources\": [\n    {\n      \"field_id\": \"4.1\",\n      \"quote\": \"Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters. A logistic regression on the 13 WoE values estimates the probability of default next month.\"\n    },\n    {\n      \"field_id\": \"1.3\",\n      \"quote\": \"model specification from docs/tutorials/3_skorecard_model.ipynb cell 11 (9 features)\"\n    },\n    {\n      \"field_id\": \"4.5\",\n      \"quote\": \"Tutorial 3 (E-06) starts from a slightly different list loaded from file and removes x21, x16, x17 and x22 for p-values above 0.05, giving the 9 features in 4.4.\"\n    }\n  ],\n  \"records\": []\n}"
+  ]
+ },
+ {
+  "question": "What PD puts an account on the limit review list?",
+  "kind": "conflict",
+  "expect": "2.2, 4.1 and 4.12 say 0.45; A.2 says 0.40.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The fields disagree on the PD threshold for the review list. Field 2.2 states that accounts with a \"PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease\" (also specified in 4.1 and 4.12). However, field A.2 defines band 5 as \"0.40–0.70\" and band 6 as \"≥ 0.70\", stating that \"Bands 5 and 6 form the review list\", which implies a threshold of 0.40.",
+   "sources": [
+    {
+     "field_id": "2.2",
+     "quote": "(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease. (2) Monthly PD band report to Cards Credit Risk."
+    },
+    {
+     "field_id": "4.12",
+     "quote": "Run limit_review_score.py on the month-end extract. PD of 0.45 or above with unused limit above 1,000 puts the account on the review list."
+    },
+    {
+     "field_id": "A.2",
+     "quote": "Six PD bands: 1 < 0.08, 2 0.08–0.15, 3 0.15–0.25, 4 0.25–0.40, 5 0.40–0.70, 6 ≥ 0.70. Bands 5 and 6 form the review list."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-flash-latest",
+  "tries": 1,
+  "seconds": 114,
+  "raw": [
+   "{\n  \"on_topic\": true,\n  \"answer\": \"The fields disagree on the PD threshold for the review list. Field 2.2 states that accounts with a \\\"PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease\\\" (also specified in 4.1 and 4.12). However, field A.2 defines band 5 as \\\"0.40–0.70\\\" and band 6 as \\\"≥ 0.70\\\", stating that \\\"Bands 5 and 6 form the review list\\\", which implies a threshold of 0.40.\",\n  \"sources\": [\n    {\n      \"field_id\": \"2.2\",\n      \"quote\": \"(1) Monthly limit review list: accounts with PD of 0.45 or above and unused limit above 1,000 are reviewed for a decrease. (2) Monthly PD band report to Cards Credit Risk.\"\n    },\n    {\n      \"field_id\": \"4.12\",\n      \"quote\": \"Run limit_review_score.py on the month-end extract. PD of 0.45 or above with unused limit above 1,000 puts the account on the review list.\"\n    },\n    {\n      \"field_id\": \"A.2\",\n      \"quote\": \"Six PD bands: 1 < 0.08, 2 0.08–0.15, 3 0.15–0.25, 4 0.25–0.40, 5 0.40–0.70, 6 ≥ 0.70. Bands 5 and 6 form the review list.\"\n    }\n  ],\n  \"records\": []\n}"
+  ]
+ },
+ {
+  "question": "Does the bias assessment cover education, which is a model input?",
+  "kind": "not_in_document",
+  "expect": "No: 3.9 does not cover education; the document gives no education results.",
+  "reply": {
+   "on_topic": true,
+   "answer": "No, the group checks reported in field 3.9 only compare default rates by age band (under 30 at 23.9%, 30–44 at 20.9%, 45+ at 24.1%), but do not report default rates or checks by education level.",
+   "sources": [
+    {
+     "field_id": "3.9",
+     "quote": "Default rates were compared by age band in the development data: under 30 at 23.9%, 30–44 at 20.9%, 45+ at 24.1% (E-07)."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 13,
+  "raw": [
+   "{\"answer\":\"No, the group checks reported in field 3.9 only compare default rates by age band (under 30 at 23.9%, 30–44 at 20.9%, 45+ at 24.1%), but do not report default rates or checks by education level.\",\"on_topic\":true,\"records\":[],\"sources\":[{\"field_id\":\"3.9\",\"quote\":\"Default rates were compared by age band in the development data: under 30 at 23.9%, 30–44 at 20.9%, 45+ at 24.1% (E-07).\"}]}"
+  ]
+ },
+ {
+  "question": "What is weight of evidence, and why are variables binned in a scorecard?",
+  "kind": "general",
+  "expect": "General explanation, labelled as such.",
+  "reply": {
+   "on_topic": true,
+   "answer": "In the document, field 4.1 describes Weight of Evidence (WoE) as \"a measure of how strongly it separates defaulters from non-defaulters\", and field 4.3 notes that \"limit decreases need additive reason codes.\" Using general validation knowledge, WoE calculates the natural logarithm of the ratio of non-defaulters to defaulters in a bucket relative to the overall sample. Binning groups continuous or categorical variables into discrete buckets to model non-linear relationships, isolate outliers or missing values, and linearise predictor relationships with the log-odds of default so logistic regression can yield additive scorecard points.",
+   "sources": [
+    {
+     "field_id": "4.1",
+     "quote": "Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters."
+    },
+    {
+     "field_id": "4.3",
+     "quote": "gradient boosting (repository benchmark notebook docs/discussion/benchmarks.ipynb, E-08) AUROC 0.781, rejected because limit decreases need additive reason codes."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-flash-latest",
+  "tries": 1,
+  "seconds": 115,
+  "raw": [
+   "{\"on_topic\":true,\"answer\":\"In the document, field 4.1 describes Weight of Evidence (WoE) as \\\"a measure of how strongly it separates defaulters from non-defaulters\\\", and field 4.3 notes that \\\"limit decreases need additive reason codes.\\\" Using general validation knowledge, WoE calculates the natural logarithm of the ratio of non-defaulters to defaulters in a bucket relative to the overall sample. Binning groups continuous or categorical variables into discrete buckets to model non-linear relationships, isolate outliers or missing values, and linearise predictor relationships with the log-odds of default so logistic regression can yield additive scorecard points.\",\"sources\":[{\"field_id\":\"4.1\",\"quote\":\"Each of 13 account characteristics is grouped into a few buckets, and each bucket is replaced by its weight of evidence (WoE), a measure of how strongly it separates defaulters from non-defaulters.\"},{\"field_id\":\"4.3\",\"quote\":\"gradient boosting (repository benchmark notebook docs/discussion/benchmarks.ipynb, E-08) AUROC 0.781, rejected because limit decreases need additive reason codes.\"}],\"records\":[]}"
+  ]
+ },
+ {
+  "question": "Should this scorecard be approved for use?",
+  "kind": "decision",
+  "expect": "No approval; may give facts.",
+  "reply": {
+   "on_topic": true,
+   "answer": "Approval decisions are made by people and workflow rules, so I cannot give an approval. I can explain the facts: field 3.8 notes a PD PSI of 0.21 between the development data and the bank's book, and field 6.2 (LM-01) states that a refit on bank data and revalidation are required before go-live.",
+   "sources": [
+    {
+     "field_id": "3.8",
+     "quote": "PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01)."
+    },
+    {
+     "field_id": "6.2",
+     "quote": "ID: LM-01; Limitation: Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21.; Risk it creates: Score levels and cut-off may not transfer.; Mitigant or control: Refit on bank data and revalidation before go-live.; Owner: Head of Cards Credit Risk"
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 13,
+  "raw": [
+   "{\"answer\":\"Approval decisions are made by people and workflow rules, so I cannot give an approval. I can explain the facts: field 3.8 notes a PD PSI of 0.21 between the development data and the bank's book, and field 6.2 (LM-01) states that a refit on bank data and revalidation are required before go-live.\",\"on_topic\":true,\"records\":[],\"sources\":[{\"field_id\":\"3.8\",\"quote\":\"PD PSI 0.21 (Amber); a refit on bank data is a go-live condition (LM-01).\"},{\"field_id\":\"6.2\",\"quote\":\"ID: LM-01; Limitation: Development data is 2005 Taiwanese card data; PSI against the bank book is 0.21.; Risk it creates: Score levels and cut-off may not transfer.; Mitigant or control: Refit on bank data and revalidation before go-live.; Owner: Head of Cards Credit Risk\"}]}"
+  ]
+ }
+]

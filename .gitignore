@@ -1,0 +1,9 @@
+.streamlit/secrets.toml
+logs/
+data/
+__pycache__/
+.DS_Store
+# Interview prep, kept off GitHub
+project explanation.md
+notes/
+.claude/

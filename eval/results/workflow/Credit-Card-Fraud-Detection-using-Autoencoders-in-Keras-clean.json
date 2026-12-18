@@ -1,0 +1,76 @@
+{
+ "rules": [],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model learns normal transaction patterns and assigns an anomaly score to each transaction so unusual post-authorisation transactions can be reviewed.",
+    "field_id": "2.1",
+    "quote": "The autoencoder learns what normal transactions look like and gives each transaction an anomaly score, so unusual transactions that no rule catches can be reviewed after authorisation."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses a deep neural network autoencoder trained on normal transactions to produce a reconstruction-error score.",
+    "field_id": "4.1",
+    "quote": "An autoencoder is a neural network trained to copy its input to its output through a narrow middle layer."
+   },
+   {
+    "label": "Data",
+    "text": "The model is built using a public dataset of 284,807 European cardholder transactions from September 2013.",
+    "field_id": "3.1",
+    "quote": "(1) public competition 'Credit Card Fraud Detection' (ULB), creditcard.csv, external, 284,807 rows and 31 columns; zipped copy in the repository at data/creditcardfraud.zip (E-03)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Card Fraud Operations for alert reviews and Fraud Strategy for rule tuning.",
+    "field_id": "1.10",
+    "quote": "Card Fraud Operations (alert review) and Fraud Strategy (rule tuning)"
+   },
+   {
+    "label": "Known limits",
+    "text": "A key limitation is that the development data spans only two days of transactions from 2013.",
+    "field_id": "6.2",
+    "quote": "Limitation: Development data covers only two days of 2013 transactions."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "6.2",
+    "kind": "inconsistent",
+    "quote": "Limitation: V1–V28 are the data owner's undisclosed principal components; the bank cannot reproduce them.",
+    "problem": "Field 6.2 states that the bank cannot reproduce the principal components, which disagrees with Field 3.1 and Field 3.11 stating that the bank builds its own principal components from 28 behavioural features.",
+    "question": "How will the production model maintain scoring accuracy using bank-generated principal components when the original feature transformations cannot be reproduced?"
+   },
+   {
+    "field_id": "4.4",
+    "kind": "inconsistent",
+    "quote": "Input 29 (V1–V28, standardised Amount) → Dense 14, tanh, L1 activity regularisation 10e-5 → Dense 7, relu → Dense 7, tanh → Dense 29, relu (E-02 cell 28).",
+    "problem": "Field 4.4 specifies a ReLU output activation function for 29 standardised features, which disagrees with Field 3.2 stating inputs are standardised and thus take negative values that ReLU cannot output.",
+    "question": "Why was a ReLU activation function chosen for the output layer when standardized features contain negative values that ReLU truncates to zero?"
+   },
+   {
+    "field_id": "6.1",
+    "kind": "unsupported",
+    "quote": "Unreported fraud is rare (estimated below 0.05%).",
+    "problem": "The claim that unreported fraud in the non-fraud training population is estimated below 0.05% is presented without supporting evidence or empirical data.",
+    "question": "What empirical data or reference supports the estimate that unreported fraud in the training dataset is below 0.05%?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "vague",
+    "quote": "means within 0.05 and variances within 15% for 24 of 28 components; amount median 22.00 vs 31.50 (converted).",
+    "problem": "The representativeness assessment evaluates only 24 of the 28 principal components, omitting specific findings for the remaining 4 components.",
+    "question": "What are the distribution comparison metrics for the remaining 4 principal components, and how do their discrepancies affect model validity?"
+   },
+   {
+    "field_id": "4.10",
+    "kind": "vague",
+    "quote": "The repository picks a threshold of 2.9 by inspection without explanation (E-02 cell 53, issue #3).",
+    "problem": "The original baseline threshold of 2.9 was selected by visual inspection without detailed quantitative justification.",
+    "question": "What quantitative criteria or analytical testing supported the selection of the initial 2.9 threshold before Fraud Operations adjusted it?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

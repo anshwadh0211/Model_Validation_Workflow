@@ -1,0 +1,86 @@
+{
+ "rules": [
+  "5.2 Model selection criteria is blank.",
+  "E-10, cited in 3.7, is not in Annex C."
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates default probabilities for performing loans to identify high-risk accounts for monthly watchlist review (2.1, \"The model estimates the probability that a performing loan will default, so the highest-risk loans are added to the watchlist for review each month.\").",
+    "field_id": "2.1",
+    "quote": "The model estimates the probability that a performing loan will default, so the highest-risk loans are added to the watchlist for review each month."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses gradient boosted decision trees built sequentially to predict default risk (4.1, \"The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting).\").",
+    "field_id": "4.1",
+    "quote": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting)."
+   },
+   {
+    "label": "Data",
+    "text": "Development uses external hackathon data while production scores internal servicing system and credit bureau attributes (3.1, \"(1) online hackathon 'Bank Fears Loanliness' challenge data (train.csv, test.csv), external, downloaded from the challenge link in the README (E-01); the files are not stored in the repository.\").",
+    "field_id": "3.1",
+    "quote": "(1) online hackathon 'Bank Fears Loanliness' challenge data (train.csv, test.csv), external, downloaded from the challenge link in the README (E-01); the files are not stored in the repository."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Credit Portfolio Management for watchlist reviews and by the IFRS 9 Impairment team (1.10, \"Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)\").",
+    "field_id": "1.10",
+    "quote": "Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Key limitations include missing dates for out-of-time testing and an undisclosed default definition in the source dataset (3.13, \"No dates, so no out-of-time sample (LM-02); undisclosed default definition (LM-03); leaking and identifier features in the source notebook (LM-01).\").",
+    "field_id": "3.13",
+    "quote": "No dates, so no out-of-time sample (LM-02); undisclosed default definition (LM-03); leaking and identifier features in the source notebook (LM-01)."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "4.4",
+    "kind": "inconsistent",
+    "quote": "XGBClassifier(objective binary:logistic, learning_rate 0.05, max_depth 20, gamma 10, n_estimators 500, seed 9616), fitted with early_stopping_rounds 20 on validation AUROC (E-02 cell 8).",
+    "problem": "The max_depth hyperparameter in field 4.4 is specified as 20, which conflicts with field B.2 specifying max_depth 6.",
+    "question": "Which max_depth value was used to train the final rebuilt model version?"
+   },
+   {
+    "field_id": "B.3",
+    "kind": "inconsistent",
+    "quote": "Independent test set of 159,729 loans not used for early stopping (3.5).",
+    "problem": "The test set size of 159,729 loans in field B.3 contradicts field 3.5, which defines the rebuild test set size as 106,485 loans.",
+    "question": "What was the exact size of the independent test set used for final performance reporting?"
+   },
+   {
+    "field_id": "3.8",
+    "kind": "unsupported",
+    "quote": "The challenge data closely matches Example Bank's performing loan book.",
+    "problem": "The claim that the hackathon dataset closely matches the bank's performing loan book is stated without providing any comparative metrics or statistical evidence.",
+    "question": "What statistical tests or population distribution comparisons confirm that the hackathon dataset is representative of Example Bank's performing loan portfolio?"
+   },
+   {
+    "field_id": "B.7",
+    "kind": "unsupported",
+    "quote": "Leakage checks confirmed that no feature uses information unavailable at prediction time.",
+    "problem": "The assertion that leakage checks were completed provides no supporting evidence, test details, or document reference.",
+    "question": "What specific tests were performed to verify data leakage across all candidate features and where are the findings documented?"
+   },
+   {
+    "field_id": "2.9",
+    "kind": "vague",
+    "quote": "The model should rank loans well enough to make the watchlist more effective than the current rules.",
+    "problem": "The success criterion lacks numerical targets or concrete benchmark rules to evaluate whether ranking effectiveness is achieved.",
+    "question": "What quantitative metric and threshold will be used to demonstrate that the model outperforms the existing rule-based watchlist selection?"
+   },
+   {
+    "field_id": "8.5",
+    "kind": "vague",
+    "quote": "The model will be retired if it is no longer fit for purpose.",
+    "problem": "The retirement criteria are stated vaguely without specific metrics, operational triggers, or quantitative boundaries.",
+    "question": "What specific quantitative triggers or conditions dictate when the model must be retired?"
+   }
+  ]
+ },
+ "model": "gemini-3.6-flash",
+ "tries": 1
+}

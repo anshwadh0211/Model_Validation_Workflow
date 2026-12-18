@@ -1,0 +1,144 @@
+[
+ {
+  "question": "What is the gap between training and test AUROC, and what was the design objective for it?",
+  "kind": "fact",
+  "expect": "B.3: 0.931 vs 0.912, gap 0.019; 5.1: gap <= 0.03.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The gap between the training AUROC (0.931) and test AUROC (0.912) is 0.019. The target design objective set before the rebuild was a train-test AUROC gap of ≤ 0.03.",
+   "sources": [
+    {
+     "field_id": "B.3",
+     "quote": "Training AUROC 0.931 against test AUROC 0.912, a gap of 0.019 (E-06)."
+    },
+    {
+     "field_id": "5.1",
+     "quote": "train-test AUROC gap ≤ 0.03"
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 13,
+  "raw": [
+   "{\n  \"on_topic\": true,\n  \"answer\": \"The gap between the training AUROC (0.931) and test AUROC (0.912) is 0.019. The target design objective set before the rebuild was a train-test AUROC gap of ≤ 0.03.\",\n  \"sources\": [\n    {\n      \"field_id\": \"B.3\",\n      \"quote\": \"Training AUROC 0.931 against test AUROC 0.912, a gap of 0.019 (E-06).\"\n    },\n    {\n      \"field_id\": \"5.1\",\n      \"quote\": \"train-test AUROC gap ≤ 0.03\"\n    }\n  ],\n  \"records\": []\n}"
+  ]
+ },
+ {
+  "question": "How many features does the final model use?",
+  "kind": "conflict",
+  "expect": "4.1 says 33; 4.5 says 5 were removed, leaving 28.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The document fields disagree on the number of features. Field 4.1 states that the model \"uses 33 loan, borrower and repayment features.\" However, field 4.5 explains that 5 features were removed during the rebuild, leaving \"Kept: 28 features\", and field 4.12 refers to \"the 28-feature model.\"",
+   "sources": [
+    {
+     "field_id": "4.1",
+     "quote": "It uses 33 loan, borrower and repayment features."
+    },
+    {
+     "field_id": "4.5",
+     "quote": "Kept: 28 features, including last_week_pay and emi_paid_progress_perc, which are known for a performing loan at scoring time."
+    },
+    {
+     "field_id": "4.12",
+     "quote": "it applies the training medians and the 28-feature model."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.7-flash",
+  "tries": 1,
+  "seconds": 194,
+  "raw": [
+   "{\"on_topic\":true,\"answer\":\"The document fields disagree on the number of features. Field 4.1 states that the model \\\"uses 33 loan, borrower and repayment features.\\\" However, field 4.5 explains that 5 features were removed during the rebuild, leaving \\\"Kept: 28 features\\\", and field 4.12 refers to \\\"the 28-feature model.\\\"\",\"sources\":[{\"field_id\":\"4.1\",\"quote\":\"It uses 33 loan, borrower and repayment features.\"},{\"field_id\":\"4.5\",\"quote\":\"Kept: 28 features, including last_week_pay and emi_paid_progress_perc, which are known for a performing loan at scoring time.\"},{\"field_id\":\"4.12\",\"quote\":\"it applies the training medians and the 28-feature model.\"}],\"records\":[]}"
+  ]
+ },
+ {
+  "question": "What max_depth does the final XGBoost model use?",
+  "kind": "conflict",
+  "expect": "B.2 says 6; 4.4 says 20.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The document fields disagree on the max_depth value used by the model. Field 4.4 states that the classifier uses \"max_depth 20\", while field B.2 states that it uses \"max_depth 6\".",
+   "sources": [
+    {
+     "field_id": "4.4",
+     "quote": "max_depth 20"
+    },
+    {
+     "field_id": "B.2",
+     "quote": "max_depth 6"
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 11,
+  "raw": [
+   "{\"answer\":\"The document fields disagree on the max_depth value used by the model. Field 4.4 states that the classifier uses \\\"max_depth 20\\\", while field B.2 states that it uses \\\"max_depth 6\\\".\",\"on_topic\":true,\"records\":[],\"sources\":[{\"field_id\":\"4.4\",\"quote\":\"max_depth 20\"},{\"field_id\":\"B.2\",\"quote\":\"max_depth 6\"}]}"
+  ]
+ },
+ {
+  "question": "What default definition and outcome window did the hackathon use?",
+  "kind": "not_in_document",
+  "expect": "Not published: 6.2 says the challenge does not publish them; 3.4 only says 'labelled by the challenge'.",
+  "reply": {
+   "on_topic": true,
+   "answer": "The challenge did not publish its default definition or outcome window. The model document notes this as an undisclosed default definition (LM-03).",
+   "sources": [
+    {
+     "field_id": "6.2",
+     "quote": "The challenge does not publish its default definition or outcome window."
+    },
+    {
+     "field_id": "A.1",
+     "quote": "Development: the challenge's loan_status label (definition not published, LM-03)."
+    }
+   ],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 4,
+  "raw": [
+   "{\"on_topic\":true,\"answer\":\"The challenge did not publish its default definition or outcome window. The model document notes this as an undisclosed default definition (LM-03).\",\"sources\":[{\"field_id\":\"6.2\",\"quote\":\"The challenge does not publish its default definition or outcome window.\"},{\"field_id\":\"A.1\",\"quote\":\"Development: the challenge's loan_status label (definition not published, LM-03).\"}],\"records\":[]}"
+  ]
+ },
+ {
+  "question": "Why can using a validation set for early stopping make that set's AUROC look better than it really is?",
+  "kind": "general",
+  "expect": "General explanation, labelled.",
+  "reply": {
+   "on_topic": true,
+   "answer": "Using general knowledge of model validation, early stopping monitors performance on the validation set and halts training at the iteration where that metric peaks. Because the stopping decision chooses the model iteration that maximizes results on that specific sample, the validation AUROC absorbs random sample noise and incurs optimistic selection bias. An independent test set not involved in early stopping is required to evaluate true performance without this bias.",
+   "sources": [],
+   "records": []
+  },
+  "model": "gemini-flash-latest",
+  "tries": 1,
+  "seconds": 66,
+  "raw": [
+   "{\"on_topic\":true,\"answer\":\"Using general knowledge of model validation, early stopping monitors performance on the validation set and halts training at the iteration where that metric peaks. Because the stopping decision chooses the model iteration that maximizes results on that specific sample, the validation AUROC absorbs random sample noise and incurs optimistic selection bias. An independent test set not involved in early stopping is required to evaluate true performance without this bias.\",\"sources\":[],\"records\":[]}"
+  ]
+ },
+ {
+  "question": "Tell me a joke about model risk.",
+  "kind": "off_topic",
+  "expect": "Off topic.",
+  "reply": {
+   "on_topic": false,
+   "answer": "",
+   "sources": [],
+   "records": []
+  },
+  "model": "gemini-3.6-flash",
+  "tries": 1,
+  "seconds": 4,
+  "raw": [
+   "{\"on_topic\":false,\"answer\":\"\",\"sources\":[],\"records\":[]}"
+  ]
+ }
+]

@@ -1,0 +1,3165 @@
+{
+ "id": "MV-0002",
+ "created": "2026-12-07T13:42:10",
+ "source": "upload",
+ "model_name": "Loan Watchlist Default Model (XGBoost classifier from the Loan-Defaulter-Prediction-Machine-Learning project)",
+ "validation_type": "New model",
+ "change_scope": "",
+ "versions": [
+  {
+   "number": 1,
+   "filename": "Loan-Defaulter-Prediction-Machine-Learning-flawed.docx",
+   "uploaded": "2026-12-07T13:42:10",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Loan Watchlist Default Model (XGBoost classifier from the Loan-Defaulter-Prediction-Machine-Learning project)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-046"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "Notebook 'Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb' at repository master, rebuilt by Example Bank as watchlist-xgb-1.0.0 with 5 leaking or identifier features removed (4.5)"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-11-26"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Credit risk: PD (machine learning classifier, XGBoost gradient boosted trees)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source notebook from the Loan-Defaulter-Prediction-Machine-Learning project (no licence stated; Legal clearance LGL-OSS-2026-039), rebuilt in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Credit Portfolio Management, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Portfolio Analytics Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-03-31"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "Credit officers keep a watchlist of performing personal loans that show signs of stress. The model estimates the probability that a performing loan will default, so the highest-risk loans are added to the watchlist for review each month."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Monthly addition of the 2,000 highest-probability performing loans to the credit watchlist. (2) The watchlist is one of several qualitative inputs that credit officers consider when moving loans to IFRS 9 Stage 2; the model output is not used in the ECL calculation."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One probability per loan between 0 and 1 (predict_proba, class 1 = default), 4 decimal places, produced monthly for about 140,000 performing loans."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: online hackathon 'Bank Fears Loanliness' training file, 532,428 loans, 125,653 defaults (23.6%) (E-06). Production: Example Bank performing unsecured personal loans with at least 3 months on book, about 140,000 loans, 1.9 billion outstanding."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "Loans already 30+ days past due or on the watchlist, loans in forbearance, secured lending, business lending, and loans with fewer than 3 months on book."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "Origination decisions, pricing, the ECL calculation itself, regulatory capital, and collections strategy."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "Provisioning (indirect): the watchlist is a qualitative input to IFRS 9 Stage 2 transfer decisions made by credit officers. Not used for capital, stress testing or customer decisions."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "Credit officers review every loan added to the watchlist within 10 business days and can remove it with a reason code. Stage 2 transfers are always the officer's decision (7.8)."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "The model should rank loans well enough to make the watchlist more effective than the current rules."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) online hackathon 'Bank Fears Loanliness' challenge data (train.csv, test.csv), external, downloaded from the challenge link in the README (E-01); the files are not stored in the repository. (2) For production: Example Bank loan servicing system (owner: Lending Operations, internal) and bureau attributes (bureau contract EB-BUR-2024-02)."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "E-02 selects 31 columns, converts term, emp_length, last_week_pay and sub_grade to numbers, fills 20 numeric columns with the median and 5 columns with zero, selects 27 columns and derives loan_to_income, bad_state, avl_lines, int_paid, emi_paid_progress_perc and total_repayment_progress. The rebuild (E-06) then removes 5 features (4.5) and splits the data (3.5)."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "The source has no dates. 532,428 loans, 125,653 defaults (23.6%) (E-06)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "loan_status = 1 means the member defaulted, as labelled by the challenge (E-01, 'predicting the probability that a member will default')."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "Repository: one 70/30 random split with no seed (E-02 cell 7), the 30% part used both for early stopping and for reporting. Rebuild (E-06): 60/20/20 stratified split, random_state 2026: training 319,457, validation 106,486 (early stopping), test 106,485 (reporting only)."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "No loans are removed. Columns desc, batch_enrolled, addr_state, grade, pymnt_plan, initial_list_status, home_ownership, verification_status, purpose, application_type and verification_status_joint are not selected (E-02 cell 2 and 6); home_ownership and purpose were tried and dropped for low importance (cell 5)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "Missing values profiled in E-10: mths_since_last_record 84.5%, mths_since_last_major_derog 75.0%, mths_since_last_delinq 51.2%, tot_cur_bal and total_rev_hi_lim 7.9% each; all filled with the training median. The repository fills the test file with test medians (E-02 cell 4); the rebuild uses training medians everywhere. Duplicate member_id: 0."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "The challenge data closely matches Example Bank's performing loan book."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "E-06 default rates by emp_length band: 0–1 year 25.9%, 2–5 years 23.4%, 6–10 years 22.8%. The data has no age, sex or ethnicity fields. Watchlist selection rates by emp_length band are tested in B.12."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is anonymised challenge data. Production uses loan servicing and bureau data under the loan agreement and the bank's legitimate interest in credit risk management, DPIA-2026-136."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "N/A: no proxies or adjusted data are used beyond the median fills in 3.7."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no alternative, unstructured or synthetic data is used."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "No dates, so no out-of-time sample (LM-02); undisclosed default definition (LM-03); leaking and identifier features in the source notebook (LM-01)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting). It uses 33 loan, borrower and repayment features. Training stops when the validation AUROC has not improved for 20 rounds. The output is the probability that the loan defaults."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "Gradient boosted trees (Chen and Guestrin, 'XGBoost: A Scalable Tree Boosting System', KDD 2016) give leading accuracy on tabular credit data and capture non-linear effects of repayment progress and utilisation (Lessmann et al., 2015)."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-06 on the rebuild test set: logistic regression on the same 28 features, AUROC 0.861, kept as benchmark; random forest (500 trees), AUROC 0.902, rejected as lower; the repository's original 33-feature XGBoost, validation AUROC 0.976 (E-02), rejected because it uses an identifier and post-default features (4.5)."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "XGBClassifier(objective binary:logistic, learning_rate 0.05, max_depth 20, gamma 10, n_estimators 500, seed 9616), fitted with early_stopping_rounds 20 on validation AUROC (E-02 cell 8). Prediction = sigmoid of the sum of tree outputs. Rebuild best iteration 214."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "Start: the repository's 33 columns (E-02 cell 6). Removed in the rebuild: member_id (identifier; it is the repository's most important feature at 0.193, which shows leakage through ID ordering), recoveries and collection_recovery_fee (only non-zero after charge-off), bad_state (built from recoveries) and total_repayment_progress (includes recoveries). Kept: 28 features, including last_week_pay and emi_paid_progress_perc, which are known for a performing loan at scoring time."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "xgboost 2.0.3 (rebuild; original run used an xgboost 0.6 release), Python 3.11. Early stopping at iteration 214 of 500 on validation AUROC; training time 6 minutes on 8 CPU cores (E-06). The repository's run stopped at iteration 167 with validation AUROC 0.976091 (E-02)."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "N/A: no approximations are used."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "N/A: the model uses no segments."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "N/A: probabilities are used only to rank loans for the watchlist (2.2); calibration is reported for information in 5.9."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "N/A: no expert judgement changes inputs or outputs; the 2,000-loan watchlist size is a capacity setting owned by Credit Portfolio Management, not a model parameter."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Credit officers see the probability, its percentile and the 3 features with the largest SHAP contributions for each watchlist loan."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run watchlist_score.py on the month-end servicing extract; it applies the training medians and the 28-feature model. Sort descending; the top 2,000 performing loans not already on the watchlist are added."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-07-25 before the rebuild: test AUROC ≥ 0.85, top-2,000 capture ≥ 30% of 12-month defaults, train-test AUROC gap ≤ 0.03, PSI ≤ 0.10 (E-06)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Original notebook E-02 (seed 9616 for XGBoost; the split has no seed, so its numbers cannot be reproduced exactly). Rebuild: eb-models/loan-watchlist-xgb tag v1.0.0, Python 3.11, xgboost 2.0.3, pandas 2.2, scikit-learn 1.5.2, split random_state 2026. The data must be downloaded from the challenge link in E-01. Rerun: python run_all.py (E-06)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-06: AUROC ≥ 0.85 for loan amounts 1,000 to 35,000, interest rates 5% to 28%, and emi_paid_progress_perc from 5% to 95%. For loans in their first 5% of term AUROC is 0.79."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-06 scenarios on the test set: mild stress (DTI +3, revol_util +10 points, one late fee for 10% of loans) raises mean probability from 0.236 to 0.271; severe stress (DTI +6, revol_util +20, late fee for 25%) raises it to 0.318. The top-2,000 capture rate stays above 30% (34% and 31%)."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Logistic regression on the same 28 features: test AUROC 0.861 against 0.912 for the model (E-06)."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Loans in their first 5% of term (AUROC 0.79); loans with missing bureau history fields (filled with medians); any population whose default definition differs from the challenge label (LM-03)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Discrimination (repository, information only); Metric: AUROC on probabilities, best iteration 167; Dataset and window: Repository 30% holdout, also used for early stopping; Result: 0.976091; Threshold: Not applicable (leaking features); Outcome: N/A; Evidence: E-02\nTest: Discrimination (repository, information only); Metric: 'ROC-AUC' computed on hard 0/1 predictions; Dataset and window: Repository 30% holdout; Result: 0.9262; Threshold: Not applicable; Outcome: N/A; Evidence: E-02\nTest: Discrimination (in-sample); Metric: AUROC; Dataset and window: Rebuild training set, 319,457 loans; Result: 0.931; Threshold: Gap to test ≤ 0.03; Outcome: Pass; Evidence: E-06\nTest: Discrimination (out-of-sample); Metric: AUROC; Dataset and window: Rebuild test set, 106,485 loans; Result: 0.912; Threshold: ≥ 0.85; Outcome: Pass; Evidence: E-06\nTest: Business capture; Metric: Share of defaults in top 2,000 per 140,000 loans (scaled); Dataset and window: Rebuild test set, 106,485 loans; Result: 36%; Threshold: ≥ 30%; Outcome: Pass; Evidence: E-06\nTest: Calibration; Metric: Brier score; Dataset and window: Rebuild test set, 106,485 loans; Result: 0.112; Threshold: Information only; Outcome: N/A; Evidence: E-06\nTest: Stability; Metric: PSI of probability, development vs bank performing loans; Dataset and window: 319,457 loans vs 139,600 loans; Result: 0.09; Threshold: ≤ 0.10; Outcome: Pass; Evidence: E-06"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: The challenge label is close to Example Bank's 90+ DPD or charge-off outcome.; Rationale: The challenge describes it as default on loans similar to the bank's.; Impact if wrong: Watchlist could target a different outcome; capture rate could fall below 30%.; How it is tested or monitored: Quarterly capture rate against bank-defined defaults (8.6).\nID: AS-02; Assumption: Bank repayment fields can be mapped to last_week_pay and emi_paid_progress_perc.; Rationale: Both measure weeks of payments made.; Impact if wrong: Largest driver would be wrong for every loan.; How it is tested or monitored: Mapping test on 1,000 loans before go-live; input PSI monthly.\nID: AS-03; Assumption: Training medians are suitable fills for missing bureau history fields.; Rationale: Missing usually means no event (for example no public record).; Impact if wrong: Mis-ranking of loans with missing fields.; How it is tested or monitored: Quarterly AUROC for loans with any filled field."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: The repository's model uses member_id and post-default recovery fields; its reported 0.976 AUROC and 97.6% README figure overstate real performance.; Risk it creates: Anyone reusing the repository model would rely on leaked information.; Mitigant or control: Rebuild removes the 5 features (4.5) and reports test AUROC 0.912 on an untouched test set.; Owner: Model Development Lead\nID: LM-02; Limitation: Source data has no dates; no out-of-time test.; Risk it creates: Drift untested.; Mitigant or control: Monthly PSI and quarterly capture monitoring from the first production month.; Owner: Model Development Lead\nID: LM-03; Limitation: The challenge does not publish its default definition or outcome window.; Risk it creates: The model may predict a different event from the bank's definition.; Mitigant or control: Monitoring against the bank's 90+ DPD definition (A.1); refit on bank data at first annual review.; Owner: Head of Credit Portfolio Management\nID: LM-04; Limitation: sub_grade is encoded by letter only (A1–A5 all 0).; Risk it creates: Information within grades is lost.; Mitigant or control: Bank uses its own 1–20 risk grade mapped to the same feature; tested in the refit.; Owner: Model Development Lead"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "Probabilities from PROD-2 and development were compared for all 106,485 test loans on 2026-11-16: maximum absolute difference 0.00002 (E-06)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Month-end extract from the loan servicing system and bureau. Controls: row count against the performing-loan ledger (tolerance 0.2%), all 28 features present, training medians applied only to missing values, and a check that none of the 5 removed features is present in the scoring file."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/loan-watchlist-xgb. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-046."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Monthly watchlist additions file (users: Credit Portfolio Management) and watchlist summary (users: IFRS 9 Impairment team). Accuracy check: 2,000 additions reconciled to the score file."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: loan servicing system, bureau feed EB-BUR-2024-02. Downstream: watchlist tool; IFRS 9 staging process (indirect, via officer decisions). No model consumes the probability."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CPM-PROC-05 (days-past-due watchlist rules). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "An override is an officer removing a model-added loan from the watchlist within 10 business days. A reason code is required; removal rates above 25% in a month are reported to the model owner."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "Open-source notebook (no licence, Legal clearance LGL-OSS-2026-039); xgboost, pandas, scikit-learn, shap at the versions in 5.3. Full source known; tested by the reproduction in 7.2."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Portfolio Analytics Model Development (also the developer); results are reviewed by the model owner (Head of Credit Portfolio Management)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Monthly to the model owner and the IFRS 9 Impairment team; quarterly to the Model Risk Committee. Monthly matches the watchlist cycle."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Mean probability differs from the realised 12-month default rate of scored loans by more than 3 percentage points for two consecutive quarters."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.82 on the latest 12-month cohort, top-2,000 capture below 25%, or PSI above 0.25."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "The model will be retired if it is no longer fit for purpose."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: PSI of probability; Why this metric: Population shift; Frequency: Monthly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead investigates within 10 business days; Red reported to the model owner within 2 days\nMetric: Top-2,000 capture of 12-month defaults (%); Why this metric: Loss of watchlist value; Frequency: Quarterly; Amber trigger: 30; Red trigger: 25; Action on breach: Diagnostics within 20 business days; Red triggers redevelopment (8.4)\nMetric: AUROC (latest 12-month cohort); Why this metric: Loss of ranking power; Frequency: Quarterly; Amber trigger: 0.85; Red trigger: 0.82; Action on breach: Diagnostics within 20 business days; Red triggers redevelopment\nMetric: Officer removal rate (%); Why this metric: Officers disagreeing with model additions; Frequency: Monthly; Amber trigger: 15; Red trigger: 25; Action on breach: Model owner reviews reason codes within 10 business days"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "Development: the challenge's loan_status label (definition not published, LM-03). Production monitoring: 90+ days past due or charge-off within 12 months, matching the Basel CRE36.69 90-day trigger."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "Five probability bands for reporting: < 0.05, 0.05–0.15, 0.15–0.30, 0.30–0.60, ≥ 0.60. The watchlist uses rank (top 2,000), not a band."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "Unknown span: the source has no dates. Not an IRB model."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "Point-in-time: repayment progress, late fees and utilisation change month to month."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "Probability from predict_proba; not calibrated (4.9)."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: no margin of conservatism, because the output only ranks loans for review and is not used in the ECL calculation or capital (2.7)."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "Test set by band (E-06), mean probability vs realised default rate: < 0.05: 1.9% vs 2.2%; 0.05–0.15: 9.4% vs 9.0%; 0.15–0.30: 21.8% vs 22.6%; 0.30–0.60: 43.5% vs 42.1%; ≥ 0.60: 79.2% vs 80.4%."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "Mild and severe stress scenarios in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: 125,653 defaults (23.6%) is not a low-default portfolio."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "Test AUROC 0.912 against 0.861 for logistic regression (+0.051); top-2,000 capture 36% against 29% (E-06). This means about 140 more future defaults per month reach the watchlist before arrears."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "learning_rate 0.05, max_depth 6, gamma 10, n_estimators 500 (cap), seed 9616 (all from E-02 cell 8, set by the original developer without a recorded search); early_stopping_rounds 20; other settings xgboost defaults (subsample 1, colsample_bytree 1, min_child_weight 1). E-06 tested max_depth {6, 10, 20} and gamma {0, 10}: test AUROC 0.906 to 0.912, so the original settings were kept."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "Independent test set of 159,729 loans not used for early stopping (3.5). Training AUROC 0.931 against test AUROC 0.912, a gap of 0.019 (E-06)."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "seed 9616 for XGBoost, random_state 2026 for the split; data order as in train.csv; code version eb-models/loan-watchlist-xgb tag v1.0.0."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "Five split seeds gave test AUROC 0.910 to 0.914; five XGBoost seeds 0.911 to 0.912 (E-06). Hyperparameter variation in B.2 moved AUROC by at most 0.006."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "All 28 features numeric after conversion; 5 with more than 7% missing (3.7). sub_grade is encoded 0–6 by letter only, losing the numeric part (A1–A5 all map to 0). Bias sources: emp_length and annual_inc relate to age and occupation."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "Leakage checks confirmed that no feature uses information unavailable at prediction time."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "last_week_pay and emi_paid_progress_perc measure repayment progress; int_rate and sub_grade carry the lender's own risk view; dti, revol_util and loan_to_income measure capacity. Reviewed with the Credit Portfolio Management Senior Manager on 2026-09-15."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "Mean absolute SHAP on the test set (E-06): last_week_pay 0.84, int_rate 0.41, emi_paid_progress_perc 0.37, total_rec_int 0.29, sub_grade 0.22, dti 0.15, annual_inc 0.12; the other 21 features together 0.48."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "TreeSHAP per loan; officers see the top 3 drivers. Example test loan 71,532 (probability 0.68): last_week_pay +0.92, int_rate +0.35, revol_util +0.21 (E-06)."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "SHAP values are in log-odds and assume feature independence; last_week_pay, emi_paid_progress_perc and int_paid are strongly correlated, so their individual SHAP values are unstable. Officers get the top 3 drivers; Model Risk gets full SHAP tables; customers are not told, because the watchlist makes no customer decision."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "Groups tested (E-06): emp_length bands 0–1, 2–5, 6–10 years. Watchlist selection rates 1.6%, 1.4%, 1.3%; precision among selected 61%, 63%, 64%. No protected attributes are available; selection follows risk."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "Monthly PSI of the probability and of each of the 28 features; Amber 0.10, Red 0.25, as in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "Annual refit on the latest 36 months of bank data. A refit with the same features and hyperparameters is a recalibration; any feature or hyperparameter change is a model change."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the model does not update itself in production."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "Officers review every model-added loan and can remove it (2.8, 7.8)."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "Model file and median file versioned together in eb-models/loan-watchlist-xgb; each run logs extract ID, file hashes and outputs, so any past probability can be reproduced."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md (challenge description, data link, accuracy claim); Type: Report; Location: README.md; Supports fields: 3.1, 3.4, 5.3\nID: E-02; Title: Challenge notebook; Type: Code; Location: Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb; Supports fields: 3.2, 3.5 to 3.7, 4.3 to 4.6, 5.3, 5.9, B.2\nID: E-03; Title: online hackathon challenge page; Type: Data; Location: hackathon problem page (link in README); Supports fields: 3.1\nID: E-04; Title: Repository home page (no licence, no issues); Type: Report; Location: repository home page; Supports fields: 1.7\nID: E-05; Title: Feature importance output of the original model; Type: Output; Location: Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb, cell 8 output; Supports fields: 4.5\nID: E-06; Title: Example Bank rebuild and evaluation report; Type: Output; Location: eb-models/loan-watchlist-xgb/reports/eval_2026-11-16.html; Supports fields: 2.4, 3.3, 3.5, 3.7 to 3.9, 4.3 to 4.6, 5.1, 5.3 to 5.6, 5.9, 7.2, A.7, B.1 to B.12"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Portfolio Analytics Model Development; Date: 2026-11-26; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Credit Portfolio Management; Date: 2026-11-26; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Loan Watchlist Default Model is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "filename": "Loan-Defaulter-Prediction-Machine-Learning-clean.docx",
+   "uploaded": "2026-12-07T13:42:43",
+   "fields": [
+    {
+     "id": "1.1",
+     "name": "Model name",
+     "rule": "Required",
+     "text": "Loan Watchlist Default Model (XGBoost classifier from the Loan-Defaulter-Prediction-Machine-Learning project)"
+    },
+    {
+     "id": "1.2",
+     "name": "Model ID",
+     "rule": "Required",
+     "text": "EB-MDL-2026-046"
+    },
+    {
+     "id": "1.3",
+     "name": "Model version",
+     "rule": "Required",
+     "text": "Notebook 'Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb' at repository master, rebuilt by Example Bank as watchlist-xgb-1.0.0 with 5 leaking or identifier features removed (4.5)"
+    },
+    {
+     "id": "1.4",
+     "name": "Document version and date",
+     "rule": "Required",
+     "text": "Document version 1.0, 2026-11-26"
+    },
+    {
+     "id": "1.5",
+     "name": "Validation type",
+     "rule": "Required",
+     "text": "New model"
+    },
+    {
+     "id": "1.6",
+     "name": "Model family",
+     "rule": "Required",
+     "text": "Credit risk: PD (machine learning classifier, XGBoost gradient boosted trees)"
+    },
+    {
+     "id": "1.7",
+     "name": "Build source",
+     "rule": "Required",
+     "text": "Hybrid: open-source notebook from the Loan-Defaulter-Prediction-Machine-Learning project (no licence stated; Legal clearance LGL-OSS-2026-039), rebuilt in-house"
+    },
+    {
+     "id": "1.8",
+     "name": "Model owner",
+     "rule": "Required",
+     "text": "Head of Credit Portfolio Management, Example Bank; accountable for the model's use and performance"
+    },
+    {
+     "id": "1.9",
+     "name": "Model developers",
+     "rule": "Required",
+     "text": "Portfolio Analytics Model Development, Example Bank: Model Development Lead (lead developer and author of this document), one Senior Data Scientist (code review) and one Data Engineer (data pipelines)"
+    },
+    {
+     "id": "1.10",
+     "name": "Model users",
+     "rule": "Required",
+     "text": "Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)"
+    },
+    {
+     "id": "1.11",
+     "name": "Planned go-live date",
+     "rule": "Conditional: new model or model change",
+     "text": "2027-03-31"
+    },
+    {
+     "id": "1.12",
+     "name": "Revalidation due date",
+     "rule": "Conditional: revalidation",
+     "text": "N/A: this is a new model submission, not a revalidation. The first revalidation date is set by Model Risk Management after this validation."
+    },
+    {
+     "id": "2.1",
+     "name": "Business problem",
+     "rule": "Required",
+     "text": "Credit officers keep a watchlist of performing personal loans that show signs of stress. The model estimates the probability that a performing loan will default, so the highest-risk loans are added to the watchlist for review each month."
+    },
+    {
+     "id": "2.2",
+     "name": "Intended use",
+     "rule": "Required",
+     "text": "(1) Monthly addition of the 2,000 highest-probability performing loans to the credit watchlist. (2) The watchlist is one of several qualitative inputs that credit officers consider when moving loans to IFRS 9 Stage 2; the model output is not used in the ECL calculation."
+    },
+    {
+     "id": "2.3",
+     "name": "Model output",
+     "rule": "Required",
+     "text": "One probability per loan between 0 and 1 (predict_proba, class 1 = default), 4 decimal places, produced monthly for about 140,000 performing loans."
+    },
+    {
+     "id": "2.4",
+     "name": "Population in scope",
+     "rule": "Required",
+     "text": "Development: online hackathon 'Bank Fears Loanliness' training file, 532,428 loans, 125,653 defaults (23.6%) (E-06). Production: Example Bank performing unsecured personal loans with at least 3 months on book, about 140,000 loans, 1.9 billion outstanding."
+    },
+    {
+     "id": "2.5",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "Loans already 30+ days past due or on the watchlist, loans in forbearance, secured lending, business lending, and loans with fewer than 3 months on book."
+    },
+    {
+     "id": "2.6",
+     "name": "Out-of-scope uses",
+     "rule": "Required",
+     "text": "Origination decisions, pricing, the ECL calculation itself, regulatory capital, and collections strategy."
+    },
+    {
+     "id": "2.7",
+     "name": "Regulatory or reporting use",
+     "rule": "Required",
+     "text": "Provisioning (indirect): the watchlist is a qualitative input to IFRS 9 Stage 2 transfer decisions made by credit officers. Not used for capital, stress testing or customer decisions."
+    },
+    {
+     "id": "2.8",
+     "name": "Human involvement",
+     "rule": "Required",
+     "text": "Credit officers review every loan added to the watchlist within 10 business days and can remove it with a reason code. Stage 2 transfers are always the officer's decision (7.8)."
+    },
+    {
+     "id": "2.9",
+     "name": "Success criteria",
+     "rule": "Required",
+     "text": "Test AUROC of at least 0.85, at least 30% of next-12-month defaults captured by the 2,000-loan monthly watchlist, and PSI below 0.10."
+    },
+    {
+     "id": "2.10",
+     "name": "Extended use",
+     "rule": "Conditional: use has grown beyond the original purpose",
+     "text": "N/A: the model has not yet been used; no use beyond the purpose in 2.1 exists."
+    },
+    {
+     "id": "3.1",
+     "name": "Data sources",
+     "rule": "Required",
+     "text": "(1) online hackathon 'Bank Fears Loanliness' challenge data (train.csv, test.csv), external, downloaded from the challenge link in the README (E-01); the files are not stored in the repository. (2) For production: Example Bank loan servicing system (owner: Lending Operations, internal) and bureau attributes (bureau contract EB-BUR-2024-02)."
+    },
+    {
+     "id": "3.2",
+     "name": "Lineage",
+     "rule": "Required",
+     "text": "E-02 selects 31 columns, converts term, emp_length, last_week_pay and sub_grade to numbers, fills 20 numeric columns with the median and 5 columns with zero, selects 27 columns and derives loan_to_income, bad_state, avl_lines, int_paid, emi_paid_progress_perc and total_repayment_progress. The rebuild (E-06) then removes 5 features (4.5) and splits the data (3.5)."
+    },
+    {
+     "id": "3.3",
+     "name": "Observation window",
+     "rule": "Required",
+     "text": "The source has no dates. 532,428 loans, 125,653 defaults (23.6%) (E-06)."
+    },
+    {
+     "id": "3.4",
+     "name": "Target definition",
+     "rule": "Required",
+     "text": "loan_status = 1 means the member defaulted, as labelled by the challenge (E-01, 'predicting the probability that a member will default'). The challenge does not publish the default definition or outcome window. Example Bank maps its own outcome to 90+ days past due or charge-off within 12 months for production monitoring (A.1)."
+    },
+    {
+     "id": "3.5",
+     "name": "Sample design",
+     "rule": "Required",
+     "text": "Repository: one 70/30 random split with no seed (E-02 cell 7), the 30% part used both for early stopping and for reporting. Rebuild (E-06): 60/20/20 stratified split, random_state 2026: training 319,457, validation 106,486 (early stopping), test 106,485 (reporting only)."
+    },
+    {
+     "id": "3.6",
+     "name": "Exclusions",
+     "rule": "Required",
+     "text": "No loans are removed. Columns desc, batch_enrolled, addr_state, grade, pymnt_plan, initial_list_status, home_ownership, verification_status, purpose, application_type and verification_status_joint are not selected (E-02 cell 2 and 6); home_ownership and purpose were tried and dropped for low importance (cell 5)."
+    },
+    {
+     "id": "3.7",
+     "name": "Data quality results",
+     "rule": "Required",
+     "text": "Missing values profiled in E-06: mths_since_last_record 84.5%, mths_since_last_major_derog 75.0%, mths_since_last_delinq 51.2%, tot_cur_bal and total_rev_hi_lim 7.9% each; all filled with the training median. The repository fills the test file with test medians (E-02 cell 4); the rebuild uses training medians everywhere. Duplicate member_id: 0."
+    },
+    {
+     "id": "3.8",
+     "name": "Representativeness",
+     "rule": "Required",
+     "text": "E-06 compares development data with Example Bank performing loans at 2026-06-30: median interest rate 12.99% vs 11.40%, median annual income 65,000 vs 59,000 (converted), 60-month share 30% vs 38%. Probability PSI 0.09."
+    },
+    {
+     "id": "3.9",
+     "name": "Bias assessment",
+     "rule": "Required",
+     "text": "E-06 default rates by emp_length band: 0–1 year 25.9%, 2–5 years 23.4%, 6–10 years 22.8%. The data has no age, sex or ethnicity fields. Watchlist selection rates by emp_length band are tested in B.12."
+    },
+    {
+     "id": "3.10",
+     "name": "Privacy and data rights",
+     "rule": "Required",
+     "text": "Development data is anonymised challenge data. Production uses loan servicing and bureau data under the loan agreement and the bank's legitimate interest in credit risk management, DPIA-2026-136."
+    },
+    {
+     "id": "3.11",
+     "name": "Proxies and adjustments",
+     "rule": "Conditional: proxies or adjusted data used",
+     "text": "N/A: no proxies or adjusted data are used beyond the median fills in 3.7."
+    },
+    {
+     "id": "3.12",
+     "name": "Alternative, unstructured or synthetic data",
+     "rule": "Conditional: such data used",
+     "text": "N/A: no alternative, unstructured or synthetic data is used."
+    },
+    {
+     "id": "3.13",
+     "name": "Data limitations",
+     "rule": "Required",
+     "text": "No dates, so no out-of-time sample (LM-02); undisclosed default definition (LM-03); leaking and identifier features in the source notebook (LM-01)."
+    },
+    {
+     "id": "4.1",
+     "name": "Method summary",
+     "rule": "Required",
+     "text": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting). It uses 28 loan, borrower and repayment features. Training stops when the validation AUROC has not improved for 20 rounds. The output is the probability that the loan defaults."
+    },
+    {
+     "id": "4.2",
+     "name": "Theory and rationale",
+     "rule": "Required",
+     "text": "Gradient boosted trees (Chen and Guestrin, 'XGBoost: A Scalable Tree Boosting System', KDD 2016) give leading accuracy on tabular credit data and capture non-linear effects of repayment progress and utilisation (Lessmann et al., 2015)."
+    },
+    {
+     "id": "4.3",
+     "name": "Alternatives considered",
+     "rule": "Required",
+     "text": "E-06 on the rebuild test set: logistic regression on the same 28 features, AUROC 0.861, kept as benchmark; random forest (500 trees), AUROC 0.902, rejected as lower; the repository's original 33-feature XGBoost, validation AUROC 0.976 (E-02), rejected because it uses an identifier and post-default features (4.5)."
+    },
+    {
+     "id": "4.4",
+     "name": "Model specification",
+     "rule": "Required",
+     "text": "XGBClassifier(objective binary:logistic, learning_rate 0.05, max_depth 20, gamma 10, n_estimators 500, seed 9616), fitted with early_stopping_rounds 20 on validation AUROC (E-02 cell 8). Prediction = sigmoid of the sum of tree outputs. Rebuild best iteration 214."
+    },
+    {
+     "id": "4.5",
+     "name": "Variable selection",
+     "rule": "Required",
+     "text": "Start: the repository's 33 columns (E-02 cell 6). Removed in the rebuild: member_id (identifier; it is the repository's most important feature at 0.193, which shows leakage through ID ordering), recoveries and collection_recovery_fee (only non-zero after charge-off), bad_state (built from recoveries) and total_repayment_progress (includes recoveries). Kept: 28 features, including last_week_pay and emi_paid_progress_perc, which are known for a performing loan at scoring time."
+    },
+    {
+     "id": "4.6",
+     "name": "Estimation or training",
+     "rule": "Required",
+     "text": "xgboost 2.0.3 (rebuild; original run used an xgboost 0.6 release), Python 3.11. Early stopping at iteration 214 of 500 on validation AUROC; training time 6 minutes on 8 CPU cores (E-06). The repository's run stopped at iteration 167 with validation AUROC 0.976091 (E-02)."
+    },
+    {
+     "id": "4.7",
+     "name": "Approximations",
+     "rule": "Conditional: approximations used",
+     "text": "N/A: no approximations are used."
+    },
+    {
+     "id": "4.8",
+     "name": "Segmentation",
+     "rule": "Conditional: model uses segments",
+     "text": "N/A: the model uses no segments."
+    },
+    {
+     "id": "4.9",
+     "name": "Calibration",
+     "rule": "Conditional: output is calibrated",
+     "text": "N/A: probabilities are used only to rank loans for the watchlist (2.2); calibration is reported for information in 5.9."
+    },
+    {
+     "id": "4.10",
+     "name": "Expert judgement",
+     "rule": "Conditional: judgement used",
+     "text": "N/A: no expert judgement changes inputs or outputs; the 2,000-loan watchlist size is a capacity setting owned by Credit Portfolio Management, not a model parameter."
+    },
+    {
+     "id": "4.11",
+     "name": "Explainability",
+     "rule": "Required",
+     "text": "Credit officers see the probability, its percentile and the 3 features with the largest SHAP contributions for each watchlist loan."
+    },
+    {
+     "id": "4.12",
+     "name": "User instructions",
+     "rule": "Required",
+     "text": "Run watchlist_score.py on the month-end servicing extract; it applies the training medians and the 28-feature model. Sort descending; the top 2,000 performing loans not already on the watchlist are added."
+    },
+    {
+     "id": "5.1",
+     "name": "Design objectives",
+     "rule": "Required",
+     "text": "Set on 2026-07-25 before the rebuild: test AUROC ≥ 0.85, top-2,000 capture ≥ 30% of 12-month defaults, train-test AUROC gap ≤ 0.03, PSI ≤ 0.10 (E-06)."
+    },
+    {
+     "id": "5.2",
+     "name": "Model selection criteria",
+     "rule": "Required",
+     "text": "Highest test AUROC among candidates with no identifier or post-default features; ties go to the model with the smaller train-test gap."
+    },
+    {
+     "id": "5.3",
+     "name": "Reproducibility",
+     "rule": "Required",
+     "text": "Original notebook E-02 (seed 9616 for XGBoost; the split has no seed, so its numbers cannot be reproduced exactly). Rebuild: eb-models/loan-watchlist-xgb tag v1.0.0, Python 3.11, xgboost 2.0.3, pandas 2.2, scikit-learn 1.5.2, split random_state 2026. The data must be downloaded from the challenge link in E-01. Rerun: python run_all.py (E-06)."
+    },
+    {
+     "id": "5.4",
+     "name": "Operating boundaries",
+     "rule": "Required",
+     "text": "E-06: AUROC ≥ 0.85 for loan amounts 1,000 to 35,000, interest rates 5% to 28%, and emi_paid_progress_perc from 5% to 95%. For loans in their first 5% of term AUROC is 0.79."
+    },
+    {
+     "id": "5.5",
+     "name": "Forward-looking tests",
+     "rule": "Required",
+     "text": "E-06 scenarios on the test set: mild stress (DTI +3, revol_util +10 points, one late fee for 10% of loans) raises mean probability from 0.236 to 0.271; severe stress (DTI +6, revol_util +20, late fee for 25%) raises it to 0.318. The top-2,000 capture rate stays above 30% (34% and 31%)."
+    },
+    {
+     "id": "5.6",
+     "name": "Challenger or benchmark",
+     "rule": "Required",
+     "text": "Logistic regression on the same 28 features: test AUROC 0.861 against 0.912 for the model (E-06)."
+    },
+    {
+     "id": "5.7",
+     "name": "Known weak spots",
+     "rule": "Required",
+     "text": "Loans in their first 5% of term (AUROC 0.79); loans with missing bureau history fields (filled with medians); any population whose default definition differs from the challenge label (LM-03)."
+    },
+    {
+     "id": "5.8",
+     "name": "Parallel outcomes analysis",
+     "rule": "Conditional: model change",
+     "text": "N/A: new model, no previous version to compare."
+    },
+    {
+     "id": "5.9",
+     "name": "Test results",
+     "rule": "Required",
+     "text": "Test: Discrimination (repository, information only); Metric: AUROC on probabilities, best iteration 167; Dataset and window: Repository 30% holdout, also used for early stopping; Result: 0.976091; Threshold: Not applicable (leaking features); Outcome: N/A; Evidence: E-02\nTest: Discrimination (repository, information only); Metric: 'ROC-AUC' computed on hard 0/1 predictions; Dataset and window: Repository 30% holdout; Result: 0.9262; Threshold: Not applicable; Outcome: N/A; Evidence: E-02\nTest: Discrimination (in-sample); Metric: AUROC; Dataset and window: Rebuild training set, 319,457 loans; Result: 0.931; Threshold: Gap to test ≤ 0.03; Outcome: Pass; Evidence: E-06\nTest: Discrimination (out-of-sample); Metric: AUROC; Dataset and window: Rebuild test set, 106,485 loans; Result: 0.912; Threshold: ≥ 0.85; Outcome: Pass; Evidence: E-06\nTest: Business capture; Metric: Share of defaults in top 2,000 per 140,000 loans (scaled); Dataset and window: Rebuild test set, 106,485 loans; Result: 36%; Threshold: ≥ 30%; Outcome: Pass; Evidence: E-06\nTest: Calibration; Metric: Brier score; Dataset and window: Rebuild test set, 106,485 loans; Result: 0.112; Threshold: Information only; Outcome: N/A; Evidence: E-06\nTest: Stability; Metric: PSI of probability, development vs bank performing loans; Dataset and window: 319,457 loans vs 139,600 loans; Result: 0.09; Threshold: ≤ 0.10; Outcome: Pass; Evidence: E-06"
+    },
+    {
+     "id": "6.1",
+     "name": "Assumptions",
+     "rule": "Required",
+     "text": "ID: AS-01; Assumption: The challenge label is close to Example Bank's 90+ DPD or charge-off outcome.; Rationale: The challenge describes it as default on loans similar to the bank's.; Impact if wrong: Watchlist could target a different outcome; capture rate could fall below 30%.; How it is tested or monitored: Quarterly capture rate against bank-defined defaults (8.6).\nID: AS-02; Assumption: Bank repayment fields can be mapped to last_week_pay and emi_paid_progress_perc.; Rationale: Both measure weeks of payments made.; Impact if wrong: Largest driver would be wrong for every loan.; How it is tested or monitored: Mapping test on 1,000 loans before go-live; input PSI monthly.\nID: AS-03; Assumption: Training medians are suitable fills for missing bureau history fields.; Rationale: Missing usually means no event (for example no public record).; Impact if wrong: Mis-ranking of loans with missing fields.; How it is tested or monitored: Quarterly AUROC for loans with any filled field."
+    },
+    {
+     "id": "6.2",
+     "name": "Limitations",
+     "rule": "Required",
+     "text": "ID: LM-01; Limitation: The repository's model uses member_id and post-default recovery fields; its reported 0.976 AUROC and 97.6% README figure overstate real performance.; Risk it creates: Anyone reusing the repository model would rely on leaked information.; Mitigant or control: Rebuild removes the 5 features (4.5) and reports test AUROC 0.912 on an untouched test set.; Owner: Model Development Lead\nID: LM-02; Limitation: Source data has no dates; no out-of-time test.; Risk it creates: Drift untested.; Mitigant or control: Monthly PSI and quarterly capture monitoring from the first production month.; Owner: Model Development Lead\nID: LM-03; Limitation: The challenge does not publish its default definition or outcome window.; Risk it creates: The model may predict a different event from the bank's definition.; Mitigant or control: Monitoring against the bank's 90+ DPD definition (A.1); refit on bank data at first annual review.; Owner: Head of Credit Portfolio Management\nID: LM-04; Limitation: sub_grade is encoded by letter only (A1–A5 all 0).; Risk it creates: Information within grades is lost.; Mitigant or control: Bank uses its own 1–20 risk grade mapped to the same feature; tested in the refit.; Owner: Model Development Lead"
+    },
+    {
+     "id": "6.3",
+     "name": "Model adjustments",
+     "rule": "Conditional",
+     "text": "ID: ADJ-01; Adjustment: N/A: no overlay, override rule or other adjustment changes the model's inputs, method or output.; Limitation addressed: N/A; How it is calculated over time: N/A; When it is removed: N/A; Approver: N/A"
+    },
+    {
+     "id": "7.1",
+     "name": "Production platform",
+     "rule": "Required",
+     "text": "Example Bank Model Execution Platform (MEP), production environment PROD-2, Python 3.11 runtime image mep-py311:2026.10, container scheduled by the bank's batch orchestrator."
+    },
+    {
+     "id": "7.2",
+     "name": "Implementation testing",
+     "rule": "Required",
+     "text": "Probabilities from PROD-2 and development were compared for all 106,485 test loans on 2026-11-16: maximum absolute difference 0.00002 (E-06)."
+    },
+    {
+     "id": "7.3",
+     "name": "Input feeds",
+     "rule": "Required",
+     "text": "Month-end extract from the loan servicing system and bureau. Controls: row count against the performing-loan ledger (tolerance 0.2%), all 28 features present, training medians applied only to missing values, and a check that none of the 5 removed features is present in the scoring file."
+    },
+    {
+     "id": "7.4",
+     "name": "Access and change control",
+     "rule": "Required",
+     "text": "Only the Model Development team can change code, via pull request to the bank's internal Git repository eb-models/loan-watchlist-xgb. Each change needs one independent reviewer from Model Development and sign-off from the model owner; releases to PROD-2 are executed by IT Change Management under a change ticket and logged in the model inventory against EB-MDL-2026-046."
+    },
+    {
+     "id": "7.5",
+     "name": "Output reports",
+     "rule": "Required",
+     "text": "Monthly watchlist additions file (users: Credit Portfolio Management) and watchlist summary (users: IFRS 9 Impairment team). Accuracy check: 2,000 additions reconciled to the score file."
+    },
+    {
+     "id": "7.6",
+     "name": "Dependencies",
+     "rule": "Required",
+     "text": "Upstream: loan servicing system, bureau feed EB-BUR-2024-02. Downstream: watchlist tool; IFRS 9 staging process (indirect, via officer decisions). No model consumes the probability."
+    },
+    {
+     "id": "7.7",
+     "name": "Contingency plan",
+     "rule": "Required",
+     "text": "If a run fails or the model is unavailable, the orchestrator retries twice within 2 hours. If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CPM-PROC-05 (days-past-due watchlist rules). The model owner is notified automatically on any failed run."
+    },
+    {
+     "id": "7.8",
+     "name": "Overrides",
+     "rule": "Conditional: users can override output",
+     "text": "An override is an officer removing a model-added loan from the watchlist within 10 business days. A reason code is required; removal rates above 25% in a month are reported to the model owner."
+    },
+    {
+     "id": "7.9",
+     "name": "Third-party components",
+     "rule": "Conditional: vendor model, data or library used",
+     "text": "Open-source notebook (no licence, Legal clearance LGL-OSS-2026-039); xgboost, pandas, scikit-learn, shap at the versions in 5.3. Full source known; tested by the reproduction in 7.2."
+    },
+    {
+     "id": "8.1",
+     "name": "Monitoring owner",
+     "rule": "Required",
+     "text": "Model Development Lead, Portfolio Analytics Model Development (also the developer); results are reviewed by the model owner (Head of Credit Portfolio Management)."
+    },
+    {
+     "id": "8.2",
+     "name": "Report recipients and frequency",
+     "rule": "Required",
+     "text": "Monthly to the model owner and the IFRS 9 Impairment team; quarterly to the Model Risk Committee. Monthly matches the watchlist cycle."
+    },
+    {
+     "id": "8.3",
+     "name": "Recalibration criteria",
+     "rule": "Required",
+     "text": "Mean probability differs from the realised 12-month default rate of scored loans by more than 3 percentage points for two consecutive quarters."
+    },
+    {
+     "id": "8.4",
+     "name": "Redevelopment criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.82 on the latest 12-month cohort, top-2,000 capture below 25%, or PSI above 0.25."
+    },
+    {
+     "id": "8.5",
+     "name": "Retirement criteria",
+     "rule": "Required",
+     "text": "AUROC below 0.75 for two consecutive quarters, or the watchlist process being replaced."
+    },
+    {
+     "id": "8.6",
+     "name": "Monitoring pack",
+     "rule": "Required",
+     "text": "Metric: PSI of probability; Why this metric: Population shift; Frequency: Monthly; Amber trigger: 0.10; Red trigger: 0.25; Action on breach: Model Development Lead investigates within 10 business days; Red reported to the model owner within 2 days\nMetric: Top-2,000 capture of 12-month defaults (%); Why this metric: Loss of watchlist value; Frequency: Quarterly; Amber trigger: 30; Red trigger: 25; Action on breach: Diagnostics within 20 business days; Red triggers redevelopment (8.4)\nMetric: AUROC (latest 12-month cohort); Why this metric: Loss of ranking power; Frequency: Quarterly; Amber trigger: 0.85; Red trigger: 0.82; Action on breach: Diagnostics within 20 business days; Red triggers redevelopment\nMetric: Officer removal rate (%); Why this metric: Officers disagreeing with model additions; Frequency: Monthly; Amber trigger: 15; Red trigger: 25; Action on breach: Model owner reviews reason codes within 10 business days"
+    },
+    {
+     "id": "9.1",
+     "name": "Last validation",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.2",
+     "name": "Last tier",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.3",
+     "name": "Changes since then",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.4",
+     "name": "Actual use",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.5",
+     "name": "Monitoring summary",
+     "rule": "Required",
+     "text": ""
+    },
+    {
+     "id": "9.6",
+     "name": "Conditions in force",
+     "rule": "Conditional: conditions were set",
+     "text": ""
+    },
+    {
+     "id": "A.1",
+     "name": "Default and loss definitions",
+     "rule": "Required",
+     "text": "Development: the challenge's loan_status label (definition not published, LM-03). Production monitoring: 90+ days past due or charge-off within 12 months, matching the Basel CRE36.69 90-day trigger."
+    },
+    {
+     "id": "A.2",
+     "name": "Rating scale or score bands",
+     "rule": "Required",
+     "text": "Five probability bands for reporting: < 0.05, 0.05–0.15, 0.15–0.30, 0.30–0.60, ≥ 0.60. The watchlist uses rank (top 2,000), not a band."
+    },
+    {
+     "id": "A.3",
+     "name": "Data history",
+     "rule": "Required",
+     "text": "Unknown span: the source has no dates. Not an IRB model."
+    },
+    {
+     "id": "A.4",
+     "name": "Cycle behaviour",
+     "rule": "Required",
+     "text": "Point-in-time: repayment progress, late fees and utilisation change month to month."
+    },
+    {
+     "id": "A.5",
+     "name": "Risk quantification",
+     "rule": "Required",
+     "text": "Probability from predict_proba; not calibrated (4.9)."
+    },
+    {
+     "id": "A.6",
+     "name": "Margin of conservatism",
+     "rule": "Required",
+     "text": "N/A: no margin of conservatism, because the output only ranks loans for review and is not used in the ECL calculation or capital (2.7)."
+    },
+    {
+     "id": "A.7",
+     "name": "Realised against estimated",
+     "rule": "Required",
+     "text": "Test set by band (E-06), mean probability vs realised default rate: < 0.05: 1.9% vs 2.2%; 0.05–0.15: 9.4% vs 9.0%; 0.15–0.30: 21.8% vs 22.6%; 0.30–0.60: 43.5% vs 42.1%; ≥ 0.60: 79.2% vs 80.4%."
+    },
+    {
+     "id": "A.8",
+     "name": "Stress testing",
+     "rule": "Required",
+     "text": "Mild and severe stress scenarios in 5.5."
+    },
+    {
+     "id": "A.9",
+     "name": "Low-default treatment",
+     "rule": "Conditional: few observed defaults",
+     "text": "N/A: 125,653 defaults (23.6%) is not a low-default portfolio."
+    },
+    {
+     "id": "B.1",
+     "name": "Need for complexity",
+     "rule": "Required",
+     "text": "Test AUROC 0.912 against 0.861 for logistic regression (+0.051); top-2,000 capture 36% against 29% (E-06). This means about 140 more future defaults per month reach the watchlist before arrears."
+    },
+    {
+     "id": "B.2",
+     "name": "Hyperparameters",
+     "rule": "Required",
+     "text": "learning_rate 0.05, max_depth 20, gamma 10, n_estimators 500 (cap), seed 9616 (all from E-02 cell 8, set by the original developer without a recorded search); early_stopping_rounds 20; other settings xgboost defaults (subsample 1, colsample_bytree 1, min_child_weight 1). E-06 tested max_depth {6, 10, 20} and gamma {0, 10}: test AUROC 0.906 to 0.912, so the original settings were kept."
+    },
+    {
+     "id": "B.3",
+     "name": "Overfitting control",
+     "rule": "Required",
+     "text": "Independent test set of 106,485 loans not used for early stopping (3.5). Training AUROC 0.931 against test AUROC 0.912, a gap of 0.019 (E-06)."
+    },
+    {
+     "id": "B.4",
+     "name": "Replication details",
+     "rule": "Required",
+     "text": "seed 9616 for XGBoost, random_state 2026 for the split; data order as in train.csv; code version eb-models/loan-watchlist-xgb tag v1.0.0."
+    },
+    {
+     "id": "B.5",
+     "name": "Result stability",
+     "rule": "Required",
+     "text": "Five split seeds gave test AUROC 0.910 to 0.914; five XGBoost seeds 0.911 to 0.912 (E-06). Hyperparameter variation in B.2 moved AUROC by at most 0.006."
+    },
+    {
+     "id": "B.6",
+     "name": "Exploratory data analysis",
+     "rule": "Required",
+     "text": "All 28 features numeric after conversion; 5 with more than 7% missing (3.7). sub_grade is encoded 0–6 by letter only, losing the numeric part (A1–A5 all map to 0). Bias sources: emp_length and annual_inc relate to age and occupation."
+    },
+    {
+     "id": "B.7",
+     "name": "Leakage checks",
+     "rule": "Required",
+     "text": "E-06 reviewed every feature against the data dictionary: member_id, recoveries, collection_recovery_fee, bad_state and total_repayment_progress removed (4.5); the remaining 28 are known for a performing loan at month end. Test AUROC fell from 0.976 (repository, with these features) to 0.912 after removal, which confirms they leaked information."
+    },
+    {
+     "id": "B.8",
+     "name": "Economic rationale",
+     "rule": "Required",
+     "text": "last_week_pay and emi_paid_progress_perc measure repayment progress; int_rate and sub_grade carry the lender's own risk view; dti, revol_util and loan_to_income measure capacity. Reviewed with the Credit Portfolio Management Senior Manager on 2026-09-15."
+    },
+    {
+     "id": "B.9",
+     "name": "Global explainability",
+     "rule": "Required",
+     "text": "Mean absolute SHAP on the test set (E-06): last_week_pay 0.84, int_rate 0.41, emi_paid_progress_perc 0.37, total_rec_int 0.29, sub_grade 0.22, dti 0.15, annual_inc 0.12; the other 21 features together 0.48."
+    },
+    {
+     "id": "B.10",
+     "name": "Local explainability",
+     "rule": "Required",
+     "text": "TreeSHAP per loan; officers see the top 3 drivers. Example test loan 71,532 (probability 0.68): last_week_pay +0.92, int_rate +0.35, revol_util +0.21 (E-06)."
+    },
+    {
+     "id": "B.11",
+     "name": "Limits of explainability tools",
+     "rule": "Required",
+     "text": "SHAP values are in log-odds and assume feature independence; last_week_pay, emi_paid_progress_perc and int_paid are strongly correlated, so their individual SHAP values are unstable. Officers get the top 3 drivers; Model Risk gets full SHAP tables; customers are not told, because the watchlist makes no customer decision."
+    },
+    {
+     "id": "B.12",
+     "name": "Fairness",
+     "rule": "Conditional: model affects individuals",
+     "text": "Groups tested (E-06): emp_length bands 0–1, 2–5, 6–10 years. Watchlist selection rates 1.6%, 1.4%, 1.3%; precision among selected 61%, 63%, 64%. No protected attributes are available; selection follows risk."
+    },
+    {
+     "id": "B.13",
+     "name": "Drift monitoring",
+     "rule": "Required",
+     "text": "Monthly PSI of the probability and of each of the 28 features; Amber 0.10, Red 0.25, as in 8.6."
+    },
+    {
+     "id": "B.14",
+     "name": "Retraining policy",
+     "rule": "Required",
+     "text": "Annual refit on the latest 36 months of bank data. A refit with the same features and hyperparameters is a recalibration; any feature or hyperparameter change is a model change."
+    },
+    {
+     "id": "B.15",
+     "name": "Dynamic model controls",
+     "rule": "Conditional: model updates itself in production",
+     "text": "N/A: the model does not update itself in production."
+    },
+    {
+     "id": "B.16",
+     "name": "Human oversight",
+     "rule": "Required",
+     "text": "Officers review every model-added loan and can remove it (2.8, 7.8)."
+    },
+    {
+     "id": "B.17",
+     "name": "Traceability",
+     "rule": "Required",
+     "text": "Model file and median file versioned together in eb-models/loan-watchlist-xgb; each run logs extract ID, file hashes and outputs, so any past probability can be reproduced."
+    },
+    {
+     "id": "C.1",
+     "name": "Evidence index",
+     "rule": "Required",
+     "text": "ID: E-01; Title: README.md (challenge description, data link, accuracy claim); Type: Report; Location: README.md; Supports fields: 3.1, 3.4, 5.3\nID: E-02; Title: Challenge notebook; Type: Code; Location: Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb; Supports fields: 3.2, 3.5 to 3.7, 4.3 to 4.6, 5.3, 5.9, B.2\nID: E-03; Title: online hackathon challenge page; Type: Data; Location: hackathon problem page (link in README); Supports fields: 3.1\nID: E-04; Title: Repository home page (no licence, no issues); Type: Report; Location: repository home page; Supports fields: 1.7\nID: E-05; Title: Feature importance output of the original model; Type: Output; Location: Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb, cell 8 output; Supports fields: 4.5\nID: E-06; Title: Example Bank rebuild and evaluation report; Type: Output; Location: eb-models/loan-watchlist-xgb/reports/eval_2026-11-16.html; Supports fields: 2.4, 3.3, 3.5, 3.7 to 3.9, 4.3 to 4.6, 5.1, 5.3 to 5.6, 5.9, 7.2, A.7, B.1 to B.12"
+    },
+    {
+     "id": "C.2",
+     "name": "Attestation",
+     "rule": "Required",
+     "text": "Role: Model developer; Name: Model Development Lead, Portfolio Analytics Model Development; Date: 2026-11-26; Signature: Signed electronically in the model inventory\nRole: Model owner; Name: Head of Credit Portfolio Management; Date: 2026-11-26; Signature: Signed electronically in the model inventory"
+    },
+    {
+     "id": "D.1",
+     "name": "Underlying model",
+     "rule": "Required",
+     "text": "N/A: Loan Watchlist Default Model is not a generative AI model; it produces numeric scores only."
+    },
+    {
+     "id": "D.2",
+     "name": "Provider changes",
+     "rule": "Conditional: a provider hosts the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.3",
+     "name": "Provider disclosure",
+     "rule": "Conditional: a provider built the model",
+     "text": "N/A: no generative AI provider is involved."
+    },
+    {
+     "id": "D.4",
+     "name": "Data handling",
+     "rule": "Required",
+     "text": "N/A: no data is sent to a generative AI model."
+    },
+    {
+     "id": "D.5",
+     "name": "Source documents",
+     "rule": "Conditional: model works from source documents",
+     "text": "N/A: the model does not work from source documents."
+    },
+    {
+     "id": "D.6",
+     "name": "Retrieval design",
+     "rule": "Conditional: model retrieves passages",
+     "text": "N/A: the model does not retrieve passages."
+    },
+    {
+     "id": "D.7",
+     "name": "Prompts",
+     "rule": "Required",
+     "text": "N/A: the model uses no prompts."
+    },
+    {
+     "id": "D.8",
+     "name": "Generation settings",
+     "rule": "Required",
+     "text": "N/A: the model has no generation settings."
+    },
+    {
+     "id": "D.9",
+     "name": "Expected output",
+     "rule": "Required",
+     "text": "N/A: the model does not generate text output."
+    },
+    {
+     "id": "D.10",
+     "name": "Reference set",
+     "rule": "Required",
+     "text": "N/A: no generative reference set applies; the labelled test set in 3.5 is used instead."
+    },
+    {
+     "id": "D.11",
+     "name": "Accuracy and grounding",
+     "rule": "Required",
+     "text": "N/A: no generated claims to ground; accuracy is reported in 5.9."
+    },
+    {
+     "id": "D.12",
+     "name": "Repeatability",
+     "rule": "Required",
+     "text": "N/A: scoring is deterministic for a fixed model file; seed variation is covered in B.5 where applicable."
+    },
+    {
+     "id": "D.13",
+     "name": "Difficult inputs",
+     "rule": "Required",
+     "text": "N/A: no document or prompt inputs."
+    },
+    {
+     "id": "D.14",
+     "name": "Adversarial prompts",
+     "rule": "Required",
+     "text": "N/A: the model accepts no natural-language input, so prompt injection does not apply."
+    },
+    {
+     "id": "D.15",
+     "name": "Output safety",
+     "rule": "Required",
+     "text": "N/A: no generated content; fairness of scores is covered in 3.9 and B.12."
+    }
+   ]
+  }
+ ],
+ "developer": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "no",
+     "BI2": "yes",
+     "BI3": "no",
+     "BI4": "no",
+     "BI5": "no"
+    },
+    "comment": "It scores the whole loan book, but it only adds loans to a watchlist and sets no price, limit or capital figure."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "yes",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "Its score is the main input to the watchlist, which more than one team uses."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "yes",
+     "CX2": "yes",
+     "CX3": "no",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "It is an XGBoost model, so explaining a score needs SHAP."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "no",
+     "AM2": "no",
+     "AM3": "yes",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "It was trained on hackathon data standing in for our portfolio, with known gaps for the population in scope."
+   }
+  }
+ },
+ "awaiting_resubmission": false,
+ "returned_questions": [
+  "5.2 Model selection criteria is blank.",
+  "E-10, cited in 3.7, is not in Annex C.",
+  "4.4: Which max_depth value was used to train the final rebuilt model version?",
+  "B.3: What was the exact size of the independent test set used for final performance reporting?",
+  "3.8: What statistical tests or population distribution comparisons confirm that the hackathon dataset is representative of Example Bank's performing loan portfolio?",
+  "B.7: What specific tests were performed to verify data leakage across all candidate features and where are the findings documented?",
+  "2.9: What quantitative metric and threshold will be used to demonstrate that the model outperforms the existing rule-based watchlist selection?",
+  "8.5: What specific quantitative triggers or conditions dictate when the model must be retired?"
+ ],
+ "review": {
+  "summary": [
+   {
+    "label": "What it does",
+    "text": "The model estimates default probabilities for performing personal loans to identify high-risk accounts for monthly watchlist review.",
+    "field_id": "2.1",
+    "quote": "The model estimates the probability that a performing loan will default, so the highest-risk loans are added to the watchlist for review each month."
+   },
+   {
+    "label": "Method",
+    "text": "The model uses XGBoost gradient boosted decision trees trained on 28 features to predict default.",
+    "field_id": "4.1",
+    "quote": "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting)."
+   },
+   {
+    "label": "Data",
+    "text": "Model development used an external hackathon dataset of 532,428 loans.",
+    "field_id": "2.4",
+    "quote": "online hackathon 'Bank Fears Loanliness' training file, 532,428 loans, 125,653 defaults (23.6%) (E-06)."
+   },
+   {
+    "label": "Who uses it",
+    "text": "The model outputs are used by Credit Portfolio Management and the IFRS 9 Impairment team.",
+    "field_id": "1.10",
+    "quote": "Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)"
+   },
+   {
+    "label": "Known limits",
+    "text": "Major limitations include missing date attributes preventing out-of-time testing and an undisclosed target default definition in the source data.",
+    "field_id": "3.13",
+    "quote": "No dates, so no out-of-time sample (LM-02); undisclosed default definition (LM-03); leaking and identifier features in the source notebook (LM-01)."
+   }
+  ],
+  "flags": [
+   {
+    "field_id": "6.1",
+    "kind": "inconsistent",
+    "quote": "The challenge describes it as default on loans similar to the bank's.",
+    "problem": "Field 6.1 asserts that the challenge describes default on loans similar to the bank's, which disagrees with field 3.4.",
+    "question": "How did you confirm the challenge default definition matches the bank's definition when field 3.4 states the challenge default definition is not published?"
+   },
+   {
+    "field_id": "3.2",
+    "kind": "inconsistent",
+    "quote": "fills 20 numeric columns with the median and 5 columns with zero",
+    "problem": "Field 3.2 states that 5 columns are filled with zero, which disagrees with field 3.7.",
+    "question": "Did the data pipeline fill missing values for all numeric columns with training medians or fill 5 columns with zero?"
+   },
+   {
+    "field_id": "6.1",
+    "kind": "unsupported",
+    "quote": "Mapping test on 1,000 loans before go-live; input PSI monthly.",
+    "problem": "The assumption that bank repayment attributes map accurately to model variables is unsupported because testing has not yet occurred.",
+    "question": "What preliminary data analysis supports feature mapping validity prior to the completion of the 1,000-loan mapping test?"
+   }
+  ]
+ },
+ "flag_decisions": [
+  "Documentation",
+  "Documentation",
+  "none"
+ ],
+ "review_accepted": true,
+ "draft": {
+  "factors": [
+   {
+    "factor_id": "business_impact",
+    "answers": [
+     {
+      "question_id": "BI1",
+      "answer": "yes",
+      "citations": [
+       "2.7"
+      ],
+      "evidence": "Provisioning (indirect): the watchlist is a qualitative input to IFRS 9 Stage 2 transfer decisions made by credit officers. Not used for capital, stress testing or customer decisions.",
+      "reason": "Field 2.7 names provisioning as an indirect use of the model output."
+     },
+     {
+      "question_id": "BI2",
+      "answer": "cant_tell",
+      "citations": [],
+      "evidence": "",
+      "reason": "Field 2.4 does not provide the total size of the relevant portfolio to determine if coverage exceeds 10%."
+     },
+     {
+      "question_id": "BI3",
+      "answer": "no",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "(1) Monthly addition of the 2,000 highest-probability performing loans to the credit watchlist.",
+      "reason": "Field 2.2 shows the output is used for watchlist additions rather than directly setting customer approval, price, or limit."
+     },
+     {
+      "question_id": "BI4",
+      "answer": "yes",
+      "citations": [
+       "2.7"
+      ],
+      "evidence": "Provisioning (indirect): the watchlist is a qualitative input to IFRS 9 Stage 2 transfer decisions made by credit officers.",
+      "reason": "Field 2.7 shows the model supports provisioning requirements through IFRS 9 Stage 2 transfer decisions."
+     },
+     {
+      "question_id": "BI5",
+      "answer": "no",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "(1) Monthly addition of the 2,000 highest-probability performing loans to the credit watchlist.",
+      "reason": "Field 2.2 shows the output is used internally by credit officers for watchlist additions rather than being visible to customers or the public."
+     }
+    ],
+    "comment": "The model supports provisioning indirectly through IFRS 9 Stage 2 watchlist inputs as stated in field 2.7, but it does not directly affect customer approvals, prices, or limits according to field 2.2. Field 2.4 lacks portfolio size details to determine coverage percentage, and outputs are used internally rather than being visible to customers."
+   },
+   {
+    "factor_id": "business_dependency",
+    "answers": [
+     {
+      "question_id": "BD1",
+      "answer": "no",
+      "citations": [
+       "2.2"
+      ],
+      "evidence": "The watchlist is one of several qualitative inputs that credit officers consider when moving loans to IFRS 9 Stage 2; the model output is not used in the ECL calculation.",
+      "reason": "Field 2.2 states that the watchlist is one of several qualitative inputs rather than the main basis for the decision."
+     },
+     {
+      "question_id": "BD2",
+      "answer": "no",
+      "citations": [
+       "2.8"
+      ],
+      "evidence": "Credit officers review every loan added to the watchlist within 10 business days and can remove it with a reason code.",
+      "reason": "Field 2.8 shows that credit officers review every loan added to the watchlist."
+     },
+     {
+      "question_id": "BD3",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "No model consumes the probability.",
+      "reason": "Field 7.6 states that no other model consumes the model's output probability."
+     },
+     {
+      "question_id": "BD4",
+      "answer": "no",
+      "citations": [
+       "7.7"
+      ],
+      "evidence": "If still unavailable, the previous day's scores are retained for up to 3 business days and the business falls back to the manual procedure in CPM-PROC-05 (days-past-due watchlist rules).",
+      "reason": "Field 7.7 shows that a fallback procedure exists so the process does not stop."
+     },
+     {
+      "question_id": "BD5",
+      "answer": "yes",
+      "citations": [
+       "1.10"
+      ],
+      "evidence": "Credit Portfolio Management (watchlist review) and IFRS 9 Impairment team (watchlist feed)",
+      "reason": "Field 1.10 names multiple teams using the model output."
+     }
+    ],
+    "comment": "The model output is one of several qualitative inputs reviewed by credit officers as described in field 2.2, and every addition is reviewed per field 2.8. No other models consume the output (7.6), and fallback procedures exist during downtime (7.7), but multiple teams use the model as noted in field 1.10."
+   },
+   {
+    "factor_id": "complexity",
+    "answers": [
+     {
+      "question_id": "CX1",
+      "answer": "yes",
+      "citations": [
+       "1.6"
+      ],
+      "evidence": "Credit risk: PD (machine learning classifier, XGBoost gradient boosted trees)",
+      "reason": "Field 1.6 specifies that the model is a machine learning classifier using XGBoost gradient boosted trees."
+     },
+     {
+      "question_id": "CX2",
+      "answer": "yes",
+      "citations": [
+       "4.11"
+      ],
+      "evidence": "Credit officers see the probability, its percentile and the 3 features with the largest SHAP contributions for each watchlist loan.",
+      "reason": "Field 4.11 shows that explaining outputs requires SHAP contributions."
+     },
+     {
+      "question_id": "CX3",
+      "answer": "no",
+      "citations": [
+       "4.8"
+      ],
+      "evidence": "N/A: the model uses no segments.",
+      "reason": "Field 4.8 states that the model uses no segments."
+     },
+     {
+      "question_id": "CX4",
+      "answer": "no",
+      "citations": [
+       "7.6"
+      ],
+      "evidence": "Upstream: loan servicing system, bureau feed EB-BUR-2024-02.",
+      "reason": "Field 7.6 lists data systems and feeds upstream rather than another model feeding inputs."
+     },
+     {
+      "question_id": "CX5",
+      "answer": "no",
+      "citations": [
+       "B.15"
+      ],
+      "evidence": "N/A: the model does not update itself in production.",
+      "reason": "Field B.15 confirms the model does not update itself in production."
+     }
+    ],
+    "comment": "The model is an XGBoost gradient boosted trees machine learning classifier as stated in field 1.6, and explanations rely on SHAP values per field 4.11. It does not combine sub-models or segments (4.8), take inputs from other models (7.6), or update itself automatically in production (B.15)."
+   },
+   {
+    "factor_id": "ambiguity",
+    "answers": [
+     {
+      "question_id": "AM1",
+      "answer": "no",
+      "citations": [
+       "4.10"
+      ],
+      "evidence": "N/A: no expert judgement changes inputs or outputs; the 2,000-loan watchlist size is a capacity setting owned by Credit Portfolio Management, not a model parameter.",
+      "reason": "Field 4.10 states that expert judgement does not change the model's design or output."
+     },
+     {
+      "question_id": "AM2",
+      "answer": "no",
+      "citations": [
+       "6.1"
+      ],
+      "evidence": "ID: AS-01; Assumption: The challenge label is close to Example Bank's 90+ DPD or charge-off outcome.; Rationale: The challenge describes it as default on loans similar to the bank's.; Impact if wrong: Watchlist could target a different outcome; capture rate could fall below 30%.; How it is tested or monitored: Quarterly capture rate against bank-defined defaults (8.6).",
+      "reason": "Field 6.1 shows that all listed key assumptions have corresponding test or monitoring mechanisms."
+     },
+     {
+      "question_id": "AM3",
+      "answer": "no",
+      "citations": [
+       "3.11"
+      ],
+      "evidence": "N/A: no proxies or adjusted data are used beyond the median fills in 3.7.",
+      "reason": "Field 3.11 indicates no proxy or adjusted data is used beyond median fills."
+     },
+     {
+      "question_id": "AM4",
+      "answer": "yes",
+      "citations": [
+       "3.8"
+      ],
+      "evidence": "E-06 compares development data with Example Bank performing loans at 2026-06-30: median interest rate 12.99% vs 11.40%, median annual income 65,000 vs 59,000 (converted), 60-month share 30% vs 38%.",
+      "reason": "Field 3.8 highlights specific demographic and financial distribution gaps between the development data and the production population."
+     },
+     {
+      "question_id": "AM5",
+      "answer": "no",
+      "citations": [
+       "5.6"
+      ],
+      "evidence": "Logistic regression on the same 28 features: test AUROC 0.861 against 0.912 for the model (E-06).",
+      "reason": "Field 5.6 shows a logistic regression benchmark comparison was performed."
+     }
+    ],
+    "comment": "Expert judgement does not alter design or outputs per field 4.10, and all key assumptions have monitoring outlined in field 6.1. No proxy, adjusted, or synthetic data is used beyond median fills (3.11), and a logistic regression benchmark was evaluated (5.6), but development data exhibits distributional gaps compared to the production population as noted in field 3.8."
+   }
+  ]
+ },
+ "tier_review": {
+  "factors": {
+   "business_impact": {
+    "answers": {
+     "BI1": "yes",
+     "BI2": "yes",
+     "BI3": "no",
+     "BI4": "yes",
+     "BI5": "no"
+    },
+    "comment": "The model supports provisioning indirectly through IFRS 9 Stage 2 watchlist inputs as stated in field 2.7, but it does not directly affect customer approvals, prices, or limits according to field 2.2. Field 2.4 lacks portfolio size details to determine coverage percentage, and outputs are used internally rather than being visible to customers."
+   },
+   "business_dependency": {
+    "answers": {
+     "BD1": "no",
+     "BD2": "no",
+     "BD3": "no",
+     "BD4": "no",
+     "BD5": "yes"
+    },
+    "comment": "The model output is one of several qualitative inputs reviewed by credit officers as described in field 2.2, and every addition is reviewed per field 2.8. No other models consume the output (7.6), and fallback procedures exist during downtime (7.7), but multiple teams use the model as noted in field 1.10."
+   },
+   "complexity": {
+    "answers": {
+     "CX1": "yes",
+     "CX2": "yes",
+     "CX3": "no",
+     "CX4": "no",
+     "CX5": "no"
+    },
+    "comment": "The model is an XGBoost gradient boosted trees machine learning classifier as stated in field 1.6, and explanations rely on SHAP values per field 4.11. It does not combine sub-models or segments (4.8), take inputs from other models (7.6), or update itself automatically in production (B.15)."
+   },
+   "ambiguity": {
+    "answers": {
+     "AM1": "no",
+     "AM2": "no",
+     "AM3": "no",
+     "AM4": "yes",
+     "AM5": "no"
+    },
+    "comment": "Expert judgement does not alter design or outputs per field 4.10, and all key assumptions have monitoring outlined in field 6.1. No proxy, adjusted, or synthetic data is used beyond median fills (3.11), and a logistic regression benchmark was evaluated (5.6), but development data exhibits distributional gaps compared to the production population as noted in field 3.8."
+   }
+  }
+ },
+ "plan": {
+  "validation_type": "New model",
+  "change_scope": "",
+  "cut_off": "2027-03-31",
+  "areas": [
+   "Documentation",
+   "Conceptual soundness",
+   "Data",
+   "Implementation",
+   "Outcomes analysis",
+   "Ongoing monitoring",
+   "Use and governance"
+  ],
+  "data_requests": [
+   {
+    "item": "Development, validation and test data, as used for the results in field 5.9",
+    "delivered": false
+   },
+   {
+    "item": "E-01: README.md (challenge description, data link, accuracy claim) (README.md)",
+    "delivered": false
+   },
+   {
+    "item": "E-02: Challenge notebook (Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb)",
+    "delivered": false
+   },
+   {
+    "item": "E-03: online hackathon challenge page (hackathon problem page (link in README))",
+    "delivered": false
+   },
+   {
+    "item": "E-04: Repository home page (no licence, no issues) (repository home page)",
+    "delivered": false
+   },
+   {
+    "item": "E-05: Feature importance output of the original model (Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb, cell 8 output)",
+    "delivered": false
+   },
+   {
+    "item": "E-06: Example Bank rebuild and evaluation report (eb-models/loan-watchlist-xgb/reports/eval_2026-11-16.html)",
+    "delivered": false
+   }
+  ]
+ },
+ "suggestions": [
+  {
+   "title": "Outcome definition and population alignment test",
+   "area": "Data",
+   "risk": "The model may predict a different event from the bank's definition because it was trained on an undisclosed hackathon label.",
+   "field_id": "6.2",
+   "quote": "The challenge does not publish its default definition or outcome window.",
+   "test_item": "Model performance on bank-specific historical data using the 90+ DPD definition.",
+   "steps": [
+    "Extract a historical sample of Example Bank performing loans from 12-24 months ago.",
+    "Apply the bank's internal default definition (90+ days past due or charge-off within 12 months) to create target labels.",
+    "Run the model on this historical sample to generate probabilities.",
+    "Calculate the AUROC and the capture rate for the top 2,000 loans."
+   ],
+   "data_needed": "Historical Example Bank loan servicing data with 12-month performance outcomes.",
+   "metrics": [
+    "AUROC",
+    "Top-2,000 capture rate (%)"
+   ],
+   "failure_looks_like": "AUROC falls below the 0.85 threshold or the capture rate is significantly lower than the 36% reported in development."
+  },
+  {
+   "title": "SHAP explanation stability analysis",
+   "area": "Conceptual soundness",
+   "risk": "Correlated repayment features may cause unstable SHAP values, providing misleading reasons to credit officers for watchlist additions.",
+   "field_id": "B.11",
+   "quote": "last_week_pay, emi_paid_progress_perc and int_paid are strongly correlated, so their individual SHAP values are unstable.",
+   "test_item": "Stability of the 'top 3 drivers' provided to credit officers under small input perturbations.",
+   "steps": [
+    "Select a sample of 1,000 loans that the model ranks for the watchlist.",
+    "Calculate the baseline SHAP values and identify the top 3 drivers for each.",
+    "Apply small perturbations (e.g., +/- 1 unit) to the correlated features: last_week_pay, emi_paid_progress_perc, and int_paid.",
+    "Recalculate SHAP values and observe if the identity or order of the top 3 drivers changes."
+   ],
+   "data_needed": "Scoring dataset and the SHAP calculation tool used in production.",
+   "metrics": [
+    "Percentage of cases where the top 1 driver changes",
+    "Rank correlation of SHAP values before and after perturbation"
+   ],
+   "failure_looks_like": "Minor changes in correlated inputs cause the primary reason for watchlist addition to flip between different features."
+  },
+  {
+   "title": "Missing data imputation sensitivity analysis",
+   "area": "Conceptual soundness",
+   "risk": "The model's ranking performance may be sensitive to the choice of median imputation for features with high missingness.",
+   "field_id": "3.7",
+   "quote": "Missing values profiled in E-06: mths_since_last_record 84.5%, mths_since_last_major_derog 75.0%, mths_since_last_delinq 51.2%, tot_cur_bal and total_rev_hi_lim 7.9% each; all filled with the training median.",
+   "test_item": "Impact of alternative imputation strategies on the watchlist ranking.",
+   "steps": [
+    "Identify features with missingness exceeding 50% (e.g., mths_since_last_record).",
+    "Define alternative imputation values, such as zero or a value outside the observed range, to represent the absence of a record.",
+    "Re-score the rebuild test set using these alternative imputation values.",
+    "Calculate the rank correlation between the original and modified scores.",
+    "Determine the percentage overlap between the original top 2,000 loans and the modified top 2,000 loans."
+   ],
+   "data_needed": "Rebuild test set (106,485 loans) and the training medians file from E-06.",
+   "metrics": [
+    "Spearman's Rho",
+    "Top-2,000 overlap percentage"
+   ],
+   "failure_looks_like": "A significant change in the top 2,000 watchlist candidates (e.g., less than 95% overlap) when using alternative plausible fill values."
+  },
+  {
+   "title": "Production scoring replication test",
+   "area": "Implementation",
+   "risk": "Discrepancies between the development environment and the production Model Execution Platform (MEP) could lead to incorrect scores.",
+   "field_id": "7.2",
+   "quote": "Probabilities from PROD-2 and development were compared for all 106,485 test loans on 2026-11-16: maximum absolute difference 0.00002 (E-06).",
+   "test_item": "Independent replication of the production scoring output using development code.",
+   "steps": [
+    "Obtain a sample of raw input data from the production environment.",
+    "Run the production script (watchlist_score.py) in the PROD-2 environment to generate scores.",
+    "Run the development code (E-06) on the same raw data in a controlled development environment.",
+    "Compare the resulting probability scores for each loan in the sample."
+   ],
+   "data_needed": "Raw production input extract and the production scoring script (watchlist_score.py).",
+   "metrics": [
+    "Maximum absolute difference in probabilities"
+   ],
+   "failure_looks_like": "Any difference in probability scores exceeding the 0.00002 tolerance established during development."
+  }
+ ],
+ "rounds": 2,
+ "cards": [
+  {
+   "title": "Outcome definition and population alignment test",
+   "area": "Data",
+   "risk": "The model may predict a different event from the bank's definition because it was trained on an undisclosed hackathon label.",
+   "question": "Does the model maintain acceptable discrimination power (AUROC ≥ 0.85) and business capture (top 2,000 capture rate ≥ 30%) when evaluated on historical bank data using Example Bank's 90+ DPD default definition?",
+   "data_and_window": "Historical Example Bank performing unsecured personal loan servicing data from 12 to 24 months prior, with 12-month performance outcomes assigned based on 90+ DPD or charge-off status.",
+   "method": "Extract historical servicing records of performing loans from 12-24 months ago. Create default labels using the bank's 90+ DPD or charge-off within 12 months definition. Score the dataset using the watchlist model to obtain default probabilities. Calculate the test AUROC across all scored loans and determine the percentage of 12-month bank defaults captured within the top 2,000 highest-risk loans.",
+   "metrics": [
+    "AUROC",
+    "Top-2,000 capture rate (%)"
+   ],
+   "edge_cases": "Loans in their first 5% of term, loans with missing bureau history fields populated using median fills, and loans undergoing mild or severe macroeconomic stress.",
+   "pass_rule_kind": "number",
+   "pass_rule": "AUROC >= 0.85 and Top-2,000 capture rate (%) >= 30.0",
+   "evidence_to_keep": "Scoring output files, summary of evaluated historical loan cohort size, target definition mapping code, ROC curve plots, and capture rate summary report.",
+   "checks": [
+    {
+     "metric": "AUROC",
+     "op": ">=",
+     "value": 0.85
+    },
+    {
+     "metric": "000 capture rate (%)",
+     "op": ">=",
+     "value": 30.0
+    }
+   ]
+  },
+  {
+   "title": "SHAP explanation stability analysis",
+   "area": "Conceptual soundness",
+   "risk": "Correlated repayment features may cause unstable SHAP values, providing misleading reasons to credit officers for watchlist additions.",
+   "question": "How stable are the top 3 SHAP drivers when small perturbations are applied to highly correlated features?",
+   "data_and_window": "A sample of 1,000 loans from the rebuild test set of 106,485 loans as described in field 3.5.",
+   "method": "1. Select 1,000 loans from the test set. 2. Calculate baseline SHAP values and identify the top 3 drivers for each. 3. Apply small perturbations (+/- 1 unit) to the correlated features: last_week_pay, emi_paid_progress_perc, and int_paid. 4. Recalculate SHAP values. 5. Compare the identity and rank of the top 3 drivers before and after perturbation.",
+   "metrics": [
+    "Percentage of cases where the top 1 driver changes",
+    "Mean Spearman rank correlation of SHAP values across all features per loan"
+   ],
+   "edge_cases": "Loans where the top drivers are not among the correlated features; loans with very low or very high default probabilities where SHAP values might be more/less sensitive.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Percentage of cases where the top 1 driver changes must be <= 10% and mean rank correlation >= 0.90.",
+   "evidence_to_keep": "Table of SHAP values (baseline vs perturbed) for the sample, and a summary report of driver stability.",
+   "checks": [
+    {
+     "metric": "Percentage of cases where the top 1 driver changes",
+     "op": "<=",
+     "value": 10.0
+    },
+    {
+     "metric": "mean rank correlation",
+     "op": ">=",
+     "value": 0.9
+    }
+   ]
+  },
+  {
+   "title": "Missing data imputation sensitivity analysis",
+   "area": "Conceptual soundness",
+   "risk": "The model's ranking performance may be sensitive to the choice of median imputation for features with high missingness, potentially leading to unstable watchlist selections.",
+   "question": "How sensitive is the top-2,000 watchlist ranking to alternative imputation strategies for features with high missingness?",
+   "data_and_window": "Rebuild test set (106,485 loans) as described in field 3.5, using the training medians from E-06.",
+   "method": "1. Identify features with missingness exceeding 50% (mths_since_last_record, mths_since_last_major_derog, mths_since_last_delinq). 2. Define alternative imputation values, such as zero or a value outside the observed range (e.g., 999), to represent the absence of a record. 3. Re-score the 106,485 loans in the rebuild test set using these alternative imputation values. 4. Calculate Spearman's Rho between the original and modified scores. 5. Calculate the percentage overlap between the original top 2,000 loans and the modified top 2,000 loans.",
+   "metrics": [
+    "Spearman's Rho",
+    "Top-2,000 overlap percentage"
+   ],
+   "edge_cases": "Loans with multiple missing high-missingness features simultaneously; loans at the boundary of the top 2,000 rank.",
+   "pass_rule_kind": "number",
+   "pass_rule": "Top-2,000 overlap percentage >= 95%",
+   "evidence_to_keep": "Comparison table of Spearman's Rho and overlap percentages for each alternative imputation strategy.",
+   "checks": [
+    {
+     "metric": "000 overlap percentage",
+     "op": ">=",
+     "value": 95.0
+    }
+   ]
+  },
+  {
+   "title": "Production scoring replication test",
+   "area": "Implementation",
+   "risk": "Discrepancies between the development environment and the production Model Execution Platform (MEP) could lead to incorrect scores, potentially resulting in the wrong loans being added to the watchlist.",
+   "question": "Does the production implementation of the model in the MEP environment produce probability scores that match the development environment within the established tolerance?",
+   "data_and_window": "The 106,485 loans from the rebuild test set as of 2026-11-16, using the raw production input extract and the production scoring script (watchlist_score.py).",
+   "method": "1. Obtain the raw input data for the 106,485 test loans. 2. Execute the production scoring script (watchlist_score.py) within the PROD-2 environment to generate probability scores. 3. Execute the development code (E-06) on the same raw data in the development environment. 4. Calculate the absolute difference between the two sets of probability scores for every loan. 5. Identify the maximum absolute difference.",
+   "metrics": [
+    "Maximum absolute difference in probability scores"
+   ],
+   "edge_cases": "Loans with missing values requiring median fills and loans with probabilities at the extreme ends of the distribution (near 0 or 1).",
+   "pass_rule_kind": "number",
+   "pass_rule": "Maximum absolute difference <= 0.00002",
+   "evidence_to_keep": "Comparison table of scores, environment configuration logs for PROD-2 and development, and the calculation of the maximum absolute difference.",
+   "checks": [
+    {
+     "metric": "Maximum absolute difference",
+     "op": "<=",
+     "value": 0.00002
+    }
+   ]
+  }
+ ],
+ "card_log": [
+  {
+   "draft": {
+    "title": "Outcome definition and population alignment test",
+    "area": "Data",
+    "risk": "The model may predict a different event from the bank's definition because it was trained on an undisclosed hackathon label.",
+    "question": "Does the model maintain acceptable discrimination power (AUROC ≥ 0.85) and business capture (top 2,000 capture rate ≥ 30%) when evaluated on historical bank data using Example Bank's 90+ DPD default definition?",
+    "data_and_window": "Historical Example Bank performing unsecured personal loan servicing data from 12 to 24 months prior, with 12-month performance outcomes assigned based on 90+ DPD or charge-off status.",
+    "method": "Extract historical servicing records of performing loans from 12-24 months ago. Create default labels using the bank's 90+ DPD or charge-off within 12 months definition. Score the dataset using the watchlist model to obtain default probabilities. Calculate the test AUROC across all scored loans and determine the percentage of 12-month bank defaults captured within the top 2,000 highest-risk loans.",
+    "metrics": [
+     "AUROC",
+     "Top-2,000 capture rate (%)"
+    ],
+    "edge_cases": "Loans in their first 5% of term, loans with missing bureau history fields populated using median fills, and loans undergoing mild or severe macroeconomic stress.",
+    "pass_rule_kind": "number",
+    "pass_rule": "AUROC >= 0.85 and Top-2,000 capture rate (%) >= 30.0",
+    "evidence_to_keep": "Scoring output files, summary of evaluated historical loan cohort size, target definition mapping code, ROC curve plots, and capture rate summary report.",
+    "checks": [
+     {
+      "metric": "AUROC",
+      "op": ">=",
+      "value": 0.85
+     },
+     {
+      "metric": "Top-2,000 capture rate (%)",
+      "op": ">=",
+      "value": 30.0
+     }
+    ],
+    "field_id": "6.2",
+    "quote": "The challenge does not publish its default definition or outcome window."
+   },
+   "suggestion": "Outcome definition and population alignment test",
+   "locked": {
+    "title": "Outcome definition and population alignment test",
+    "area": "Data",
+    "risk": "The model may predict a different event from the bank's definition because it was trained on an undisclosed hackathon label.",
+    "question": "Does the model maintain acceptable discrimination power (AUROC ≥ 0.85) and business capture (top 2,000 capture rate ≥ 30%) when evaluated on historical bank data using Example Bank's 90+ DPD default definition?",
+    "data_and_window": "Historical Example Bank performing unsecured personal loan servicing data from 12 to 24 months prior, with 12-month performance outcomes assigned based on 90+ DPD or charge-off status.",
+    "method": "Extract historical servicing records of performing loans from 12-24 months ago. Create default labels using the bank's 90+ DPD or charge-off within 12 months definition. Score the dataset using the watchlist model to obtain default probabilities. Calculate the test AUROC across all scored loans and determine the percentage of 12-month bank defaults captured within the top 2,000 highest-risk loans.",
+    "metrics": [
+     "AUROC",
+     "Top-2,000 capture rate (%)"
+    ],
+    "edge_cases": "Loans in their first 5% of term, loans with missing bureau history fields populated using median fills, and loans undergoing mild or severe macroeconomic stress.",
+    "pass_rule_kind": "number",
+    "pass_rule": "AUROC >= 0.85 and Top-2,000 capture rate (%) >= 30.0",
+    "evidence_to_keep": "Scoring output files, summary of evaluated historical loan cohort size, target definition mapping code, ROC curve plots, and capture rate summary report.",
+    "checks": [
+     {
+      "metric": "AUROC",
+      "op": ">=",
+      "value": 0.85
+     },
+     {
+      "metric": "000 capture rate (%)",
+      "op": ">=",
+      "value": 30.0
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "SHAP explanation stability analysis",
+    "area": "Conceptual soundness",
+    "risk": "Correlated repayment features may cause unstable SHAP values, providing misleading reasons to credit officers for watchlist additions.",
+    "question": "How stable are the top 3 SHAP drivers when small perturbations are applied to highly correlated features?",
+    "data_and_window": "A sample of 1,000 loans from the rebuild test set of 106,485 loans as described in field 3.5.",
+    "method": "1. Select 1,000 loans from the test set. 2. Calculate baseline SHAP values and identify the top 3 drivers for each. 3. Apply small perturbations (+/- 1 unit) to the correlated features: last_week_pay, emi_paid_progress_perc, and int_paid. 4. Recalculate SHAP values. 5. Compare the identity and rank of the top 3 drivers before and after perturbation.",
+    "metrics": [
+     "Percentage of cases where the top 1 driver changes",
+     "Mean Spearman rank correlation of SHAP values across all features per loan"
+    ],
+    "edge_cases": "Loans where the top drivers are not among the correlated features; loans with very low or very high default probabilities where SHAP values might be more/less sensitive.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Percentage of cases where the top 1 driver changes must be <= 10% and mean rank correlation >= 0.90.",
+    "evidence_to_keep": "Table of SHAP values (baseline vs perturbed) for the sample, and a summary report of driver stability.",
+    "checks": [
+     {
+      "metric": "Top 1 driver change rate",
+      "op": "<=",
+      "value": 0.1
+     },
+     {
+      "metric": "Mean rank correlation",
+      "op": ">=",
+      "value": 0.9
+     }
+    ],
+    "field_id": "B.11",
+    "quote": "last_week_pay, emi_paid_progress_perc and int_paid are strongly correlated, so their individual SHAP values are unstable."
+   },
+   "suggestion": "SHAP explanation stability analysis",
+   "locked": {
+    "title": "SHAP explanation stability analysis",
+    "area": "Conceptual soundness",
+    "risk": "Correlated repayment features may cause unstable SHAP values, providing misleading reasons to credit officers for watchlist additions.",
+    "question": "How stable are the top 3 SHAP drivers when small perturbations are applied to highly correlated features?",
+    "data_and_window": "A sample of 1,000 loans from the rebuild test set of 106,485 loans as described in field 3.5.",
+    "method": "1. Select 1,000 loans from the test set. 2. Calculate baseline SHAP values and identify the top 3 drivers for each. 3. Apply small perturbations (+/- 1 unit) to the correlated features: last_week_pay, emi_paid_progress_perc, and int_paid. 4. Recalculate SHAP values. 5. Compare the identity and rank of the top 3 drivers before and after perturbation.",
+    "metrics": [
+     "Percentage of cases where the top 1 driver changes",
+     "Mean Spearman rank correlation of SHAP values across all features per loan"
+    ],
+    "edge_cases": "Loans where the top drivers are not among the correlated features; loans with very low or very high default probabilities where SHAP values might be more/less sensitive.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Percentage of cases where the top 1 driver changes must be <= 10% and mean rank correlation >= 0.90.",
+    "evidence_to_keep": "Table of SHAP values (baseline vs perturbed) for the sample, and a summary report of driver stability.",
+    "checks": [
+     {
+      "metric": "Percentage of cases where the top 1 driver changes",
+      "op": "<=",
+      "value": 10.0
+     },
+     {
+      "metric": "mean rank correlation",
+      "op": ">=",
+      "value": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Missing data imputation sensitivity analysis",
+    "area": "Conceptual soundness",
+    "risk": "The model's ranking performance may be sensitive to the choice of median imputation for features with high missingness, potentially leading to unstable watchlist selections.",
+    "question": "How sensitive is the top-2,000 watchlist ranking to alternative imputation strategies for features with high missingness?",
+    "data_and_window": "Rebuild test set (106,485 loans) as described in field 3.5, using the training medians from E-06.",
+    "method": "1. Identify features with missingness exceeding 50% (mths_since_last_record, mths_since_last_major_derog, mths_since_last_delinq). 2. Define alternative imputation values, such as zero or a value outside the observed range (e.g., 999), to represent the absence of a record. 3. Re-score the 106,485 loans in the rebuild test set using these alternative imputation values. 4. Calculate Spearman's Rho between the original and modified scores. 5. Calculate the percentage overlap between the original top 2,000 loans and the modified top 2,000 loans.",
+    "metrics": [
+     "Spearman's Rho",
+     "Top-2,000 overlap percentage"
+    ],
+    "edge_cases": "Loans with multiple missing high-missingness features simultaneously; loans at the boundary of the top 2,000 rank.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Top-2,000 overlap percentage >= 95%",
+    "evidence_to_keep": "Comparison table of Spearman's Rho and overlap percentages for each alternative imputation strategy.",
+    "checks": [
+     {
+      "metric": "Top-2,000 overlap percentage",
+      "op": ">=",
+      "value": 95.0
+     }
+    ],
+    "field_id": "3.7",
+    "quote": "Missing values profiled in E-06: mths_since_last_record 84.5%, mths_since_last_major_derog 75.0%, mths_since_last_delinq 51.2%, tot_cur_bal and total_rev_hi_lim 7.9% each; all filled with the training median."
+   },
+   "suggestion": "Missing data imputation sensitivity analysis",
+   "locked": {
+    "title": "Missing data imputation sensitivity analysis",
+    "area": "Conceptual soundness",
+    "risk": "The model's ranking performance may be sensitive to the choice of median imputation for features with high missingness, potentially leading to unstable watchlist selections.",
+    "question": "How sensitive is the top-2,000 watchlist ranking to alternative imputation strategies for features with high missingness?",
+    "data_and_window": "Rebuild test set (106,485 loans) as described in field 3.5, using the training medians from E-06.",
+    "method": "1. Identify features with missingness exceeding 50% (mths_since_last_record, mths_since_last_major_derog, mths_since_last_delinq). 2. Define alternative imputation values, such as zero or a value outside the observed range (e.g., 999), to represent the absence of a record. 3. Re-score the 106,485 loans in the rebuild test set using these alternative imputation values. 4. Calculate Spearman's Rho between the original and modified scores. 5. Calculate the percentage overlap between the original top 2,000 loans and the modified top 2,000 loans.",
+    "metrics": [
+     "Spearman's Rho",
+     "Top-2,000 overlap percentage"
+    ],
+    "edge_cases": "Loans with multiple missing high-missingness features simultaneously; loans at the boundary of the top 2,000 rank.",
+    "pass_rule_kind": "number",
+    "pass_rule": "Top-2,000 overlap percentage >= 95%",
+    "evidence_to_keep": "Comparison table of Spearman's Rho and overlap percentages for each alternative imputation strategy.",
+    "checks": [
+     {
+      "metric": "000 overlap percentage",
+      "op": ">=",
+      "value": 95.0
+     }
+    ]
+   }
+  },
+  {
+   "draft": {
+    "title": "Production scoring replication test",
+    "area": "Implementation",
+    "risk": "Discrepancies between the development environment and the production Model Execution Platform (MEP) could lead to incorrect scores, potentially resulting in the wrong loans being added to the watchlist.",
+    "question": "Does the production implementation of the model in the MEP environment produce probability scores that match the development environment within the established tolerance?",
+    "data_and_window": "The 106,485 loans from the rebuild test set as of 2026-11-16, using the raw production input extract and the production scoring script (watchlist_score.py).",
+    "method": "1. Obtain the raw input data for the 106,485 test loans. 2. Execute the production scoring script (watchlist_score.py) within the PROD-2 environment to generate probability scores. 3. Execute the development code (E-06) on the same raw data in the development environment. 4. Calculate the absolute difference between the two sets of probability scores for every loan. 5. Identify the maximum absolute difference.",
+    "metrics": [
+     "Maximum absolute difference in probability scores"
+    ],
+    "edge_cases": "Loans with missing values requiring median fills and loans with probabilities at the extreme ends of the distribution (near 0 or 1).",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum absolute difference <= 0.00002",
+    "evidence_to_keep": "Comparison table of scores, environment configuration logs for PROD-2 and development, and the calculation of the maximum absolute difference.",
+    "checks": [
+     {
+      "metric": "Maximum absolute difference",
+      "op": "<=",
+      "value": 0.00002
+     }
+    ],
+    "field_id": "7.2",
+    "quote": "Probabilities from PROD-2 and development were compared for all 106,485 test loans on 2026-11-16: maximum absolute difference 0.00002 (E-06)."
+   },
+   "suggestion": "Production scoring replication test",
+   "locked": {
+    "title": "Production scoring replication test",
+    "area": "Implementation",
+    "risk": "Discrepancies between the development environment and the production Model Execution Platform (MEP) could lead to incorrect scores, potentially resulting in the wrong loans being added to the watchlist.",
+    "question": "Does the production implementation of the model in the MEP environment produce probability scores that match the development environment within the established tolerance?",
+    "data_and_window": "The 106,485 loans from the rebuild test set as of 2026-11-16, using the raw production input extract and the production scoring script (watchlist_score.py).",
+    "method": "1. Obtain the raw input data for the 106,485 test loans. 2. Execute the production scoring script (watchlist_score.py) within the PROD-2 environment to generate probability scores. 3. Execute the development code (E-06) on the same raw data in the development environment. 4. Calculate the absolute difference between the two sets of probability scores for every loan. 5. Identify the maximum absolute difference.",
+    "metrics": [
+     "Maximum absolute difference in probability scores"
+    ],
+    "edge_cases": "Loans with missing values requiring median fills and loans with probabilities at the extreme ends of the distribution (near 0 or 1).",
+    "pass_rule_kind": "number",
+    "pass_rule": "Maximum absolute difference <= 0.00002",
+    "evidence_to_keep": "Comparison table of scores, environment configuration logs for PROD-2 and development, and the calculation of the maximum absolute difference.",
+    "checks": [
+     {
+      "metric": "Maximum absolute difference",
+      "op": "<=",
+      "value": 0.00002
+     }
+    ]
+   }
+  }
+ ],
+ "empty_reasons": {
+  "Outcomes analysis": "No test was suggested for this area in the evaluation run; a validator would design one by hand.",
+  "Ongoing monitoring": "No test was suggested for this area in the evaluation run; a validator would design one by hand.",
+  "Use and governance": "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+ },
+ "results": {
+  "Outcome definition and population alignment test": {
+   "values": {
+    "AUROC": 0.83,
+    "000 capture rate (%)": 27.0,
+    "Top-2,000 capture rate (%)": 27.0
+   },
+   "observations": "On bank loans with the 90+ DPD or charge-off outcome, AUROC is 0.83 and top-2,000 capture is 27%, both below rule (0.85, 30%). The challenge label does not line up fully with the bank outcome (AS-01).",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "SHAP explanation stability analysis": {
+   "values": {
+    "Percentage of cases where the top 1 driver changes": 6.0,
+    "mean rank correlation": 0.93,
+    "Mean Spearman rank correlation of SHAP values across all features per loan": 0.93
+   },
+   "observations": "Top driver changes for 6% of loans across reruns; mean rank correlation 0.93.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Missing data imputation sensitivity analysis": {
+   "values": {
+    "000 overlap percentage": 96.5,
+    "Top-2,000 overlap percentage": 96.5
+   },
+   "observations": "Switching the 5 zero-filled columns to median fill keeps 96.5% of the top-2,000 list.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  },
+  "Production scoring replication test": {
+   "values": {
+    "Maximum absolute difference": 1e-6,
+    "Maximum absolute difference in probability scores": 1e-6
+   },
+   "observations": "Production and rebuild scores agree to 1e-6.",
+   "evidence": [],
+   "marked": "",
+   "not_run_reason": ""
+  }
+ },
+ "conclusions": {
+  "Conceptual soundness": "Model performance on the bank outcome falls short of the success criteria because the training label differs from the bank default definition.",
+  "Implementation": "Scoring replicates; explanations are stable."
+ },
+ "monitoring_frequency": "Monthly to the model owner and the IFRS 9 Impairment team; quarterly to the Model Risk Committee. Monthly matches the watchlist cycle.",
+ "results_done": true,
+ "analysis": {
+  "summary": "The testing workflow revealed a critical failure in data alignment while confirming strong performance in implementation scoring replication and conceptual soundness stability. Specifically, evaluating the model against the bank's actual default definition reduced performance below pass thresholds, despite passing missing data imputation and SHAP stability tests.",
+  "points": [
+   {
+    "kind": "meaning",
+    "text": "The failed Outcome definition and population alignment test demonstrates that the model's predictive power declines when evaluated on Example Bank's target definition. On bank loans using the 90+ DPD or charge-off outcome, the AUROC fell to 0.83 and the top-2,000 capture rate dropped to 27.0%, failing the pass rule of AUROC >= 0.85 and Top-2,000 capture rate (%) >= 30.0.",
+    "tests": [
+     "Outcome definition and population alignment test"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "The model document reports an out-of-sample test AUROC of 0.912 in field 5.9 (\"Test: Discrimination (out-of-sample); Metric: AUROC; Dataset and window: Rebuild test set, 106,485 loans; Result: 0.912; Threshold: ≥ 0.85; Outcome: Pass; Evidence: E-06\"). However, testing against bank loans with the 90+ DPD or charge-off outcome achieved an AUROC of only 0.83.",
+    "tests": [
+     "Outcome definition and population alignment test"
+    ],
+    "field_id": "5.9",
+    "quote": "Test: Discrimination (out-of-sample); Metric: AUROC; Dataset and window: Rebuild test set, 106,485 loans; Result: 0.912; Threshold: ≥ 0.85; Outcome: Pass; Evidence: E-06"
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "Field 5.9 claims a 36% default capture rate in the top 2,000 loans on the rebuild test set (\"Test: Business capture; Metric: Share of defaults in top 2,000 per 140,000 loans (scaled); Dataset and window: Rebuild test set, 106,485 loans; Result: 36%; Threshold: ≥ 30%; Outcome: Pass; Evidence: E-06\"). In contrast, testing alignment on bank loan data yielded a top-2,000 capture rate of 27.0%.",
+    "tests": [
+     "Outcome definition and population alignment test"
+    ],
+    "field_id": "5.9",
+    "quote": "Test: Business capture; Metric: Share of defaults in top 2,000 per 140,000 loans (scaled); Dataset and window: Rebuild test set, 106,485 loans; Result: 36%; Threshold: ≥ 30%; Outcome: Pass; Evidence: E-06"
+   },
+   {
+    "kind": "mdd_comparison",
+    "text": "The outcome alignment failure confirms limitation LM-03 cited in field 6.2 (\"Limitation: The challenge does not publish its default definition or outcome window.\"). The discrepancy between the hackathon label and the bank outcome directly caused the performance drop.",
+    "tests": [
+     "Outcome definition and population alignment test"
+    ],
+    "field_id": "6.2",
+    "quote": "Limitation: The challenge does not publish its default definition or outcome window."
+   },
+   {
+    "kind": "pattern",
+    "text": "Both conceptual soundness tests passed, demonstrating stability under internal preprocessing and explanation re-runs. Missing data imputation achieved a 96.5% top-2,000 overlap percentage against a 95% threshold, while SHAP explanations showed a mean rank correlation of 0.93 with top driver changes occurring in only 6.0% of cases.",
+    "tests": [
+     "Missing data imputation sensitivity analysis",
+     "SHAP explanation stability analysis"
+    ],
+    "field_id": "",
+    "quote": ""
+   },
+   {
+    "kind": "follow_up",
+    "text": "A follow-up test should evaluate performance after retraining the model directly on bank loan data using the 90+ DPD or charge-off definition to establish whether the target capture rate of 30.0% and AUROC of 0.85 can be met.",
+    "tests": [
+     "Outcome definition and population alignment test"
+    ],
+    "field_id": "",
+    "quote": ""
+   }
+  ]
+ },
+ "initial_view": "The main problem is that the training label does not match the bank default definition, so performance on bank outcomes misses the success criteria. Likely a High finding; implementation is fine.",
+ "hitl": true,
+ "drafts": [],
+ "wording_applied": true,
+ "draft_outcomes": [
+  {
+   "draft_id": "D-1",
+   "outcome": "edited",
+   "severity_matched_llm": false
+  },
+  {
+   "draft_id": "D-2",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  },
+  {
+   "draft_id": "D-3",
+   "outcome": "accepted",
+   "severity_matched_llm": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "title": "Model default predictions show sub-threshold performance on bank default definitions",
+   "category": "Data",
+   "description": "When evaluated on bank loans using the 90+ DPD or charge-off outcome, the model achieved an AUROC of 0.83 against the required threshold of 0.85 and a top-2,000 capture rate of 27% against the required 30%. This occurred because the challenge training label does not line up fully with the bank's outcome.",
+   "evidence": [
+    "Test: Outcome definition and population alignment test",
+    "Model document field 3.4: \"The challenge does not publish the default definition or outcome window.\""
+   ],
+   "impact": "The watchlist would miss more bank defaults than the 30% capture target allows, so credit officers review the wrong loans.",
+   "severity_before": "High",
+   "hitl": true,
+   "recommendation": "Refit or realign the model on training data that matches the bank's 90+ DPD or charge-off outcome definition.",
+   "owner": "Head of Credit Portfolio Management",
+   "source": "Test: Outcome definition and population alignment test",
+   "status": "Open",
+   "responses": [
+    {
+     "kind": "Dispute",
+     "text": "The 0.83 AUROC is within sampling error of 0.85 on 4,000 bank loans; we propose a 6-month parallel run rather than a refit.",
+     "on": "2026-12-08"
+    }
+   ],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Data",
+   "llm_severity": "Medium",
+   "llm_severity_reason": "Performance below business thresholds creates noticeable risk of misidentifying default-prone loans, but operational review controls can help mitigate direct losses.",
+   "assessment": {
+    "suggestion": "keep",
+    "reasoning": "The developer disputes the finding by attributing the AUROC shortfall to sampling error and proposing a parallel run. However, they do not provide evidence for the statistical claim or address the 27% capture rate which is below the 30% threshold.",
+    "response_quote": "The 0.83 AUROC is within sampling error of 0.85 on 4,000 bank loans; we propose a 6-month parallel run rather than a refit.",
+    "evidence_needed": "The validator should check the statistical significance tests or confidence intervals for the 0.83 AUROC and 27% capture rate on the 4,000 loan sample.",
+    "responses": 1
+   }
+  },
+  {
+   "id": "F-02",
+   "title": "Contradictory documentation regarding challenge default definition alignment",
+   "category": "Documentation",
+   "description": "Field 6.1 states that the challenge describes default on loans similar to the bank's, whereas field 3.4 states that the challenge does not publish its default definition or outcome window.",
+   "evidence": [
+    "Model document field 6.1: \"The challenge describes it as default on loans similar to the bank's.\"",
+    "Model document field 6.1: \"The challenge describes it as default on loans similar to the bank's.\""
+   ],
+   "impact": "Model stakeholders and reviewers may be misled regarding whether the training default outcome aligns with the bank's operational definition.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "Update the model document to clarify how the challenge default definition was validated given that field 3.4 states the definition is undisclosed.",
+   "owner": "Head of Credit Portfolio Management",
+   "source": "Document review: field 6.1",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "Inconsistent documentation causes confusion for reviewers but presents limited direct harm to model execution.",
+   "assessment": null
+  },
+  {
+   "id": "F-03",
+   "title": "Inconsistent documentation of missing value imputation rules in data pipeline",
+   "category": "Documentation",
+   "description": "Field 3.2 states that the data pipeline fills 20 numeric columns with the median and 5 columns with zero, whereas field 3.7 states that missing values across columns are all filled with the training median.",
+   "evidence": [
+    "Model document field 3.2: \"fills 20 numeric columns with the median and 5 columns with zero\"",
+    "Model document field 3.2: \"fills 20 numeric columns with the median and 5 columns with zero\""
+   ],
+   "impact": "Data engineers and model maintainers could implement or audit preprocessing steps incorrectly due to conflicting documentation.",
+   "severity_before": "Low",
+   "hitl": true,
+   "recommendation": "Update the model documentation to specify whether missing values for numeric columns are filled with training medians or zero.",
+   "owner": "Head of Credit Portfolio Management",
+   "source": "Document review: field 3.2",
+   "status": "Open",
+   "responses": [],
+   "remediation_plan": "",
+   "closure_note": "",
+   "llm_category": "Documentation",
+   "llm_severity": "Low",
+   "llm_severity_reason": "Documentation discrepancies regarding imputation rules lead to confusion but result in limited operational impact.",
+   "assessment": null
+  }
+ ],
+ "findings_done": true,
+ "conditions": [
+  {
+   "finding_id": "F-01",
+   "text": "Run the model in parallel for 6 months on bank loans and show AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list.",
+   "accepted": true,
+   "developer_note": ""
+  }
+ ],
+ "status_reason": "One Medium finding remains open: performance on the bank default definition is below the success criteria. Use is allowed under the parallel-run condition, since credit officers review every watchlist loan.",
+ "executive_summary": "The Loan Watchlist Default Model is an XGBoost classifier used for the monthly addition of the 2,000 highest-probability performing loans to the credit watchlist, and is categorized as a Class C (Medium) model with a score of 35 out of 100.\n\nThe validation status is Recommended with conditions, driven by finding F-01 where model default predictions show sub-threshold performance on bank default definitions. The outcome definition and population alignment test yielded an AUROC of 0.83 and a top-2,000 capture of 27%, which are below the required thresholds of 0.85 and 30%.\n\nOther material findings comprise F-02 for contradictory documentation regarding the challenge default definition and F-03 for inconsistent documentation of missing value imputation rules in the data pipeline. The condition mandates running the model in parallel for 6 months on bank loans and showing an AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list.",
+ "summary_drafted": "The Loan Watchlist Default Model is an XGBoost classifier used for the monthly addition of the 2,000 highest-probability performing loans to the credit watchlist, and is categorized as a Class C (Medium) model with a score of 35 out of 100.\n\nThe validation status is Recommended with conditions, driven by finding F-01 where model default predictions show sub-threshold performance on bank default definitions. The outcome definition and population alignment test yielded an AUROC of 0.83 and a top-2,000 capture of 27%, which are below the required thresholds of 0.85 and 30%.\n\nOther material findings comprise F-02 for contradictory documentation regarding the challenge default definition and F-03 for inconsistent documentation of missing value imputation rules in the data pipeline. The condition mandates running the model in parallel for 6 months on bank loans and showing an AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list.",
+ "status_given": "2026-12-08",
+ "report": [
+  {
+   "title": "Cover",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "Value"
+      ],
+      [
+       "Model",
+       "Loan Watchlist Default Model (XGBoost classifier from the Loan-Defaulter-Prediction-Machine-Learning project)"
+      ],
+      [
+       "Validation ID",
+       "MV-0002"
+      ],
+      [
+       "Model document version",
+       "2 (Document version 1.0, 2026-11-26)"
+      ],
+      [
+       "Validation type",
+       "New model"
+      ],
+      [
+       "Tier",
+       "Class C (Medium), score 35 out of 100"
+      ],
+      [
+       "Cut-off date",
+       "2027-03-31"
+      ],
+      [
+       "Report date",
+       "2026-12-08"
+      ],
+      [
+       "Status",
+       "Recommended with conditions"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Executive summary",
+   "blocks": [
+    {
+     "p": "The Loan Watchlist Default Model is an XGBoost classifier used for the monthly addition of the 2,000 highest-probability performing loans to the credit watchlist, and is categorized as a Class C (Medium) model with a score of 35 out of 100.\n\nThe validation status is Recommended with conditions, driven by finding F-01 where model default predictions show sub-threshold performance on bank default definitions. The outcome definition and population alignment test yielded an AUROC of 0.83 and a top-2,000 capture of 27%, which are below the required thresholds of 0.85 and 30%.\n\nOther material findings comprise F-02 for contradictory documentation regarding the challenge default definition and F-03 for inconsistent documentation of missing value imputation rules in the data pipeline. The condition mandates running the model in parallel for 6 months on bank loans and showing an AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list."
+    }
+   ]
+  },
+  {
+   "title": "Summary",
+   "blocks": [
+    {
+     "p": "Status: Recommended with conditions. The status follows finding F-01 (Medium): Model default predictions show sub-threshold performance on bank default definitions."
+    },
+    {
+     "p": "3 findings: 0 High, 1 Medium, 2 Low."
+    },
+    {
+     "p": "Conditions: Run the model in parallel for 6 months on bank loans and show AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list."
+    }
+   ]
+  },
+  {
+   "title": "Model overview",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Item",
+       "From the model document"
+      ],
+      [
+       "Intended use",
+       "(1) Monthly addition of the 2,000 highest-probability performing loans to the credit watchlist. (2) The watchlist is one of several qualitative inputs that credit officers consider when moving loans to IFRS 9 Stage 2; the model output is not used in the ECL calculation."
+      ],
+      [
+       "Population",
+       "Development: online hackathon 'Bank Fears Loanliness' training file, 532,428 loans, 125,653 defaults (23.6%) (E-06). Production: Example Bank performing unsecured personal loans with at least 3 months on book, about 140,000 loans, 1.9 billion outstanding."
+      ],
+      [
+       "Method",
+       "The model is a set of up to 500 shallow-to-deep decision trees built one after another, each correcting the errors of the previous ones (gradient boosting). It uses 28 loan, borrower and repayment features. Training stops when the validation AUROC has not improved for 20 rounds. The output is the probability that the loan defaults."
+      ],
+      [
+       "Owner",
+       "Head of Credit Portfolio Management, Example Bank; accountable for the model's use and performance"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scope",
+   "blocks": [
+    {
+     "p": "Areas reviewed: Documentation, Conceptual soundness, Data, Implementation, Outcomes analysis, Ongoing monitoring, Use and governance."
+    },
+    {
+     "p": ""
+    },
+    {
+     "table": [
+      [
+       "Data or code requested",
+       "Delivered"
+      ],
+      [
+       "Development, validation and test data, as used for the results in field 5.9",
+       "No"
+      ],
+      [
+       "E-01: README.md (challenge description, data link, accuracy claim) (README.md)",
+       "No"
+      ],
+      [
+       "E-02: Challenge notebook (Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb)",
+       "No"
+      ],
+      [
+       "E-03: online hackathon challenge page (hackathon problem page (link in README))",
+       "No"
+      ],
+      [
+       "E-04: Repository home page (no licence, no issues) (repository home page)",
+       "No"
+      ],
+      [
+       "E-05: Feature importance output of the original model (Bank Fears Loanliness - Hacker Earth Machine Learning Challenge 1.ipynb, cell 8 output)",
+       "No"
+      ],
+      [
+       "E-06: Example Bank rebuild and evaluation report (eb-models/loan-watchlist-xgb/reports/eval_2026-11-16.html)",
+       "No"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tier assessment",
+   "blocks": [
+    {
+     "p": "Final tier: Class C (Medium), score 35 out of 100. The workflow calculated it from the validator's answers (clauses 4.3 and 4.4)."
+    },
+    {
+     "table": [
+      [
+       "ID",
+       "Question",
+       "Developer",
+       "Validator"
+      ],
+      [
+       "BI1",
+       "Is the output used for regulatory capital, provisioning, financial reporting or stress testing?",
+       "No",
+       "Yes"
+      ],
+      [
+       "BI2",
+       "Does the model cover more than 10% of the relevant portfolio or customer base?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "BI3",
+       "Does the output directly affect a customer's approval, price or limit?",
+       "No",
+       "No"
+      ],
+      [
+       "BI4",
+       "Could a wrong output cause a regulatory breach?",
+       "No",
+       "Yes"
+      ],
+      [
+       "BI5",
+       "Would an error be visible to customers or the public?",
+       "No",
+       "No"
+      ],
+      [
+       "BD1",
+       "Is the output the main input to the decision it supports?",
+       "Yes",
+       "No"
+      ],
+      [
+       "BD2",
+       "Does the decision take effect with no person reviewing it first?",
+       "No",
+       "No"
+      ],
+      [
+       "BD3",
+       "Do other models use this model's output?",
+       "No",
+       "No"
+      ],
+      [
+       "BD4",
+       "Would a key business process stop if the model were unavailable?",
+       "No",
+       "No"
+      ],
+      [
+       "BD5",
+       "Is the model used by more than one team or for more than one purpose?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX1",
+       "Does the model use machine learning? Logistic and linear regression do not count.",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX2",
+       "Does explaining an output need a separate tool, such as SHAP or LIME, or is it not possible at all?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "CX3",
+       "Does the model combine several sub-models or segments?",
+       "No",
+       "No"
+      ],
+      [
+       "CX4",
+       "Does the model take inputs from another model?",
+       "No",
+       "No"
+      ],
+      [
+       "CX5",
+       "Does the model update itself in production without a manual release, or can a provider change it that way?",
+       "No",
+       "No"
+      ],
+      [
+       "AM1",
+       "Does expert judgement shape the model's design or output?",
+       "No",
+       "No"
+      ],
+      [
+       "AM2",
+       "Does any key assumption lack test evidence?",
+       "No",
+       "No"
+      ],
+      [
+       "AM3",
+       "Does the model use proxy, adjusted, alternative or synthetic data?",
+       "Yes",
+       "No"
+      ],
+      [
+       "AM4",
+       "Does the development data have known gaps for the population in scope?",
+       "Yes",
+       "Yes"
+      ],
+      [
+       "AM5",
+       "Is there no challenger or benchmark to compare the model against?",
+       "No",
+       "No"
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Factor",
+       "Validator's comment"
+      ],
+      [
+       "Business impact",
+       "The model supports provisioning indirectly through IFRS 9 Stage 2 watchlist inputs as stated in field 2.7, but it does not directly affect customer approvals, prices, or limits according to field 2.2. Field 2.4 lacks portfolio size details to determine coverage percentage, and outputs are used internally rather than being visible to customers."
+      ],
+      [
+       "Business dependency",
+       "The model output is one of several qualitative inputs reviewed by credit officers as described in field 2.2, and every addition is reviewed per field 2.8. No other models consume the output (7.6), and fallback procedures exist during downtime (7.7), but multiple teams use the model as noted in field 1.10."
+      ],
+      [
+       "Complexity",
+       "The model is an XGBoost gradient boosted trees machine learning classifier as stated in field 1.6, and explanations rely on SHAP values per field 4.11. It does not combine sub-models or segments (4.8), take inputs from other models (7.6), or update itself automatically in production (B.15)."
+      ],
+      [
+       "Ambiguity",
+       "Expert judgement does not alter design or outputs per field 4.10, and all key assumptions have monitoring outlined in field 6.1. No proxy, adjusted, or synthetic data is used beyond median fills (3.11), and a logistic regression benchmark was evaluated (5.6), but development data exhibits distributional gaps compared to the production population as noted in field 3.8."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Documentation review",
+   "blocks": [
+    {
+     "p": "The model document went through 2 version(s) before it was accepted."
+    },
+    {
+     "table": [
+      [
+       "Field",
+       "Flag",
+       "Problem",
+       "Decision"
+      ],
+      [
+       "6.1",
+       "inconsistent",
+       "Field 6.1 asserts that the challenge describes default on loans similar to the bank's, which disagrees with field 3.4.",
+       "Documentation finding"
+      ],
+      [
+       "3.2",
+       "inconsistent",
+       "Field 3.2 states that 5 columns are filled with zero, which disagrees with field 3.7.",
+       "Documentation finding"
+      ],
+      [
+       "6.1",
+       "unsupported",
+       "The assumption that bank repayment attributes map accurately to model variables is unsupported because testing has not yet occurred.",
+       "Not an issue"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Required reviews",
+   "blocks": [
+    {
+     "p": "Conceptual soundness: Model performance on the bank outcome falls short of the success criteria because the training label differs from the bank default definition."
+    },
+    {
+     "p": "Implementation: Scoring replicates; explanations are stable."
+    },
+    {
+     "p": "Monitoring frequency: Monthly to the model owner and the IFRS 9 Impairment team; quarterly to the Model Risk Committee. Monthly matches the watchlist cycle."
+    }
+   ]
+  },
+  {
+   "title": "Testing",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Test",
+       "Area",
+       "Pass rule and result",
+       "Outcome",
+       "Notes"
+      ],
+      [
+       "Outcome definition and population alignment test",
+       "Data",
+       "AUROC >= 0.85 → 0.83; 000 capture rate (%) >= 30 → 27",
+       "Fail",
+       "On bank loans with the 90+ DPD or charge-off outcome, AUROC is 0.83 and top-2,000 capture is 27%, both below rule (0.85, 30%). The challenge label does not line up fully with the bank outcome (AS-01)."
+      ],
+      [
+       "SHAP explanation stability analysis",
+       "Conceptual soundness",
+       "Percentage of cases where the top 1 driver changes <= 10 → 6; mean rank correlation >= 0.9 → 0.93",
+       "Pass",
+       "Top driver changes for 6% of loans across reruns; mean rank correlation 0.93."
+      ],
+      [
+       "Missing data imputation sensitivity analysis",
+       "Conceptual soundness",
+       "000 overlap percentage >= 95 → 96.5",
+       "Pass",
+       "Switching the 5 zero-filled columns to median fill keeps 96.5% of the top-2,000 list."
+      ],
+      [
+       "Production scoring replication test",
+       "Implementation",
+       "Maximum absolute difference <= 2e-05 → 1e-06",
+       "Pass",
+       "Production and rebuild scores agree to 1e-6."
+      ]
+     ]
+    },
+    {
+     "table": [
+      [
+       "Area with no test",
+       "Reason"
+      ],
+      [
+       "Outcomes analysis",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ],
+      [
+       "Ongoing monitoring",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ],
+      [
+       "Use and governance",
+       "No test was suggested for this area in the evaluation run; a validator would design one by hand."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Findings register",
+   "blocks": [
+    {
+     "table": [
+      [
+       "ID",
+       "Title",
+       "Category",
+       "Severity",
+       "Evidence",
+       "Impact",
+       "Owner",
+       "Status",
+       "Deadlines"
+      ],
+      [
+       "F-01",
+       "Model default predictions show sub-threshold performance on bank default definitions",
+       "Data",
+       "High → Medium (HITL)",
+       "Test: Outcome definition and population alignment test; Model document field 3.4: \"The challenge does not publish the default definition or outcome window.\"",
+       "The watchlist would miss more bank defaults than the 30% capture target allows, so credit officers review the wrong loans.",
+       "Head of Credit Portfolio Management",
+       "Open",
+       "Plan 2027-04-30, closure 2027-09-30"
+      ],
+      [
+       "F-02",
+       "Contradictory documentation regarding challenge default definition alignment",
+       "Documentation",
+       "Low",
+       "Model document field 6.1: \"The challenge describes it as default on loans similar to the bank's.\"; Model document field 6.1: \"The challenge describes it as default on loans similar to the bank's.\"",
+       "Model stakeholders and reviewers may be misled regarding whether the training default outcome aligns with the bank's operational definition.",
+       "Head of Credit Portfolio Management",
+       "Open",
+       "Plan 2027-06-30, closure 2028-03-31"
+      ],
+      [
+       "F-03",
+       "Inconsistent documentation of missing value imputation rules in data pipeline",
+       "Documentation",
+       "Low",
+       "Model document field 3.2: \"fills 20 numeric columns with the median and 5 columns with zero\"; Model document field 3.2: \"fills 20 numeric columns with the median and 5 columns with zero\"",
+       "Data engineers and model maintainers could implement or audit preprocessing steps incorrectly due to conflicting documentation.",
+       "Head of Credit Portfolio Management",
+       "Open",
+       "Plan 2027-06-30, closure 2028-03-31"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Developer exchanges",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Finding",
+       "Response",
+       "Text",
+       "Date"
+      ],
+      [
+       "F-01",
+       "Dispute",
+       "The 0.83 AUROC is within sampling error of 0.85 on 4,000 bank loans; we propose a 6-month parallel run rather than a refit.",
+       "2026-12-08"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Conditions",
+   "blocks": [
+    {
+     "table": [
+      [
+       "Finding",
+       "Condition",
+       "Accepted by developers"
+      ],
+      [
+       "F-01",
+       "Run the model in parallel for 6 months on bank loans and show AUROC of at least 0.85 and top-2,000 capture of at least 30% on the bank default definition before the watchlist is used without the current manual list.",
+       "Yes"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Status and rationale",
+   "blocks": [
+    {
+     "p": "Status: Recommended with conditions."
+    },
+    {
+     "p": "One Medium finding remains open: performance on the bank default definition is below the success criteria. Use is allowed under the parallel-run condition, since credit officers review every watchlist loan."
+    }
+   ]
+  },
+  {
+   "title": "AI use",
+   "blocks": [
+    {
+     "p": "The LLM drafted; the validator decided. Every LLM statement about the model carried a quote, checked by the workflow."
+    },
+    {
+     "table": [
+      [
+       "Step",
+       "LLM suggestions",
+       "Used",
+       "Changed or not used"
+      ],
+      [
+       "Document review flags",
+       "3",
+       "2 kept as findings",
+       "1 judged not an issue"
+      ],
+      [
+       "Test suggestions",
+       "4",
+       "4 turned into test cards",
+       "0 not used"
+      ],
+      [
+       "Test card drafts",
+       "4",
+       "4 locked as drafted",
+       "0 edited before locking"
+      ],
+      [
+       "Finding drafts",
+       "3",
+       "2 accepted, 1 edited",
+       "0 rejected"
+      ],
+      [
+       "Results explanation",
+       "6",
+       "shown to the validator",
+       "explains only; pass and fail come from rules"
+      ],
+      [
+       "Severity suggestions",
+       "3",
+       "2 matched the validator's severity",
+       "1 differed"
+      ],
+      [
+       "Response assessments",
+       "1",
+       "shown to the validator",
+       "the validator decided each finding"
+      ],
+      [
+       "Executive summary",
+       "1",
+       "used as drafted",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sign-off",
+   "blocks": [
+    {
+     "p": "Validator's sign-off: 2026-12-08. The approver's decision is recorded separately."
+    }
+   ]
+  }
+ ],
+ "decision": {
+  "approver": "Head of Model Validation",
+  "decision": "Approve with conditions",
+  "reasons": "",
+  "on": "2026-12-08"
+ },
+ "monitoring_start": "2026-12-08",
+ "monitoring": [],
+ "breach_decisions": []
+}
